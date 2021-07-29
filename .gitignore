@@ -1,8 +1,8 @@
-# RUN_ATMO_STUDY folder, contain results of atmospheric simulations
+# Folders and file to ignore
+CASE_CONFIG/
 RUN_ATMO_STUDY/
-
-# Pycharm idea
+MESHGEMS/
+profil_meteo/
 .idea/
-
-# studymanager
 study_manager_config.xml
+
