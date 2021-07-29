@@ -1,8 +1,9 @@
 # Folders and file to ignore
 CASE_CONFIG/
-RUN_ATMO_STUDY/
+MESH/convert/meshgems/
 MESHGEMS/
 profil_meteo/
+RUN_ATMO_STUDY/
 .idea/
 study_manager_config.xml
 
