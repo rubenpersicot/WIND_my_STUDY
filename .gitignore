@@ -1,6 +1,6 @@
 # Folders and file to ignore
 CASE_CONFIG/
-MESH/convert/meshgems/
+*meshgems/
 MESHGEMS/
 profil_meteo/
 RUN_ATMO_STUDY/
