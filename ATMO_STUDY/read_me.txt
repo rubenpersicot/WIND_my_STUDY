@@ -6,7 +6,4 @@
 
 # code_saturne: Code_saturne script
 
-# run.cfg 
-
 # study_manager_config.xml: XML file containing all the required information to run a simulation
-
