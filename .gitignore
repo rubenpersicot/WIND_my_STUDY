@@ -5,4 +5,4 @@ RUN_ATMO_STUDY/
 .idea/
 
 # studymanager
-ATMO_STUDY/study_manager_config.xml
+study_manager_config.xml
