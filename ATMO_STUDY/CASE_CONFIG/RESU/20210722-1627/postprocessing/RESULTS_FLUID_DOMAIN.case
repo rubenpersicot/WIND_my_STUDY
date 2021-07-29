@@ -1,0 +1,26 @@
+FORMAT
+type: ensight gold
+
+GEOMETRY
+model: results_fluid_domain.geo
+
+VARIABLE
+scalar per element:                        mpi_rank_id       results_fluid_domain.mpi_rank_id
+scalar per element: 1                  Face_Warp_c_max       results_fluid_domain.face_warp_c_max.*****
+scalar per node:    1                  Face_Warp_v_max       results_fluid_domain.face_warp_v_max.*****
+scalar per element: 1                  Weighting_c_max       results_fluid_domain.weighting_c_max.*****
+scalar per node:    1                  Weighting_v_max       results_fluid_domain.weighting_v_max.*****
+scalar per element: 1                           Offset       results_fluid_domain.offset.*****
+scalar per element: 1                  Non_Ortho_c_max       results_fluid_domain.non_ortho_c_max.*****
+scalar per node:    1                  Non_Ortho_v_max       results_fluid_domain.non_ortho_v_max.*****
+scalar per element: 1                      Cell_Volume       results_fluid_domain.cell_volume.*****
+scalar per element: 1                       Warp_Error       results_fluid_domain.warp_error.*****
+scalar per element:                    Bad_Cell_Offset       results_fluid_domain.bad_cell_offset
+
+TIME
+time set:              1
+number of steps:       1
+filename start number: 1
+filename increment:    1
+time values:
+            0.

@@ -1,0 +1,1 @@
+gcc -I. -L.  mg-hexa_example.c -lmg-hexa -lmeshgems -lmeshgems_stubs -lm -lc  -o mg-hexa_example.exe

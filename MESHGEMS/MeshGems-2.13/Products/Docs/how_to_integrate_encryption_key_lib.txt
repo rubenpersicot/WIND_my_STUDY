@@ -1,0 +1,30 @@
+This short document describes how to integrate a MeshGems OEM key for a library component.
+
+1) Include the key file "meshgems_key_XXX.h" (where XXX is the
+identifier of your key) into your calling code after all the other
+potential meshgems includes :
+
+#include <meshgems/meshgems.h>
+#include <meshgems/precad.h>
+#include <meshgems/cadsurf.h>
+...
+
+#include <meshgems_key_XXX.h>
+
+
+2) Right before giving the input structure to the MeshGems module (with a function named
+ *_set_*cad(..) or *_set_*mesh(..)), you need to sign it with the provided key :
+
+  * If your input is a mesh structure of type (mesh_t  *) you have to sign it
+  with the function :
+
+  meshgems_sign_mesh(mesh);
+
+
+  * If your input is a cad structure of type (cad_t  *) you have to sign it with
+  the function :
+
+  meshgems_sign_cad(cad);
+
+
+You can then call any function of the library component.

@@ -1,0 +1,58 @@
+/home/wind/code_saturne/7.0.0/libexec/code_saturne/cs_preprocess --format gmsh 
+--out mesh_input.csm --log 
+/home/wind/Ruben/CONVERT_HEXA/MESH_HEXA/configuration_1_alpha2_hexa.txt 
+
+  .------------------------------.
+  |                              |
+  |   Code_Saturne Preprocessor  |
+  |                              |
+  `------------------------------'
+
+  code_saturne version 7.0.0   (built Fri Jun 25 17:41:18 2021)
+
+  CGNS 3.3.1 file format support
+  MED 4.1.0 (HDF5 1.10.3) file format support
+  Reading of compressed files ('.gz') with Zlib 1.2.11
+
+
+
+Case configuration
+------------------
+
+  Date                : Thu Jul 22 16:18:24 2021
+  System              : Linux 5.8.0-59-generic
+  Machine             : wind-ubuntu
+  Processor           : 11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz
+  Memory              : 16135116
+  User                : wind (WIND my ROOF)
+  Directory           : /home/wind/Ruben/ATMO_STUDY/TEST/RESU/20210722-1618
+
+  Case name           : preprocess
+  Mesh file           : /home/wind/Ruben/CONVERT_HEXA/MESH_HEXA/configuration_1_alpha2_hexa.txt
+
+
+
+Reading mesh from file in Gmsh format
+----------------------
+  Mesh file: /home/wind/Ruben/CONVERT_HEXA/MESH_HEXA/configuration_1_alpha2_hexa.txt
+
+
+
+Error in preprocessor execution
+===============================
+
+../../../preprocessor/pre-post/ecs_pre_gmsh.c:2264: Fatal error.
+
+Error reading a Gmsh mesh file:
+at line 122987 of file "/home/wind/Ruben/CONVERT_HEXA/MESH_HEXA/configuration_1_alpha2_hexa.txt".
+The points definition was not found.
+
+
+Call stack 
+   1: 0x56421318134f <ecs_pre_gmsh__lit_maillage+0x2cbf> (cs_preprocess)
+   2: 0x56421316b4d8 <ecs_pre__lit_maillage+0x148>    (cs_preprocess)
+   3: 0x564213163330 <main+0xa0>                      (cs_preprocess)
+   4: 0x7f2fe8ccf0b3 <__libc_start_main+0xf3>         (libc.so.6)
+   5: 0x564213163b4e <_start+0x2e>                    (cs_preprocess)
+End of stack
+

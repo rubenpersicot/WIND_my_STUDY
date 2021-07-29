@@ -1,0 +1,38 @@
+This short document describes how to integrate a MeshGems OEM key for an
+executable component.
+
+1) Include the key file "meshgems_key_XXX.h" (where XXX is the
+identifier of your key) into your calling code :
+
+#include <meshgems_key_XXX.h>
+
+
+2) After generating the input ".mesh" file for the component, you have to get
+a signature string for it with the function :
+
+  char key_str[MESHGEMS_KEY_STR_LEN+1];
+  meshgems_compute_key_for_mesh("filename",
+          number_of_vertices, number_of_edges,
+          number_of_surface_elements, number_of_volume_elements,
+          key_str);
+
+  where :
+    * "filename" is the full path to the input file you generated,
+    * number_of_vertices  is the number of vertices in the input mesh,
+    * number_of_edges is the number of explicit edges in the input mesh (edges
+      implicitly defined by other surface or volume elements should not be
+      counted),
+    * number_of_surface_elements is the number of surface elements (triangles,
+      quadrangles) in the input mesh (faces implicitly defined by other
+      volume elements should not be counted),
+    * number_of_volume_elements is the number of volume elements (tetrahedra,
+      hexahedra, etc) in the input mesh,
+    * key_str will hold the resulting signature string
+ 
+  and then give it to the executable component with the adequate command line option ("--key" key_str)
+
+Please note the following specific situations when using mg-tetra.exe :
+•	When using the --required_vertices option : number_of_vertices must be equal to the the number of vertices in the input mesh + the number of required vertices in the file provided with the --required_vertices parameter.
+•	When input mesh contains volume elements and parameter --ignore_volume is specified, number_of_volume_elements must be set to 0. 
+
+

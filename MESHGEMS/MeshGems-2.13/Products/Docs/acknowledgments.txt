@@ -1,0 +1,291 @@
+Some parts of the MeshGems software may use some the following third
+party libraries:
+  * winpthreads
+  * LPLib, libHash, LibMesh and LibOL
+  * MODULEF
+  * getopt and getsubopt
+
+
+The related copyright notices and conditions are reproduced below:
+
+
+Winpthreads license
+-------------------
+
+/*
+ * Posix Threads library for Microsoft Windows
+ *
+ * Use at own risk, there is no implied warranty to this code.
+ * It uses undocumented features of Microsoft Windows that can change
+ * at any time in the future.
+ *
+ * (C) 2010 Lockless Inc.
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without modification,
+ * are permitted provided that the following conditions are met:
+ *
+ *
+ *  * Redistributions of source code must retain the above copyright notice,
+ *    this list of conditions and the following disclaimer.
+ *  * Redistributions in binary form must reproduce the above copyright notice,
+ *    this list of conditions and the following disclaimer in the documentation
+ *    and/or other materials provided with the distribution.
+ *  * Neither the name of Lockless Inc. nor the names of its contributors may be
+ *    used to endorse or promote products derived from this software without
+ *    specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AN
+ * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ * IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+ * INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+ * BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+ * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+ * OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+ * OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+
+LPlib license
+-------------
+
+All LPlib code is Copyright 2008-2018 - by Loïc Maréchal / INRIA.
+This program is a free software.
+You can redistribute it and/or modify it under the terms of the MIT License
+as published by the Open Source Initiative.
+ 
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the MIT License for more details.
+ 
+You should have received a copy of the MIT License along with this program
+as the file LICENSE.txt; if not, please see:
+https://opensource.org/licenses/MIT
+
+
+LibMesh license
+---------------
+
+All LibMesh code is Copyright 2001-2018 - by Loïc Maréchal / INRIA.
+This program is a free software.
+You can redistribute it and/or modify it under the terms of the MIT License
+as published by the Open Source Initiative.
+ 
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the MIT License for more details.
+ 
+You should have received a copy of the MIT License along with this program
+as the file LICENSE.txt; if not, please see:
+https://opensource.org/licenses/MIT
+
+LibOL license
+------------------
+
+All libOL code is Copyright 2012-2018 - by Loïc Maréchal / INRIA.
+This program is a free software.
+You can redistribute it and/or modify it under the terms of the MIT License
+as published by the Open Source Initiative.
+ 
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the MIT License for more details.
+ 
+You should have received a copy of the MIT License along with this program
+as the file LICENSE.txt; if not, please see:
+https://opensource.org/licenses/MIT
+
+LibHash license
+------------------
+
+Copyright (c) 2015-2019 Loïc Maréchal / INRIA
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MODULEF license
+---------------
+
+Le logiciel MODULEF a été développé par l'INRIA et des contributeurs
+extérieurs qui ont transféré leurs droits patrimoniaux à l'INRIA afin
+d'en permettre la distribution libre et gratuite.
+
+La redistribution et l'utilisation dans les formes source ou binaire,
+avec ou sans modification, dont autorisées sous réserve des conditions
+suivantes :
+
+1. Les redistributions du code source doivent mentionner le copyright
+suivant "Copyright ©1999 INRIA", cette liste de conditions et l'avis
+ci-dessous.
+
+2. Les redistributions du code objet (binaire) doivent mentionner le
+copyright suivant "Copyright © 1999 INRIA" cette liste de conditions
+et l'avis ci-dessous dans la documentation et/ou d'autres matériels
+fournis avec la distribution.
+
+3. L'intégration du logiciel MODULEF dans un autre programme est
+autorisée.
+
+4. La distribution des modifications apportées au logiciel MODULEF est
+autorisée.
+
+5. La vente de copies du logiciel MODULEF est autorisée.
+
+6. Les redistributions du code source modifié doivent inclure la
+mention suivante dans chaque fichier modifié : "Ce fichier est issu de
+la bibliothèque MODULEF distribuée par l'INRIA, mais a été modifié
+postérieurement".
+
+7. Tout matériel publicitaire mentionnant des éléments ou
+l'utilisation de ce logiciel doit comporter la reconnaissance suivante
+"Ce produit contient des éléments de la bibliothèque MODULEF
+développée par l'INRIA et ses partenaires". 
+
+8. Ni le nom de l'INRIA, ni le nom de ses partenaires ne peuvent être
+utilisés pour avaliser ou promouvoir des produits dérivés de ce
+logiciel sans une autorisation spécifique préalable écrite.
+
+AVIS Le logiciel MODULEF est fourni "tel qu'en l'état" sans aucune
+garantie de quelque nature, implicite ou explicite, quant à son
+utilisation commerciale, professionnelle, légale ou non, ou autre, sa
+commercialisation ou son adaptation.  Sauf lorsqu'explicitement prévu
+par la loi, l'INRIA ne pourra être tenu pour responsable de tout
+dommage ou préjudice direct, indirect, secondaire ou accessoire
+(pertes financières dues au manque à gagner, à l'interruption
+d'activités ou à la perte de données, etc.) découlant de l'utilisation
+de tout ou partie du logiciel ou de l'impossibilité d'utiliser
+celui-ci.
+
+
+
+English translation of MODULEF's Official licence
+-------------------------------------------------
+
+
+The MODULEF software was developped by INRIA and external contributors
+who transfered their patrimonial rights to INRIA in order to allow its
+free distribution.
+
+Redistribution and use of the source and binary forms, with or without
+modification, are allowed provided that the following conditions are
+met:
+
+1. Redistributions of the source code must retain the notice
+"Copyright ©1999 INRIA", the present list of conditions, and the
+following disclaimer.
+
+2. Redistributions in binary form must reproduce the notice "Copyright
+©1999 INRIA", the present list of conditions, and the following
+disclaimer in the documentation and/or other materials provided with
+the distribution.
+
+3. Incorporation of this software into another software is allowed.
+
+4. Redistributions of modified versions is allowed.
+
+5. Copies of the MODULEF software may be sold.
+
+6. Redistributions of modified source code must include the following
+notice in each modified file: "This file is issued from the MODULEF
+library, but has been subsequently modified".
+
+7. All advertising materials mentioning features or use of this
+software mut display the following acknowledgement: "This product
+includes software from the MODULEF library, developped by INRIA and
+its contributors".
+
+8 Neither the name of INRIA nor the name of its contributors may be
+used to endorse or promote products derived from this software without
+specific prior written permission.
+
+DISCLAIMER
+
+This software is provided "as is" without any guarantee of any kind,
+neither explicit nor implicit, regarding its use for commercial,
+professionnal, legal or not, or other purposes, and its
+merchantability or its adaptability.
+
+Except when explicitly stated in the law, INRIA will not be liable for
+any consequential damage, whether direct, indirect, secondary or
+accessory (such as financial loss due to loss of profits, business
+interruption or loss of data) arising from the use of this software
+(or any part of it), or from the impossibility to use it.
+  
+
+getopt license
+------------------
+
+ Copyright 1992-1994, David Gottner
+
+                    All Rights Reserved
+
+ Permission to use, copy, modify, and distribute this software and its 
+ documentation for any purpose and without fee is hereby granted, 
+ provided that the above copyright notice, this permission notice and
+ the following disclaimer notice appear unmodified in all copies.
+
+ I DISCLAIM ALL WARRANTIES WITH REGARD TO THIS SOFTWARE, INCLUDING ALL
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS.  IN NO EVENT SHALL I
+ BE LIABLE FOR ANY SPECIAL, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY
+ DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA, OR PROFITS, WHETHER
+ IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
+ OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+ Nevertheless, I would like to know about bugs in this library or
+ suggestions for improvment.  Send bug reports and feedback to
+ davegottner@delphi.com.
+
+
+getsubopt license
+-----------------------
+
+ Copyright (c) 1990, 1993
+      The Regents of the University of California.  All rights reserved.
+
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ 3. All advertising materials mentioning features or use of this software
+    must display the following acknowledgement:
+      This product includes software developed by the University of
+      California, Berkeley and its contributors.
+ 4. Neither the name of the University nor the names of its contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+
+ THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ SUCH DAMAGE.
+
+
+

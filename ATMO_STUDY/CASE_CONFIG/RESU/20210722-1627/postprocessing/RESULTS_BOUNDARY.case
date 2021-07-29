@@ -1,0 +1,19 @@
+FORMAT
+type: ensight gold
+
+GEOMETRY
+model: results_boundary.geo
+
+VARIABLE
+scalar per element:                        mpi_rank_id       results_boundary.mpi_rank_id
+scalar per element: 1                        Face_Warp       results_boundary.face_warp.*****
+scalar per element: 1                        Non_Ortho       results_boundary.non_ortho.*****
+scalar per element: 1          Boundary_Cell_Thickness       results_boundary.boundary_cell_thickness.*****
+
+TIME
+time set:              1
+number of steps:       1
+filename start number: 1
+filename increment:    1
+time values:
+            0.
