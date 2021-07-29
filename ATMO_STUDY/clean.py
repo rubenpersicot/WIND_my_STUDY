@@ -55,6 +55,7 @@ def clean_study_manager():
     """
     tree = ET.parse(ATMO_STUDY_PATH + '/study_manager_config.xml')
     root = tree.getroot()
+    indent(root)
     study = root.find('study')
     for case in study:
         study.remove(case)
@@ -66,3 +67,5 @@ def clean_study_manager():
 if __name__ == "__main__":
     clean_directories([MESH_TETRA_PATH, MESH_HEXA_PATH, GEOMETRY_PATH])
     clean_study_manager()
+    clean_study_manager()
+

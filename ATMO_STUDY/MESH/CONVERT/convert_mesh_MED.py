@@ -25,7 +25,7 @@ CONVERT_HEXA_PATH = os.getcwd()  # Current working directory
 MESH_PATH = os.path.dirname(CONVERT_HEXA_PATH)  # Parent directory
 MESH_HEXA_PATH = MESH_PATH + "/MESH_HEXA"  # Output mesh directory
 GEOMETRY_PATH = MESH_PATH + "/GEOMETRY"
-sys.path.append(MESH_PATH + "/AUTO_CONFIG")
+sys.path.append(MESH_PATH + "/auto_config")
 from auto_salome import get_group_names
 
 if __name__ == "__main__":
