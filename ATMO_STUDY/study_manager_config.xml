@@ -5,5 +5,17 @@
     <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_1_alpha1" status="on">
       <prepro args="--mesh configuration_1_alpha1.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
     </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_1_alpha1" status="on">
+      <prepro args="--mesh configuration_1_alpha1.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_1_alpha2" status="on">
+      <prepro args="--mesh configuration_1_alpha2.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_1_alpha1" status="on">
+      <prepro args="--mesh configuration_1_alpha1.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_1_alpha2" status="on">
+      <prepro args="--mesh configuration_1_alpha2.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
   </study>
 </studymanager>
