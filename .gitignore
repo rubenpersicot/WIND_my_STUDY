@@ -1,5 +1,8 @@
-#RUN_ATMO_STUDY folder, contain results of atmospheric simulations
+# RUN_ATMO_STUDY folder, contain results of atmospheric simulations
 RUN_ATMO_STUDY/
 
-#Pycharm idea
+# Pycharm idea
 .idea/
+
+# studymanager
+ATMO_STUDY/study_manager_config.xml
