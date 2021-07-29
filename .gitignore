@@ -8,4 +8,4 @@ RUN_ATMO_STUDY/
 *.med
 *.xao
 study_manager_config.xml
-
+__pycache__/
