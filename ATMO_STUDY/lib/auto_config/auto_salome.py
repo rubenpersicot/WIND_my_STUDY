@@ -24,9 +24,11 @@ gg = salome.ImportComponentGUI("GEOM")
 smesh = smeshBuilder.New()
 
 # Paths
-AUTO_SALOME_PATH = os.getcwd()
-MESH_PATH = os.path.dirname(AUTO_SALOME_PATH)
-MESH_HEXA_PATH = MESH_PATH + "/MESH_HEXA"
+auto_config_path = os.getcwd()
+lib_path = os.path.dirname(auto_config_path)
+ATMO_STUDY_path = os.path.dirname(lib_path)
+Docs_path = ATMO_STUDY_path + "/docs"
+mesh_hexa_path = Docs_path + "/mesh_hexa"
 
 
 def cutting(boxes, cylinder: Cylinder):

@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 MESH_PATH = os.getcwd()
 ATMO_STUDY_PATH = os.path.dirname(MESH_PATH)
 MESH_TETRA_PATH = MESH_PATH + "/MESH_TETRA"
-MESH_HEXA_PATH = MESH_PATH + "/MESH_HEXA"
+MESH_HEXA_PATH = MESH_PATH + "/mesh_hexa"
 GEOMETRY_PATH = MESH_PATH + "/GEOMETRY"
 
 

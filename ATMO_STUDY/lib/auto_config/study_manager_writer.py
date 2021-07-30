@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 # Paths
 AUTO_SALOME_PATH = os.getcwd()  # current working directory: AUTO_SALOME
-MESH_PATH = os.path.dirname(AUTO_SALOME_PATH)  # parent directory: MESH
+MESH_PATH = os.path.dirname(AUTO_SALOME_PATH)  # parent directory: docs
 ATMO_STUDY_PATH = os.path.dirname(MESH_PATH)  # grand parent directory: ATMO_STUDY
 
 

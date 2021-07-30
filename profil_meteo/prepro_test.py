@@ -33,7 +33,7 @@ def process_cmd_line():
                         help="Choice of the run type. 'none' for 'mesh import only'")
 
     parser.add_argument("-m", "--mesh", dest="mesh", type=str,
-                        help="Name of the new mesh (must be places in name_study/MESH folder")
+                        help="Name of the new mesh (must be places in name_study/docs folder")
 
     parser.add_argument("-tm", "--turbulence-model", dest="turbulenceModel", type=str,
                         choices=['off',

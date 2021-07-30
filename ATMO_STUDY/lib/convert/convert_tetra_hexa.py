@@ -18,7 +18,7 @@ from ctypes import *
 CONVERT_HEXA_PATH = os.getcwd()  # Current working directory
 MESH_PATH = os.path.dirname(CONVERT_HEXA_PATH)  # Parent directory
 MESH_TETRA_PATH = MESH_PATH + "/MESH_TETRA"  # Input mesh directory
-MESH_HEXA_PATH = MESH_PATH + "/MESH_HEXA"  # Output mesh directory
+MESH_HEXA_PATH = MESH_PATH + "/mesh_hexa"  # Output mesh directory
 
 
 # Recovery of mesh properties
