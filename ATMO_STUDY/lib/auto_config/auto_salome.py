@@ -8,7 +8,7 @@ The aim of this Python script is to automate SALOME in order to create different
 
 # Useful modules
 import numpy as np
-import os
+from pathlib import Path
 import datetime
 import salome
 from salome.geom import geomBuilder
@@ -24,11 +24,10 @@ gg = salome.ImportComponentGUI("GEOM")
 smesh = smeshBuilder.New()
 
 # Paths
-auto_config_path = os.getcwd()
-lib_path = os.path.dirname(auto_config_path)
-ATMO_STUDY_path = os.path.dirname(lib_path)
-Docs_path = ATMO_STUDY_path + "/docs"
-mesh_hexa_path = Docs_path + "/mesh_hexa"
+auto_config_path = Path.cwd()
+resources_path = Path(Path(auto_config_path).parents[1], "MESH")
+mesh_tetra_path = Path(resources_path, "mesh_tetra")
+geometry_path = Path(resources_path, "geometry")
 
 
 def cutting(boxes, cylinder: Cylinder):
@@ -87,7 +86,8 @@ class Geometry:
         return self.groups
 
     def exportXAO(self):
-        geompy.ExportXAO(self.cut, self.groups, [], "author", MESH_PATH + "/GEOMETRY/" + self.name + ".xao")
+        xao_file_path = Path(geometry_path, self.name + ".xao")
+        geompy.ExportXAO(self.cut, self.groups, [], "author", str(xao_file_path))
 
 
 def meshing_tetra(geometry: Geometry, cut, name):
@@ -106,8 +106,8 @@ def meshing_tetra(geometry: Geometry, cut, name):
     # Compute the mesh
     tetra.Compute()
     # Export the mesh in a GMF file
-    gmf_file_path = os.path.join(MESH_PATH + "/MESH_TETRA/", name)
-    tetra.ExportGMF(gmf_file_path + ".mesh")
+    gmf_file_path = Path(mesh_tetra_path, name+".mesh")
+    tetra.ExportGMF(str(gmf_file_path))
 
 
 class oldGeometry:

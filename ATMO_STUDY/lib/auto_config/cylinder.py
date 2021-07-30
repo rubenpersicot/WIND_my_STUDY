@@ -1,14 +1,12 @@
 # Useful modules
 import salome
 from salome.geom import geomBuilder
-from salome.smesh import smeshBuilder
 
 
 # SALOME initialisation
 salome.salome_init()
 geompy = geomBuilder.New()
 gg = salome.ImportComponentGUI("GEOM")
-smesh = smeshBuilder.New()
 
 
 # Cylinder class

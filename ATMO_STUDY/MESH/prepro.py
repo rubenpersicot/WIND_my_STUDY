@@ -15,7 +15,6 @@ sys.path.append(METEO_PATH)
 from Pre_Proc import prosat
 import trace_meteo
 
-
 def process_cmd_line():
     """Processes the passed command line arguments."""
     parser = argparse.ArgumentParser(prog='python prepro.py',
@@ -41,7 +40,7 @@ def process_cmd_line():
                         help="Choice of the run type. 'none' for 'mesh import only'")
 
     parser.add_argument("-m", "--mesh", dest="mesh", type=str,
-                        help="Name of the new mesh (must be places in name_study/docs folder")
+                        help="Name of the new mesh (must be places in name_study/MESH folder")
 
     parser.add_argument("-tm", "--turbulence-model", dest="turbulenceModel", type=str,
                         choices=['off',

@@ -73,6 +73,7 @@
   <calculation_management>
     <block_io/>
     <partitioning/>
+    <run_type>mesh preprocess</run_type>
     <start_restart>
       <frozen_field status="off"/>
     </start_restart>
@@ -133,7 +134,7 @@
     <mesh_smoothing status="off"/>
     <meshes_list>
       <mesh name="configuration_1_alpha2.med"/>
-      <meshdir name="../MESH/MESH_HEXA"/>
+      <meshdir name="../MESH/mesh_hexa"/>
     </meshes_list>
     <periodicity/>
     <thin_walls/>

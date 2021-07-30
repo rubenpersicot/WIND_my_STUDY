@@ -12,12 +12,13 @@ from os import listdir
 import xml.etree.ElementTree as ET
 
 # Paths
-
-MESH_PATH = os.getcwd()
-ATMO_STUDY_PATH = os.path.dirname(MESH_PATH)
-MESH_TETRA_PATH = MESH_PATH + "/MESH_TETRA"
-MESH_HEXA_PATH = MESH_PATH + "/mesh_hexa"
-GEOMETRY_PATH = MESH_PATH + "/GEOMETRY"
+lib_path = os.getcwd()
+ATMO_STUDY_path = os.path.dirname(lib_path)
+MESH_path = os.path.join(ATMO_STUDY_path, "MESH")
+mesh_hexa_path = os.path.join(MESH_path, "mesh_hexa/")
+mesh_tetra_path = os.path.join(MESH_path, "mesh_tetra/")
+geometry_path = os.path.join(MESH_path, "geometry/")
+smgr_path = os.path.join(ATMO_STUDY_path, "study_manager_config.xml")
 
 
 # Management of the indentation
@@ -54,19 +55,18 @@ def clean_study_manager():
     """
     Delete all cases in the study manager
     """
-    tree = ET.parse(ATMO_STUDY_PATH + '/study_manager_config.xml')
+    tree = ET.parse(smgr_path)
     root = tree.getroot()
     indent(root)
     study = root.find('study')
     for case in study:
         study.remove(case)
     indent(root)
-    tree.write(ATMO_STUDY_PATH + '/study_manager_config.xml')
+    tree.write(smgr_path)
 
 
 # Clean every working directory
 if __name__ == "__main__":
-    clean_directories([MESH_TETRA_PATH, MESH_HEXA_PATH, GEOMETRY_PATH])
+    clean_directories([mesh_hexa_path, mesh_tetra_path, geometry_path])
     clean_study_manager()
     clean_study_manager()
-

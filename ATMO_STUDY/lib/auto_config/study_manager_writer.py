@@ -9,12 +9,12 @@ to run a calculation."
 
 # Useful module
 import os
+from pathlib import Path
 import xml.etree.ElementTree as ET
 
 # Paths
-AUTO_SALOME_PATH = os.getcwd()  # current working directory: AUTO_SALOME
-MESH_PATH = os.path.dirname(AUTO_SALOME_PATH)  # parent directory: docs
-ATMO_STUDY_PATH = os.path.dirname(MESH_PATH)  # grand parent directory: ATMO_STUDY
+auto_config_path = Path.cwd()
+ATMO_STUDY_path = Path(auto_config_path).parents[1]
 
 
 # Management of the indentation
@@ -35,7 +35,8 @@ def indent(elem, level=0):
 
 
 def add_case(compute_state, case_label, post_state, run_id, status_state, mesh_name):
-    tree = ET.parse(ATMO_STUDY_PATH+'/study_manager_config.xml')
+    smgr_path = str(Path(ATMO_STUDY_path, "study_manager_config.xml"))
+    tree = ET.parse(smgr_path)
     root = tree.getroot()
     indent(root)
     study = root.find('study')
@@ -46,5 +47,5 @@ def add_case(compute_state, case_label, post_state, run_id, status_state, mesh_n
                                                                    '10. --T0 20.',
                                    'label': 'prepro.py', 'status': 'on'})
     indent(root)
-    tree.write(ATMO_STUDY_PATH+'/study_manager_config.xml')
+    tree.write(smgr_path)
 

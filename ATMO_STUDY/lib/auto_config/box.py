@@ -1,14 +1,12 @@
 # Useful modules
 import salome
 from salome.geom import geomBuilder
-from salome.smesh import smeshBuilder
 
 
 # SALOME initialisation
 salome.salome_init()
 geompy = geomBuilder.New()
 gg = salome.ImportComponentGUI("GEOM")
-smesh = smeshBuilder.New()
 
 
 # Box class
@@ -88,3 +86,4 @@ class Box:
     def create_box(self):
         return geompy.MakeHexa(self.walls()[0], self.walls()[1], self.walls()[2], self.walls()[3], self.bottom(),
                                self.roof())
+

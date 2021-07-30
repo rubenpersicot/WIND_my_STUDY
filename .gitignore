@@ -9,3 +9,4 @@ RUN_ATMO_STUDY/
 *.xao
 study_manager_config.xml
 __pycache__/
+/ATMO_STUDY/MESH/mesh_hexa/
