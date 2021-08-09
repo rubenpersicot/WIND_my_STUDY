@@ -61,7 +61,7 @@ def clean_study_manager():
     study = root.find('study')
     for case in study:
         study.remove(case)
-    indent(root)
+        indent(root)
     tree.write(smgr_path)
 
 

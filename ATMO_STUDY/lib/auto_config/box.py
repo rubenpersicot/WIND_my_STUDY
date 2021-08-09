@@ -2,7 +2,6 @@
 import salome
 from salome.geom import geomBuilder
 
-
 # SALOME initialisation
 salome.salome_init()
 geompy = geomBuilder.New()
