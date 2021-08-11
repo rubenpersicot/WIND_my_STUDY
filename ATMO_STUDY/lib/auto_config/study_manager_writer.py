@@ -1,16 +1,23 @@
-"""
-WIND my ROOF
-Authors: Ruben Persicot
-Date : 07/2021
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
 
-The aim of this Python script is to create the study manager. It is an xml file that contains all the required information
-to run a calculation."
+"""
+Module allowing to write all options relative to a computation in the file study_manager_config.xml
 """
 
-# Useful module
-import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
+
+# Authorship information
+__author__ = "Ruben Persicot"
+__credits__ = ["Antoine Brichot, Benoît Cuilhé, Ruben Persicot"]
+__license__ = "Not defined"
+__version__ = "1.0"
+__maintainer__ = "Ruben Persicot"
+__email__ = "antoine.brichot@windmyroof.com"
+__status__ = "Production"
+__all__ = "add_case"
+
 
 # Paths
 auto_config_path = Path.cwd()
@@ -35,8 +42,17 @@ def indent(elem, level=0):
 
 
 def add_case(compute_state, case_label, post_state, run_id, status_state, mesh_name):
-    smgr_path = str(Path(ATMO_STUDY_path, "study_manager_config.xml"))
-    tree = ET.parse(smgr_path)
+    """
+    Write a new case in the file study_manager_config.xml
+    :param compute_state:
+    :param case_label:
+    :param post_state:
+    :param run_id:
+    :param status_state:
+    param mesh_name:
+    """
+    study_manager_path = str(Path(ATMO_STUDY_path, "study_manager_config.xml"))
+    tree = ET.parse(study_manager_path)
     root = tree.getroot()
     indent(root)
     study = root.find('study')
@@ -47,5 +63,5 @@ def add_case(compute_state, case_label, post_state, run_id, status_state, mesh_n
                                                                    '10. --T0 20.',
                                    'label': 'prepro.py', 'status': 'on'})
     indent(root)
-    tree.write(smgr_path)
+    tree.write(study_manager_path)
 

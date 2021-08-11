@@ -1,15 +1,22 @@
-"""
-WIND my ROOF
-Author: Ruben Persicot
-Date : 07/2021
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
 
-The aim of this Python script is to automate the cleaning of the working environment
+"""
+Script used to delete and modify files after the computation of a case
 """
 
-# Useful modules
 import os
 from os import listdir
 import xml.etree.ElementTree as ET
+
+# Authorship information
+__author__ = "Ruben Persicot"
+__credits__ = ["Antoine Brichot, Benoît Cuilhé, Ruben Persicot"]
+__license__ = "Not defined"
+__version__ = "1.0"
+__maintainer__ = "Ruben Persicot"
+__email__ = "antoine.brichot@windmyroof.com"
+__status__ = "Production"
 
 # Paths
 lib_path = os.getcwd()
@@ -42,8 +49,7 @@ def indent(elem, level=0):
 def clean_directories(paths):
     """
     Delete all files contained in the requested directories
-
-    @param paths: List containing paths to directories
+    :param paths: List containing paths to directories
     """
     for path in paths:
         files = listdir(path)
@@ -65,8 +71,8 @@ def clean_study_manager():
     tree.write(smgr_path)
 
 
-# Clean every working directory
 if __name__ == "__main__":
+    """Clean every working directory and update the study manager """
     clean_directories([mesh_hexa_path, mesh_tetra_path, geometry_path])
     clean_study_manager()
     clean_study_manager()
