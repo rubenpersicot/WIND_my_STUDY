@@ -24,7 +24,8 @@ if __name__ == '__main__':
                 " --min_level 1" +
                 " --in " + str(Path(mesh_tetra_path, mesh_name)) +
                 " --out " + str(Path(mesh_hexa_path, mesh_name)) +
-                " --local_level_tags " + mesh.buildings_tags_string() + ":8" +
+                " --local_level_tags " + mesh.buildings_tags_string() + ":10" +
+                #" --local_level_tags " + mesh.outter_tags_string() + ":0.1" + # Useless
                 " --key " + key),
                 cwd=convert_path)
 

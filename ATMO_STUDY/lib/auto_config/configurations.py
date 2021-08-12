@@ -51,14 +51,15 @@ class Salome_model:
         self.name = name
 
     def run(self):
-        # Geometry
+        # Create the geometry
         geometry = Geometry(self.boxes, self.name)
         geometry.create_groups()
         geometry.exportXAO()
-        # Meshing
+        # Mesh the geometry
         meshing_tetra(geometry)
         # Update object browser
         salome.sg.updateObjBrowser()
+        # Update the study manager
         smw.add_case("on", "CASE_CONFIG", "off", self.name, "on", self.name + ".med")
 
 

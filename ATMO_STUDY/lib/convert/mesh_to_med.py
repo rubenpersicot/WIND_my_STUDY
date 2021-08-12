@@ -1,17 +1,22 @@
-"""
-WIND my ROOF
-Authors: Ruben Persicot
-Date : 07/2021
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
 
-The aim of this Python script is to automate the conversion of .mesh files in .MED files
-"""
-
-# Useful modules
 from pathlib import Path
 import salome
 from salome.geom import geomBuilder
 from salome.smesh import smeshBuilder
 import SMESH
+
+
+# Authorship information
+__author__ = "Ruben Persicot"
+__credits__ = ["Antoine Brichot, Benoît Cuilhé, Ruben Persicot"]
+__license__ = "Not defined"
+__version__ = "1.0"
+__maintainer__ = "Ruben Persicot"
+__email__ = "antoine.brichot@windmyroof.com"
+__status__ = "Production"
+
 
 # Paths
 convert_path = Path.cwd()
