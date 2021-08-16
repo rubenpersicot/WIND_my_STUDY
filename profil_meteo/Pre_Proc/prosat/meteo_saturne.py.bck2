@@ -1226,7 +1226,7 @@ class Fic_meteo_saturne (object):
             !!!! Attention zU, u, v, ect et eps sont de meme taille !!!!
             txt: texte descriptif des conditions de determination des profils
         """
-        header = """/ METEO FILE
+        header = """/ profil_meteo FILE
 /---------------------------------------------------------
 / The format of the file is important and is the following:
 / --------------------------------------------------------

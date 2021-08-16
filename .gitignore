@@ -10,3 +10,6 @@ RUN_ATMO_STUDY/
 study_manager_config.xml
 __pycache__/
 /ATMO_STUDY/MESH/mesh_hexa/
+1qgis
+shapefile/
+topography/

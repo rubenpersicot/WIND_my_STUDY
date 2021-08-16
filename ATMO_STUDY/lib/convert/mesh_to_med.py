@@ -43,7 +43,7 @@ def convert_mesh_to_med():
             mesh = smesh.CreateMeshesFromGMF(str(Path(mesh_hexa_path, input_mesh_name)))[0]
             filters = []
             # Creation of the mesh-groups using filters defined on the geometry
-            group_names = ["IO", "TOP", "GROUND", "ROOF", "WALLS"]  # fix this with import from auto_config.geometry
+            group_names = ["IO", "TOP", "GROUND", "ROOF", "WALLS"]  # fix this with import from create_config.geometry
             for i in range(len(groups)):
                 criterion = smesh.GetCriterion(SMESH.FACE, SMESH.FT_BelongToGeom, groups[i])
                 criterion.Tolerance = 0.1
