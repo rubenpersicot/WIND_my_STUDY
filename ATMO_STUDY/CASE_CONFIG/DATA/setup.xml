@@ -50,23 +50,33 @@
   </analysis_control>
   <boundary_conditions>
     <boundary label="BC_1" name="1" nature="wall">GROUND</boundary>
-    <boundary label="BC_2" name="2" nature="wall">IO</boundary>
-    <boundary label="BC_3" name="3" nature="wall">ROOF</boundary>
+    <boundary label="BC_2" name="2" nature="inlet">IO</boundary>
+    <boundary label="BC_3" name="3" nature="inlet">ROOF</boundary>
     <boundary label="BC_4" name="4" nature="wall">TOP</boundary>
     <boundary label="BC_5" name="5" nature="wall">WALLS</boundary>
-    <wall label="BC_1" field_id="none">
-      <velocity_pressure choice="off"/>
-    </wall>
-    <wall label="BC_2" field_id="none">
-      <velocity_pressure choice="off"/>
-    </wall>
-    <wall label="BC_3" field_id="none">
-      <velocity_pressure choice="off"/>
-    </wall>
+    <inlet label="BC_2" field_id="none">
+      <turbulence choice="hydraulic_diameter">
+        <hydraulic_diameter>1</hydraulic_diameter>
+      </turbulence>
+      <velocity_pressure choice="norm" direction="normal">
+        <norm>1</norm>
+      </velocity_pressure>
+    </inlet>
+    <inlet label="BC_3" field_id="none">
+      <turbulence choice="hydraulic_diameter">
+        <hydraulic_diameter>1</hydraulic_diameter>
+      </turbulence>
+      <velocity_pressure choice="norm" direction="normal">
+        <norm>1</norm>
+      </velocity_pressure>
+    </inlet>
     <wall label="BC_4" field_id="none">
       <velocity_pressure choice="off"/>
     </wall>
     <wall label="BC_5" field_id="none">
+      <velocity_pressure choice="off"/>
+    </wall>
+    <wall label="BC_1" field_id="none">
       <velocity_pressure choice="off"/>
     </wall>
   </boundary_conditions>
@@ -177,6 +187,7 @@
     </gas_combustion>
     <groundwater_model model="off"/>
     <hgn_model model="off"/>
+    <immersed_boundaries/>
     <internal_coupling>
       <coupled_scalars/>
       <solid_zones/>

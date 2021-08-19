@@ -2,9 +2,10 @@
 # -*- coding: utf-8 -*-
 
 """
-Add description
+Module containing the user parameters
 """
 
+import sys
 from pathlib import Path
 
 # Authorship information
@@ -21,31 +22,25 @@ __status__ = "Production"
 extract_path = Path.cwd()
 ATMO_STUDY_path = Path(extract_path).parents[1]
 MESH_path = Path(ATMO_STUDY_path, "MESH")
-# Input
-topography_path = Path(MESH_path, "topography")
-# Output
-shapefile_path = Path(MESH_path, "shapefile")
+# QGIS input : topographic data
+path_data_topo = Path(MESH_path, "topography/topo93")
+# QGIS output : shapefile files
+path_qgis_output = Path(MESH_path, "shapefile")
 # QGIS installation
+qgis_prefix_path = "/usr"
+qgis_plugins_path = qgis_prefix_path + "/share/qgis/python/plugins/"
 
 # Name and coordinates of buildings (latitude then longitude)
-#coordonnees = [ ['sdel', 48.664546,  2.366903],
-                # ['da salva', 48.663303,  2.364705],
-                # ['jsp', 48.662325,  2.371123],
-                # ['La roseraie', 48.671403, 2.379829] ]
-coordonnees = [ ['mairiegrangesleroi', 48.502000,  2.019178] ]
+coordinates = [['sdel', 48.664546, 2.366903],
+               ['da salva', 48.663303,  2.364705],
+               ['jsp', 48.662325,  2.371123],
+               ['La roseraie', 48.671403, 2.379829]]
 
-rayon_etude = 450 # metres
+# Study radius in meters
+study_radius = 450
 
-# Choix des couches
-bats_bool = True
-eau_bool = True
-cours_d_eau_bool = False
-vege_bool = True
-
-# Paths
-path_data_topo = 'C:/Users/benoi/Documents/WMR/tests/donnees_topo'
-path_qgis_output = 'C:/Users/benoi/Documents/WMR/tests/qgis_output'
-
-# QGIS installation
-qgis_plugins_path = 'C:/Program Files/QGIS 3.14/apps/qgis/python/plugins'
-qgis_prefix_path = 'C:/Program Files/QGIS 3.14/apps/qgis'
+# Choice of layers
+buildings_bool = True
+water_bool = True
+watercourse_bool = False
+vegetation_bool = True

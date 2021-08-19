@@ -149,7 +149,7 @@ class Geometry:
     def create_groups(self):
         *_, cylinder_height, cylinder_radius = self._cylinder_properties()
         io_face = geompy.GetFaceNearPoint(self.cut,
-                                          geompy.MakeVertex(cylinder_radius, 0, cylinder_height / 2.))
+                                          geompy.MakeVertex(cylinder_radius, 0, cylinder_height / 2))
         top_face = geompy.GetFaceNearPoint(self.cut, geompy.MakeVertex(0, 0, cylinder_height))
         ground_face = geompy.GetFaceNearPoint(self.cut, geompy.MakeVertex(cylinder_radius - 1, 0, 0))
         roof_faces = [geompy.GetFaceNearPoint(self.cut, box.roof_center()) for box in self.boxes]

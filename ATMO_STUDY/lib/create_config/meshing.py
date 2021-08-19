@@ -40,8 +40,9 @@ def meshing_tetra(geometry: Geometry):
     # Define 3D algorithm and hypothesis
     algo3d = tetra.Tetrahedron(smeshBuilder.FULL_NETGEN)
     params = algo3d.Parameters()
-    params.SetMinSize(5)
-    algo3d.SetFineness(4)
+    params.SetMinSize(1)
+    params.SetMaxSize(5)
+    algo3d.SetFineness(10)
     # Mesh the groups
     for group in geometry.get_groups():
         tetra.Group(group)

@@ -66,7 +66,6 @@ class Mesh:
     def write_key(self):
         vertices, edges, triangles, tetrahedra = self.geometry
         so_file = Path(convert_path, "sign_mesh.so")
-        # so_file = CONVERT_HEXA_PATH + "/sign_mesh.so"
         sign_mesh = CDLL(str(so_file))
         sign_mesh.write_key(self.name, vertices, edges, triangles, tetrahedra)
 

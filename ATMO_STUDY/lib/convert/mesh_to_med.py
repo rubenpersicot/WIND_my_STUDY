@@ -7,6 +7,7 @@ from salome.geom import geomBuilder
 from salome.smesh import smeshBuilder
 import SMESH
 
+GROUP_NAMES = ["IO", "TOP", "GROUND", "ROOF", "WALLS"]
 
 # Authorship information
 __author__ = "Ruben Persicot"
@@ -43,15 +44,18 @@ def convert_mesh_to_med():
             mesh = smesh.CreateMeshesFromGMF(str(Path(mesh_hexa_path, input_mesh_name)))[0]
             filters = []
             # Creation of the mesh-groups using filters defined on the geometry
-            group_names = ["IO", "TOP", "GROUND", "ROOF", "WALLS"]  # fix this with import from create_config.geometry
-            for i in range(len(groups)):
+            group_names = GROUP_NAMES  # fix this with import from create_config.geometry
+            for i, name in enumerate(group_names):
                 criterion = smesh.GetCriterion(SMESH.FACE, SMESH.FT_BelongToGeom, groups[i])
-                criterion.Tolerance = 0.1
+                if name == "IO":
+                    criterion.Tolerance = 1
+                else:
+                    criterion.Tolerance = 0.01
                 filter = smesh.CreateFilterManager().CreateFilter()
                 filter.SetCriteria([criterion])
                 filters.append(filter)
-            for filter, name in zip(filters, group_names):
-                mesh.GroupOnFilter(SMESH.FACE, name, filter)
+            for filter_mesh, name in zip(filters, group_names):
+                mesh.GroupOnFilter(SMESH.FACE, name, filter_mesh)
             # Exportation of the mesh as a .med file
             mesh.ExportMED(str(Path(mesh_hexa_path, input_mesh_name[:-5] + ".med")))
             salome.sg.updateObjBrowser()
