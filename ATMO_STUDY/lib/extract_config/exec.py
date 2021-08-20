@@ -60,7 +60,7 @@ processing.run("qgis:reprojectlayer", {'INPUT': layer_bar, 'TARGET_CRS': QgsCoor
                                        'OUTPUT': os.path.join(path_qgis_output,
                                                               'barycentre_reprojected.shp')})
 
-domain_radius = study_radius + compute_max_distance(x_barycentre, y_barycentre, x2, y2)
+domain_radius = study_radius #+ compute_max_distance(x_barycentre, y_barycentre, x2, y2)
 
 # Buffer management
 # Creation of a buffer zone around the studied building named batstar

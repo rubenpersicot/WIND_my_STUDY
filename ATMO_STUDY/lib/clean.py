@@ -25,6 +25,7 @@ MESH_path = os.path.join(ATMO_STUDY_path, "MESH")
 mesh_hexa_path = os.path.join(MESH_path, "mesh_hexa/")
 mesh_tetra_path = os.path.join(MESH_path, "mesh_tetra/")
 geometry_path = os.path.join(MESH_path, "geometry/")
+shapefile_path = os.path.join(MESH_path, "shapefile/")
 smgr_path = os.path.join(ATMO_STUDY_path, "study_manager_config.xml")
 
 
@@ -73,6 +74,6 @@ def clean_study_manager():
 
 if __name__ == "__main__":
     """Clean every working directory and update the study manager """
-    clean_directories([mesh_hexa_path, mesh_tetra_path, geometry_path])
+    clean_directories([mesh_hexa_path, mesh_tetra_path, geometry_path, shapefile_path])
     clean_study_manager()
     clean_study_manager()
