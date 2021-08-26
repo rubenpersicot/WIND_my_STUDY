@@ -2,8 +2,65 @@
   <repository>/home/wind/Ruben/WIND_my_STUDY</repository>
   <destination>/home/wind/Ruben/WIND_my_STUDY/RUN_ATMO_STUDY/</destination>
   <study label="ATMO_STUDY" status="on">
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_1_alpha2" status="on">
+      <prepro args="--mesh configuration_1_alpha2.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_2_d3" status="on">
+      <prepro args="--mesh configuration_2_d3.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_3_n3" status="on">
+      <prepro args="--mesh configuration_3_n3.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
     <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_4_h3" status="on">
       <prepro args="--mesh configuration_4_h3.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_5_w2" status="on">
+      <prepro args="--mesh configuration_5_w2.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_1_alpha2" status="on">
+      <prepro args="--mesh configuration_1_alpha2.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_2_d3" status="on">
+      <prepro args="--mesh configuration_2_d3.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_3_n3" status="on">
+      <prepro args="--mesh configuration_3_n3.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_4_h3" status="on">
+      <prepro args="--mesh configuration_4_h3.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_5_w2" status="on">
+      <prepro args="--mesh configuration_5_w2.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_1_alpha2" status="on">
+      <prepro args="--mesh configuration_1_alpha2.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_2_d3" status="on">
+      <prepro args="--mesh configuration_2_d3.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_3_n3" status="on">
+      <prepro args="--mesh configuration_3_n3.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_4_h3" status="on">
+      <prepro args="--mesh configuration_4_h3.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_5_w2" status="on">
+      <prepro args="--mesh configuration_5_w2.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_1_alpha2" status="on">
+      <prepro args="--mesh configuration_1_alpha2.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_2_d3" status="on">
+      <prepro args="--mesh configuration_2_d3.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_3_n3" status="on">
+      <prepro args="--mesh configuration_3_n3.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_4_h3" status="on">
+      <prepro args="--mesh configuration_4_h3.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="configuration_5_w2" status="on">
+      <prepro args="--mesh configuration_5_w2.med --param setup.xml   --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
     </case>
   </study>
 </studymanager>

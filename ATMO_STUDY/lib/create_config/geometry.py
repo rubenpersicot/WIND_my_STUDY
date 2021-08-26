@@ -153,11 +153,11 @@ class Geometry:
         top_face = geompy.GetFaceNearPoint(self.cut, geompy.MakeVertex(0, 0, cylinder_height))
         ground_face = geompy.GetFaceNearPoint(self.cut, geompy.MakeVertex(cylinder_radius - 1, 0, 0))
         roof_faces = [geompy.GetFaceNearPoint(self.cut, box.roof_center()) for box in self.boxes]
-        list_of_walls = []
         wall_faces = []
         for box in self.boxes:
-            list_of_walls += box.walls_centers()
-            wall_faces = [geompy.GetFaceNearPoint(self.cut, wall) for wall in list_of_walls]
+            list_of_walls_centers = box.walls_centers()
+            for wall in list_of_walls_centers:
+                wall_faces.append(geompy.GetFaceNearPoint(self.cut, wall))
         group_faces = [io_face, top_face, ground_face, roof_faces, wall_faces]
 
         for group_name, group_face in zip(GROUP_NAMES, group_faces):
