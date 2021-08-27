@@ -40,8 +40,6 @@ gg = salome.ImportComponentGUI("GEOM")
 # ROOF : Group containing the top face of each box
 # WALLS : Group containing the lateral faces of each box
 GROUP_NAMES = ["IO", "TOP", "GROUND", "ROOF", "WALLS"]
-#GROUP_NAMES = ["IO", "TOP", "GROUND", "ROOF"]
-#GROUP_NAMES = ["IO", "TOP", "GROUND"]
 
 
 class Geometry:
@@ -54,13 +52,16 @@ class Geometry:
     def _cylinder_properties(self):
         """
         Compute and returns the cylinder position and dimensions. These values depend on the position and dimensions of
-        the boxes
+        the boxes and are computed according to the Best Practice Guidelines (BPG) for atmospheric studies.
         """
-        x_cyl = 0#sum(building.center_x for building in self.buildings) / len(self.buildings)
-        y_cyl = 0#sum(building.center_y for building in self.buildings) / len(self.buildings)
+        # Base coordinates: The center of the cylinder must be the center of the study in Code_Saturne
+        x_cyl = 0
+        y_cyl = 0
         z_cyl = 0
+        # Height computed according to the BPG
         max_height = max([building.height for building in self.buildings])
-        cylinder_height = 6 * max_height # Should be 6...
+        cylinder_height = 6 * max_height
+        # Radius computed according to the BPG
         all_x = np.array([])
         all_y = np.array([])
         for building in self.buildings:
@@ -72,7 +73,7 @@ class Geometry:
     def _make_cylinder(self):
         """
         Create and return a cylinder based on its position and dimensions. These values come from
-        the get_cylinder_properties method
+        the _cylinder_properties method
         """
         x_cyl, y_cyl, z_cyl, cylinder_height, cylinder_radius = self._cylinder_properties()
         vertex_bot_center = geompy.MakeVertex(x_cyl, y_cyl, z_cyl)
@@ -80,13 +81,28 @@ class Geometry:
         vector_cylinder = geompy.MakeVector(vertex_bot_center, vertex_top_center)
         return geompy.MakeCylinder(vertex_bot_center, vector_cylinder, cylinder_radius, cylinder_height)
 
+    # def make_building(self):
+    #     curve = geompy.MakePolyline(self.base_vertices, True)
+    #     bottom_face = geompy.MakeFaceWires([curve], 1)
+    #     OZ = geompy.MakeVectorDXDYDZ(0, 0, 1)
+    #     return geompy.MakePrismVecH(bottom_face, OZ, self.height)
+
     def _make_compound(self):
-        salome_boxes = [building.make_building() for building in self.buildings]
-        return geompy.MakeCompound(salome_boxes)
+        """
+        Create every building located in the buildings attribute and aggregate them into a list.
+        Return the district
+        """
+        district = []
+        for building in self.buildings:
+            curve = geompy.MakePolyline(building.base_vertices, True)
+            bottom_face = geompy.MakeFaceWires([curve], 1)
+            OZ = geompy.MakeVectorDXDYDZ(0, 0, 1)
+            district.append(geompy.MakePrismVecH(bottom_face, OZ, building.height))
+        return geompy.MakeCompound(district)
 
     def _make_cut(self):
         """
-        Perform and return cut
+        Perform and return cut. This object represents the fluid domain surrounding the studied area.
         """
         # Create compound and cylinder
         compound = self._make_compound()
@@ -111,18 +127,42 @@ class Geometry:
     def create_groups(self):
         max_height = max([building.height for building in self.buildings])
         *_, cylinder_height, cylinder_radius = self._cylinder_properties()
+        # IO
         io_face = geompy.GetFaceNearPoint(self.cut,
                                           geompy.MakeVertex(cylinder_radius, cylinder_radius, cylinder_height / 2))
+        # TOP
         top_face = geompy.GetFaceNearPoint(self.cut, geompy.MakeVertex(0, 0, cylinder_height))
+        # GROUND
         ground_face = geompy.GetFaceNearPoint(self.cut, geompy.MakeVertex(cylinder_radius - max_height, 0, 0))
+        # ROOF
         roof_faces = [geompy.GetFaceNearPoint(self.cut, building.roof_center()) for building in self.buildings]
+        # WALLS
         wall_faces = []
+        OZ = geompy.MakeVectorDXDYDZ(0, 0, 1)
         for building in self.buildings:
             list_of_walls_centers = building.walls_centers
             for wall in list_of_walls_centers:
-                wall_faces.append(geompy.GetFaceNearPoint(self.cut, wall))
+                wall_face = geompy.GetFaceNearPoint(self.cut, wall)
+                normal_vector = geompy.GetNormal(wall_face)
+                # Check if the normal vector of the wall is normal to 0Z
+                # This prevents roofs from being added to the group "WALLS" i.e
+                # its prevents faces from overlapping which would cause code_saturne to crash.
+                if geompy.DotProduct(normal_vector, OZ) == 0:
+                    wall_faces.append(wall_face)
         group_faces = [io_face, top_face, ground_face, roof_faces, wall_faces]
-        #group_faces = [io_face, top_face, ground_face, roof_faces]
-        #group_faces = [io_face, top_face, ground_face]
+        # Naming
         for group_name, group_face in zip(GROUP_NAMES, group_faces):
             self._create_group(group_name, group_face)
+
+    def get_groups(self):
+        """
+        Return the geometrical groups
+        """
+        return self.groups
+
+    def exportXAO(self):
+        """
+        Export the geometry file to the xao format
+        """
+        xao_file_path = Path(geometry_path, self.name + ".xao")
+        geompy.ExportXAO(self.cut, self.groups, [], "author", str(xao_file_path))

@@ -30,12 +30,12 @@ path_qgis_output = Path(MESH_path, "shapefile")
 qgis_prefix_path = "/usr"
 qgis_plugins_path = qgis_prefix_path + "/share/qgis/python/plugins/"
 
-# Name and coordinates of buildings (latitude then longitude)
-coordinates = [['sdel', 48.664546,  2.366903],
-                ['da salva', 48.663303,  2.364705],
-                ['jsp', 48.662325,  2.371123],
-                ['La roseraie', 48.671403, 2.379829]]
-
+#   Name and coordinates of buildings (latitude then longitude)
+# coordinates = [['sdel', 48.664546,  2.366903],
+#                 ['da salva', 48.663303,  2.364705],
+#                 ['jsp', 48.662325,  2.371123],
+#                 ['La roseraie', 48.671403, 2.379829]]
+coordinates = [['sdel', 48.664546,  2.366903]]
 
 # Study radius in meters
 study_radius = 300

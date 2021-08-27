@@ -41,8 +41,6 @@ class Building:
         self.x = np.array([self.base_points[i][0] for i in range(self.number_of_points)]) - 653386.8
         self.y = np.array([self.base_points[i][1] for i in range(self.number_of_points)]) - 6840669.7
         self.base_vertices = [geompy.MakeVertex(x, y, 0) for (x, y) in zip(self.x, self.y)]
-        # self.center_x = sum(self.x) / self.number_of_points
-        # self.center_y = sum(self.y) / self.number_of_points
         self.centroid = self._get_centroid()
 
     def _get_centroid(self):
@@ -87,20 +85,13 @@ class Building:
         #     geompy.addToStudy(centroid, "centroid")
         #     return centroid.coords[:][0]
 
-    def make_building(self):
-        # base_vertices2 = self.base_vertices
-        # base_vertices2.append(self.base_vertices[0])
-        curve = geompy.MakePolyline(self.base_vertices, True)
-        bottom_face = geompy.MakeFaceWires([curve], 1)
-        # geompy.addToStudy(bottom_face, "point")
-        OZ = geompy.MakeVectorDXDYDZ(0, 0, 1)
-        return geompy.MakePrismVecH(bottom_face, OZ, self.height)
+    # def make_building(self):
+    #     curve = geompy.MakePolyline(self.base_vertices, True)
+    #     bottom_face = geompy.MakeFaceWires([curve], 1)
+    #     OZ = geompy.MakeVectorDXDYDZ(0, 0, 1)
+    #     return geompy.MakePrismVecH(bottom_face, OZ, self.height)
 
     def roof_center(self):
-        # if self.height < 2:
-        #     return geompy.MakeVertex(self.centroid[0], self.centroid[1], 2)
-        # else:
-        #     return geompy.MakeVertex(self.centroid[0], self.centroid[1], self.height)
         return geompy.MakeVertex(self.centroid[0], self.centroid[1], self.height)
 
     @property
