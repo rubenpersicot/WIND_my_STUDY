@@ -65,8 +65,8 @@ class Geometry:
         all_x = np.array([])
         all_y = np.array([])
         for building in self.buildings:
-            all_x = np.concatenate((all_x, building.x))
-            all_y = np.concatenate((all_y, building.y))
+            all_x = np.concatenate((all_x, building.x_coord))
+            all_y = np.concatenate((all_y, building.y_coord))
         cylinder_radius = 15*max_height + max([sqrt(xi ** 2 + yi ** 2) for xi, yi in zip(all_x, all_y)])
         return x_cyl, y_cyl, z_cyl, cylinder_height, cylinder_radius
 
@@ -94,8 +94,20 @@ class Geometry:
         """
         district = []
         for building in self.buildings:
-            curve = geompy.MakePolyline(building.base_vertices, True)
-            bottom_face = geompy.MakeFaceWires([curve], 1)
+            base_vertices = [geompy.MakeVertex(x, y, 0) for (x, y) in zip(building.x_coord, building.y_coord)]
+            exterior_curve = geompy.MakePolyline(base_vertices, True)
+            bottom_face = geompy.MakeFaceWires([exterior_curve], 1)
+            if len(building.hole_points)!=0:
+                hole_faces = []
+                for hole in building.hole_points:
+                    hole_x_coord = [hole[i][0]-653386.8 for i in range(len(hole))]
+                    hole_y_coord = [hole[i][1]-6840669.7 for i in range(len(hole))]
+                    hole_vertices = [geompy.MakeVertex(x, y, 0) for (x, y) in zip(hole_x_coord, hole_y_coord)]
+                    hole_curve = geompy.MakePolyline(hole_vertices, True)
+                    hole_face = geompy.MakeFaceWires([hole_curve], 1)
+                    hole_faces.append(hole_face)
+                holes_coumpound = geompy.MakeCompound(hole_faces)
+                bottom_face = geompy.MakeCut(bottom_face, holes_coumpound)
             OZ = geompy.MakeVectorDXDYDZ(0, 0, 1)
             district.append(geompy.MakePrismVecH(bottom_face, OZ, building.height))
         return geompy.MakeCompound(district)
@@ -135,7 +147,7 @@ class Geometry:
         # GROUND
         ground_face = geompy.GetFaceNearPoint(self.cut, geompy.MakeVertex(cylinder_radius - max_height, 0, 0))
         # ROOF
-        roof_faces = [geompy.GetFaceNearPoint(self.cut, building.roof_center()) for building in self.buildings]
+        roof_faces = [geompy.GetFaceNearPoint(self.cut, building.roof_center) for building in self.buildings]
         # WALLS
         wall_faces = []
         OZ = geompy.MakeVectorDXDYDZ(0, 0, 1)

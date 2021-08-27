@@ -34,63 +34,32 @@ gg = salome.ImportComponentGUI("GEOM")
 
 
 class Building:
-    def __init__(self, base_points, height):
+    def __init__(self, base_points, hole_points, height):
         self.base_points = base_points
+        self.hole_points = hole_points
         self.height = max(1, height)
         self.number_of_points = len(self.base_points)
-        self.x = np.array([self.base_points[i][0] for i in range(self.number_of_points)]) - 653386.8
-        self.y = np.array([self.base_points[i][1] for i in range(self.number_of_points)]) - 6840669.7
-        self.base_vertices = [geompy.MakeVertex(x, y, 0) for (x, y) in zip(self.x, self.y)]
+        self.x_coord = np.array([self.base_points[i][0] for i in range(self.number_of_points)]) - 653386.8
+        self.y_coord = np.array([self.base_points[i][1] for i in range(self.number_of_points)]) - 6840669.7
         self.centroid = self._get_centroid()
 
     def _get_centroid(self):
-        centroid_point = Point(sum(self.x) / self.number_of_points, sum(self.y) / self.number_of_points)
-        points = [(xi, yi) for xi, yi in zip(self.x, self.y)]
+        centroid_point = Point(sum(self.x_coord) / self.number_of_points, sum(self.y_coord) / self.number_of_points)
+        points = [(xi, yi) for xi, yi in zip(self.x_coord, self.y_coord)]
         polygon = Polygon(points)
         if centroid_point.within(polygon):
             return centroid_point.coords[0]
         else:
-            for i in range(self.number_of_points-3):
-                middle_index = int(self.number_of_points/2)
-                sub_set_x = self.x[middle_index + i: middle_index + i+3]
-                sub_set_y = self.y[middle_index + i: middle_index + i+3]
+            for i in range(self.number_of_points - 3):
+                sub_set_x = self.x_coord[i:i + 3]
+                sub_set_y = self.y_coord[i: i + 3]
                 points = [(xi, yi) for xi, yi in zip(sub_set_x, sub_set_y)]
                 polygon = Polygon(points)
                 centroid_point = Point(sum(sub_set_x) / 3, sum(sub_set_y) / 3)
                 if centroid_point.within(polygon):
                     return centroid_point.coords[0]
 
-        # barycentre = [sum(self.x) / self.number_of_points, sum(self.y) / self.number_of_points]
-        # points = [(xi, yi) for xi, yi in zip(self.x, self.y)]
-        # linestring = LineString(points)
-        # centroid = linestring.representative_point()
-        # centroid_coords = centroid.coords[:][0]
-        # print(isConvex(points))
-        #
-        # barycentre_vertex = geompy.MakeVertex(barycentre[0], barycentre[1], self.height)
-        # geompy.addToStudy(barycentre_vertex, "barycentre")
-        #
-        # centroid_vertex = geompy.MakeVertex(centroid_coords[0], centroid_coords[1], self.height)
-        # geompy.addToStudy(centroid_vertex, "centroid")
-
-        #return [sum(self.x) / self.number_of_points, sum(self.y) / self.number_of_points]
-        # points = [(xi, yi) for xi, yi in zip(self.x, self.y)]
-        # if isConvex(points):
-        #     centroid = [sum(self.x) / self.number_of_points, sum(self.y) / self.number_of_points]
-        #     geompy.addToStudy(centroid, "centroid")
-        #     return centroid
-        # else:
-        #     linestring = LineString(points)
-        #     centroid = linestring.representative_point()
-        #     geompy.addToStudy(centroid, "centroid")
-        #     return centroid.coords[:][0]
-
-    # def make_building(self):
-    #     curve = geompy.MakePolyline(self.base_vertices, True)
-    #     bottom_face = geompy.MakeFaceWires([curve], 1)
-    #     OZ = geompy.MakeVectorDXDYDZ(0, 0, 1)
-    #     return geompy.MakePrismVecH(bottom_face, OZ, self.height)
-
+    @property
     def roof_center(self):
         return geompy.MakeVertex(self.centroid[0], self.centroid[1], self.height)
 
@@ -99,16 +68,6 @@ class Building:
         walls_centers = []
         for i in range(self.number_of_points - 1):
             walls_centers.append(
-                geompy.MakeVertex((self.x[i] + self.x[i + 1]) / 2, (self.y[i] + self.y[i + 1]) / 2, 99*self.height / 100))
+                geompy.MakeVertex((self.x_coord[i] + self.x_coord[i + 1]) / 2, (self.y_coord[i] + self.y_coord[i + 1]) / 2,
+                                  99 * self.height / 100))
         return walls_centers
-        # quads = []
-        # top_vertices = [geompy.MakeVertex(x, y, self.height) for (x, y) in zip(self.x, self.y)]
-        # for i in range(self.number_of_points - 1):
-        #     edge_bottom = geompy.MakeEdge(self.base_vertices[i], self.base_vertices[i + 1])
-        #     edge_right = geompy.MakeEdge(self.base_vertices[i + 1], top_vertices[i + 1])
-        #     edge_top = geompy.MakeEdge(top_vertices[i + 1], top_vertices[i])
-        #     edge_left = geompy.MakeEdge(top_vertices[i], self.base_vertices[i])
-        #     quads.append(geompy.MakeQuad(edge_bottom, edge_right, edge_top, edge_left))
-        # wall_coordinates = [geompy.PointCoordinates(geompy.MakeCDG(quad)) for quad in quads]
-        # walls_centers = [geompy.MakeVertex(wall[0], wall[1], wall[2]) for wall in wall_coordinates]
-        # return walls_centers

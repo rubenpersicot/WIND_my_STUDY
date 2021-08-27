@@ -103,11 +103,11 @@ class Geometry:
         Compute and returns the cylinder position and dimensions. These values depend on the position and dimensions of
         the boxes
         """
-        x_cyl = sum(box.x for box in self.boxes) / len(self.boxes)
-        y_cyl = sum(box.y for box in self.boxes) / len(self.boxes)
+        x_cyl = sum(box.x_coord for box in self.boxes) / len(self.boxes)
+        y_cyl = sum(box.y_coord for box in self.boxes) / len(self.boxes)
         z_cyl = min(box.z for box in self.boxes)
         cylinder_height = 6 * max([box.lz + box.z for box in self.boxes])
-        cylinder_radius = 15 * max([sqrt((x_cyl - box.x) ** 2 + (y_cyl - box.y) ** 2) for box in self.boxes])
+        cylinder_radius = 15 * max([sqrt((x_cyl - box.x_coord) ** 2 + (y_cyl - box.y_coord) ** 2) for box in self.boxes])
         return x_cyl, y_cyl, z_cyl, cylinder_height, cylinder_radius
 
     def _make_cylinder(self):
