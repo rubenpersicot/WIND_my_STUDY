@@ -12,6 +12,9 @@ from pathlib import Path
 import numpy as np
 import salome
 from salome.geom import geomBuilder
+from salome.smesh import smeshBuilder
+
+from shapefile_reader import origin
 
 # Authorship information
 __author__ = "Ruben Persicot"
@@ -33,13 +36,15 @@ geometry_path = Path(resources_path, "geometry")
 salome.salome_init()
 geompy = geomBuilder.New()
 gg = salome.ImportComponentGUI("GEOM")
+smesh = smeshBuilder.New()
 
 # IO : Group containing the lateral face of the cylinder
 # TOP : Group containing the top of the fluid domain
 # GROUND : Group containing the bottom of the fluid domain
 # ROOF : Group containing the top face of each box
 # WALLS : Group containing the lateral faces of each box
-GROUP_NAMES = ["IO", "TOP", "GROUND", "ROOF", "WALLS"]
+# GROUP_NAMES = ["IO", "TOP", "GROUND", "ROOF", "WALLS"]
+GROUP_NAMES = ["IO", "TOP", "GROUND", "ROOF", "STAR_ROOF", "WALLS", "STAR_WALLS"]
 
 
 class Geometry:
@@ -60,6 +65,7 @@ class Geometry:
         z_cyl = 0
         # Height computed according to the BPG
         max_height = max([building.height for building in self.buildings])
+        print(max_height)
         cylinder_height = 6 * max_height
         # Radius computed according to the BPG
         all_x = np.array([])
@@ -67,7 +73,8 @@ class Geometry:
         for building in self.buildings:
             all_x = np.concatenate((all_x, building.x_coord))
             all_y = np.concatenate((all_y, building.y_coord))
-        cylinder_radius = 15*max_height + max([sqrt(xi ** 2 + yi ** 2) for xi, yi in zip(all_x, all_y)])
+        cylinder_radius = 15 * max_height + max([sqrt(xi ** 2 + yi ** 2) for xi, yi in zip(all_x, all_y)])
+        print(cylinder_radius)
         return x_cyl, y_cyl, z_cyl, cylinder_height, cylinder_radius
 
     def _make_cylinder(self):
@@ -81,12 +88,6 @@ class Geometry:
         vector_cylinder = geompy.MakeVector(vertex_bot_center, vertex_top_center)
         return geompy.MakeCylinder(vertex_bot_center, vector_cylinder, cylinder_radius, cylinder_height)
 
-    # def make_building(self):
-    #     curve = geompy.MakePolyline(self.base_vertices, True)
-    #     bottom_face = geompy.MakeFaceWires([curve], 1)
-    #     OZ = geompy.MakeVectorDXDYDZ(0, 0, 1)
-    #     return geompy.MakePrismVecH(bottom_face, OZ, self.height)
-
     def _make_compound(self):
         """
         Create every building located in the buildings attribute and aggregate them into a list.
@@ -97,11 +98,11 @@ class Geometry:
             base_vertices = [geompy.MakeVertex(x, y, 0) for (x, y) in zip(building.x_coord, building.y_coord)]
             exterior_curve = geompy.MakePolyline(base_vertices, True)
             bottom_face = geompy.MakeFaceWires([exterior_curve], 1)
-            if len(building.hole_points)!=0:
+            if len(building.hole_points) != 0:
                 hole_faces = []
                 for hole in building.hole_points:
-                    hole_x_coord = [hole[i][0]-653386.8 for i in range(len(hole))]
-                    hole_y_coord = [hole[i][1]-6840669.7 for i in range(len(hole))]
+                    hole_x_coord = [hole[i][0] - origin[0] for i in range(len(hole))]
+                    hole_y_coord = [hole[i][1] - origin[1] for i in range(len(hole))]
                     hole_vertices = [geompy.MakeVertex(x, y, 0) for (x, y) in zip(hole_x_coord, hole_y_coord)]
                     hole_curve = geompy.MakePolyline(hole_vertices, True)
                     hole_face = geompy.MakeFaceWires([hole_curve], 1)
@@ -147,21 +148,39 @@ class Geometry:
         # GROUND
         ground_face = geompy.GetFaceNearPoint(self.cut, geompy.MakeVertex(cylinder_radius - max_height, 0, 0))
         # ROOF
-        roof_faces = [geompy.GetFaceNearPoint(self.cut, building.roof_center) for building in self.buildings]
+        building_roof_center = [building.roof_center for building in self.buildings if building.star_bool == False]
+        roof_faces = [geompy.GetFaceNearPoint(self.cut, roof_center) for roof_center in building_roof_center]
+        # STAR ROOF
+        star_building_roof_center = [building.roof_center for building in self.buildings if building.star_bool == True]
+        star_roof_faces = [geompy.GetFaceNearPoint(self.cut, roof_center) for roof_center in star_building_roof_center]
         # WALLS
         wall_faces = []
+        star_wall_faces = []
         OZ = geompy.MakeVectorDXDYDZ(0, 0, 1)
         for building in self.buildings:
-            list_of_walls_centers = building.walls_centers
-            for wall in list_of_walls_centers:
-                wall_face = geompy.GetFaceNearPoint(self.cut, wall)
-                normal_vector = geompy.GetNormal(wall_face)
-                # Check if the normal vector of the wall is normal to 0Z
-                # This prevents roofs from being added to the group "WALLS" i.e
-                # its prevents faces from overlapping which would cause code_saturne to crash.
-                if geompy.DotProduct(normal_vector, OZ) == 0:
-                    wall_faces.append(wall_face)
-        group_faces = [io_face, top_face, ground_face, roof_faces, wall_faces]
+            if not building.star_bool:
+                list_of_walls_centers = building.walls_centers
+                for wall in list_of_walls_centers:
+                    wall_face = geompy.GetFaceNearPoint(self.cut, wall)
+                    normal_vector = geompy.GetNormal(wall_face)
+                    # Check if the normal vector of the wall is normal to 0Z
+                    # This prevents roofs from being added to the group "WALLS" i.e.
+                    # its prevents faces from overlapping which would cause code_saturne to crash.
+                    if geompy.DotProduct(normal_vector, OZ) == 0:
+                        wall_faces.append(wall_face)
+        # STAR WALLS
+            else:
+                list_of_walls_centers = building.walls_centers
+                for wall in list_of_walls_centers:
+                    wall_face = geompy.GetFaceNearPoint(self.cut, wall)
+                    normal_vector = geompy.GetNormal(wall_face)
+                    # Check if the normal vector of the wall is normal to 0Z
+                    # This prevents roofs from being added to the group "WALLS" i.e.
+                    # its prevents faces from overlapping which would cause code_saturne to crash.
+                    if geompy.DotProduct(normal_vector, OZ) == 0:
+                        star_wall_faces.append(wall_face)
+        group_faces = [io_face, top_face, ground_face, roof_faces, star_roof_faces, wall_faces, star_wall_faces]
+
         # Naming
         for group_name, group_face in zip(GROUP_NAMES, group_faces):
             self._create_group(group_name, group_face)
@@ -176,5 +195,5 @@ class Geometry:
         """
         Export the geometry file to the xao format
         """
-        xao_file_path = Path(geometry_path, self.name + ".xao")
+        xao_file_path = Path(geometry_path, "test.xao")
         geompy.ExportXAO(self.cut, self.groups, [], "author", str(xao_file_path))

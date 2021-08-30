@@ -35,9 +35,9 @@ qgis_plugins_path = qgis_prefix_path + "/share/qgis/python/plugins/"
 #                  ['da salva', 48.663303,  2.364705],
 #                  ['jsp', 48.662325,  2.371123],
 #                  ['La roseraie', 48.671403, 2.379829]]
-coordinates = [['test_holes', 48.666947358639796, 2.3726803986609784]]
+coordinates = [['villemoison',48.661962591455335, 2.331035535837897]]
 # Study radius in meters
-study_radius = 300
+study_radius = 100
 
 # Choice of layers
 buildings_bool = True

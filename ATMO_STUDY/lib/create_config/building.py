@@ -12,6 +12,8 @@ from shapely.geometry import Point, Polygon, LineString
 import salome
 from salome.geom import geomBuilder
 
+from shapefile_reader import origin
+
 # Authorship information
 __author__ = "Ruben Persicot"
 __credits__ = ["Antoine Brichot, Benoît Cuilhé, Ruben Persicot"]
@@ -34,16 +36,17 @@ gg = salome.ImportComponentGUI("GEOM")
 
 
 class Building:
-    def __init__(self, base_points, hole_points, height):
+    def __init__(self, base_points, hole_points, height, star_bool):
         self.base_points = base_points
         self.hole_points = hole_points
         self.height = max(1, height)
+        self.star_bool = star_bool
         self.number_of_points = len(self.base_points)
-        self.x_coord = np.array([self.base_points[i][0] for i in range(self.number_of_points)]) - 653386.8
-        self.y_coord = np.array([self.base_points[i][1] for i in range(self.number_of_points)]) - 6840669.7
+        self.x_coord = np.array([self.base_points[i][0] for i in range(self.number_of_points)]) - origin[0]
+        self.y_coord = np.array([self.base_points[i][1] for i in range(self.number_of_points)]) - origin[1]
         self.centroid = self._get_centroid()
 
-    def _get_centroid(self):
+    def _get_centroid(self, start_index=0):
         centroid_point = Point(sum(self.x_coord) / self.number_of_points, sum(self.y_coord) / self.number_of_points)
         points = [(xi, yi) for xi, yi in zip(self.x_coord, self.y_coord)]
         polygon = Polygon(points)
@@ -51,8 +54,8 @@ class Building:
             return centroid_point.coords[0]
         else:
             for i in range(self.number_of_points - 3):
-                sub_set_x = self.x_coord[i:i + 3]
-                sub_set_y = self.y_coord[i: i + 3]
+                sub_set_x = self.x_coord[start_index + i: start_index + i + 3]
+                sub_set_y = self.y_coord[start_index + i: start_index + i + 3]
                 points = [(xi, yi) for xi, yi in zip(sub_set_x, sub_set_y)]
                 polygon = Polygon(points)
                 centroid_point = Point(sum(sub_set_x) / 3, sum(sub_set_y) / 3)
