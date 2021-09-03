@@ -14,7 +14,7 @@ import salome
 from salome.geom import geomBuilder
 from salome.smesh import smeshBuilder
 
-from shapefile_reader import origin
+# from shapefile_reader import origin
 
 # Authorship information
 __author__ = "Ruben Persicot"
@@ -28,9 +28,9 @@ __all__ = "Geometry"
 
 # Paths
 auto_config_path = Path.cwd()
-resources_path = Path(Path(auto_config_path).parents[1], "MESH")
-mesh_tetra_path = Path(resources_path, "mesh_tetra")
-geometry_path = Path(resources_path, "geometry")
+MESH_path = Path(Path(auto_config_path).parents[1], "MESH")
+mesh_tetra_path = Path(MESH_path, "mesh_tetra")
+geometry_path = Path(MESH_path, "geometry")
 
 # SALOME initialisation
 salome.salome_init()
@@ -38,21 +38,63 @@ geompy = geomBuilder.New()
 gg = salome.ImportComponentGUI("GEOM")
 smesh = smeshBuilder.New()
 
-# IO : Group containing the lateral face of the cylinder
-# TOP : Group containing the top of the fluid domain
-# GROUND : Group containing the bottom of the fluid domain
-# ROOF : Group containing the top face of each box
-# WALLS : Group containing the lateral faces of each box
-# GROUP_NAMES = ["IO", "TOP", "GROUND", "ROOF", "WALLS"]
-GROUP_NAMES = ["IO", "TOP", "GROUND", "ROOF", "STAR_ROOF", "WALLS", "STAR_WALLS"]
-
 
 class Geometry:
+    """
+    A class used to create a Geometry in SALOME
+
+    SALOME is an open-source software that can be used to generate CAD models and mesh these models. Its Geometry
+    interface allows to create CAD models. The Geometry class creates the geometry of a fluid domain around a set of
+    buildings. Buildings are created thanks to the Building class (for more information read the documentation of the
+    building.py module). The fluid domain surrounding the boxes is created by cutting (boolean operation) the boxes
+    from a cylinder. In order to respect the Best Practice Guidelines (BPG) to perform proper fluid simulations,
+    the position and dimensions of the cylinder depend on the position and dimensions of the boxes.
+
+     ...
+    Attributes
+    ----------
+    buildings: List of Buildings. For more information read the documentation of the building.py module
+    name: str, name of the configuration
+    cut:
+
+    Methods
+    -------
+    _cylinder_properties: List of floats. Compute and return the cylinder position and dimensions. These values depend
+    on the position and dimensions of the boxes and are computed according to the Best Practice Guidelines (BPG) for
+    atmospheric studies.
+
+    _make_cylinder: Create and return a cylinder based on its position and dimensions. These values come from
+    the _cylinder_properties method
+
+    _make_compound: Create every building located in the buildings attribute and aggregate them into a list.
+    Return the district
+
+    _make_cut: Perform and return cut. This object represents the fluid domain surrounding the studied area.
+
+
+    _create_group: Create a geometrical group with a given set of faces and a name.
+
+    create_groups: Create every geometrical group making a complete geometry
+
+    exportXAO: Export the geometry file to the xao format. The file is saved in WIND_MY_STUDY/ATMO_STUDY/MESH/geometry/
+
+    meshing: Mesh the input geometry and export the mesh in the GMF format. The file is saved in
+    WIND_MY_STUDY/ATMO_STUDY/MESH/mesh_tetra/
+    """
+    # IO : Group containing the lateral face of the fluid domain
+    # TOP : Group containing the top of the fluid domain
+    # GROUND : Group containing the bottom of the fluid domain
+    # ROOF : Group containing the top face of non star-building
+    # STAR_ROOF : Group containing the top face of star-buildings
+    # WALLS : Group containing the lateral faces of non star-buildings
+    # STAR_WALLS : Group containing the lateral faces of star-buildings
+    GROUP_NAMES = ["IO", "TOP", "GROUND", "ROOF", "STAR_ROOF", "WALLS", "STAR_WALLS"]
+    cut = None
+
     def __init__(self, buildings, name):
         self.buildings = buildings
         self.name = name
         self.groups = []
-        self.cut = self._make_cut()
 
     def _cylinder_properties(self):
         """
@@ -63,18 +105,18 @@ class Geometry:
         x_cyl = 0
         y_cyl = 0
         z_cyl = 0
-        # Height computed according to the BPG
+        # Height computed according to the BPG i.e. the height of the fluid domain is six times bigger than the tallest
+        # building modeled
         max_height = max([building.height for building in self.buildings])
-        print(max_height)
         cylinder_height = 6 * max_height
-        # Radius computed according to the BPG
+        # Radius computed according to the BPG i.e. the minimum distance between the modeled district and the boarder of
+        # the fluid domain is fifteen times bigger than the height of the tallest building modeled.
         all_x = np.array([])
         all_y = np.array([])
         for building in self.buildings:
-            all_x = np.concatenate((all_x, building.x_coord))
-            all_y = np.concatenate((all_y, building.y_coord))
+            all_x = np.concatenate((all_x, building.exterior_x))
+            all_y = np.concatenate((all_y, building.exterior_y))
         cylinder_radius = 15 * max_height + max([sqrt(xi ** 2 + yi ** 2) for xi, yi in zip(all_x, all_y)])
-        print(cylinder_radius)
         return x_cyl, y_cyl, z_cyl, cylinder_height, cylinder_radius
 
     def _make_cylinder(self):
@@ -95,14 +137,14 @@ class Geometry:
         """
         district = []
         for building in self.buildings:
-            base_vertices = [geompy.MakeVertex(x, y, 0) for (x, y) in zip(building.x_coord, building.y_coord)]
+            base_vertices = [geompy.MakeVertex(x, y, 0) for (x, y) in zip(building.exterior_x, building.exterior_y)]
             exterior_curve = geompy.MakePolyline(base_vertices, True)
             bottom_face = geompy.MakeFaceWires([exterior_curve], 1)
-            if len(building.hole_points) != 0:
+            if len(building.interior_points) != 0:
                 hole_faces = []
-                for hole in building.hole_points:
-                    hole_x_coord = [hole[i][0] - origin[0] for i in range(len(hole))]
-                    hole_y_coord = [hole[i][1] - origin[1] for i in range(len(hole))]
+                for hole in building.interior_points:
+                    hole_x_coord = [hole[i][0] - building.origin[0] for i in range(len(hole))]
+                    hole_y_coord = [hole[i][1] - building.origin[1] for i in range(len(hole))]
                     hole_vertices = [geompy.MakeVertex(x, y, 0) for (x, y) in zip(hole_x_coord, hole_y_coord)]
                     hole_curve = geompy.MakePolyline(hole_vertices, True)
                     hole_face = geompy.MakeFaceWires([hole_curve], 1)
@@ -126,9 +168,15 @@ class Geometry:
         # Display
         geompy.addToStudy(compound, "buildings")
         geompy.addToStudy(cut, "cut")
-        return cut
+        self.cut = cut
 
     def _create_group(self, group_name, group_face):
+        """
+        Create a geometrical group with a given set of faces and a name
+        @param group_name: str
+            name of the group
+        @param group_face: set of faces describing the geometrical group
+        """
         group = geompy.CreateGroup(self.cut, geompy.ShapeType["FACE"])
         if type(group_face) != list:
             geompy.UnionList(group, [group_face])
@@ -138,6 +186,10 @@ class Geometry:
         self.groups.append(group)
 
     def create_groups(self):
+        """
+        Create every geometrical group making a complete geometry
+        """
+        self._make_cut()
         max_height = max([building.height for building in self.buildings])
         *_, cylinder_height, cylinder_radius = self._cylinder_properties()
         # IO
@@ -168,7 +220,7 @@ class Geometry:
                     # its prevents faces from overlapping which would cause code_saturne to crash.
                     if geompy.DotProduct(normal_vector, OZ) == 0:
                         wall_faces.append(wall_face)
-        # STAR WALLS
+            # STAR WALLS
             else:
                 list_of_walls_centers = building.walls_centers
                 for wall in list_of_walls_centers:
@@ -182,18 +234,34 @@ class Geometry:
         group_faces = [io_face, top_face, ground_face, roof_faces, star_roof_faces, wall_faces, star_wall_faces]
 
         # Naming
-        for group_name, group_face in zip(GROUP_NAMES, group_faces):
+        for group_name, group_face in zip(self.GROUP_NAMES, group_faces):
             self._create_group(group_name, group_face)
-
-    def get_groups(self):
-        """
-        Return the geometrical groups
-        """
-        return self.groups
 
     def exportXAO(self):
         """
         Export the geometry file to the xao format
+        The file is saved in WIND_MY_STUDY/ATMO_STUDY/MESH/geometry/
         """
-        xao_file_path = Path(geometry_path, "test.xao")
+        xao_file_path = Path(geometry_path, self.name + ".xao")
         geompy.ExportXAO(self.cut, self.groups, [], "author", str(xao_file_path))
+
+    def meshing(self):
+        """
+        Mesh the input geometry and export the mesh in the GMF format.
+        The file is saved in WIND_MY_STUDY/ATMO_STUDY/MESH/mesh_tetra/
+        """
+        tetra = smesh.Mesh(self.cut, "cut:tetra")
+        # Define 3D algorithm and hypothesis
+        algo3d = tetra.Tetrahedron(smeshBuilder.FULL_NETGEN)
+        params = algo3d.Parameters()
+        params.SetMinSize(1)
+        # params.SetMaxSize(5)
+        algo3d.SetFineness(1)
+        # Mesh the groups
+        for group in self.groups:
+            tetra.Group(group)
+        # Compute the mesh
+        tetra.Compute()
+        # Export the mesh as GMF file in the WIND_ATMO_STUDY/ATMO_STUDY/MESH/mesh_tetra/ folder
+        gmf_file_path = Path(mesh_tetra_path, self.name + ".mesh")
+        tetra.ExportGMF(str(gmf_file_path))

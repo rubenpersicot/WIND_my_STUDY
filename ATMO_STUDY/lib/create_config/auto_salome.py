@@ -5,7 +5,7 @@
 Script used to automate the creation of SALOME models
 """
 
-from configurations import configuration_1, configuration_2, configuration_3, configuration_4, configuration_5
+from study_configurations import configuration_1, configuration_2, configuration_3, configuration_4, configuration_5
 
 # Authorship information
 __author__ = "Ruben Persicot"

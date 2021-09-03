@@ -23,7 +23,7 @@ the input wind in atmospheric simulations.
 ATMO_STUDY folder.
 
 ## Installation
-### 1. Softwares
+### 1. Software
 
 - [code_saturne](https://www.code-saturne.org/cms/)
 ```bash
@@ -95,6 +95,3 @@ To be completed
 
 ## Credits
 [Antoine Brichot](https://www.linkedin.com/in/antoine-brichot/), [Benoît Cuilhé](https://www.linkedin.com/in/beno%C3%AEt-cuilh%C3%A9-93660510b/), [Ruben Persicot](https://github.com/rubenpersicot), [Martin Ferrand](https://github.com/MartinFerrand)
-
-## License
-[To be defined](https://choosealicense.com/)

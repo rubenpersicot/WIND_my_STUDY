@@ -2,17 +2,16 @@
 # -*- coding: utf-8 -*-
 
 """
-Add module description
+Module defining the Building class
 """
 
 import numpy as np
 from pathlib import Path
-from shapely.geometry import Point, Polygon, LineString
 
 import salome
 from salome.geom import geomBuilder
 
-from shapefile_reader import origin
+from shapefile_reader import shapefile_origin
 
 # Authorship information
 __author__ = "Ruben Persicot"
@@ -36,41 +35,95 @@ gg = salome.ImportComponentGUI("GEOM")
 
 
 class Building:
-    def __init__(self, base_points, hole_points, height, star_bool):
-        self.base_points = base_points
-        self.hole_points = hole_points
-        self.height = max(1, height)
-        self.star_bool = star_bool
-        self.number_of_points = len(self.base_points)
-        self.x_coord = np.array([self.base_points[i][0] for i in range(self.number_of_points)]) - origin[0]
-        self.y_coord = np.array([self.base_points[i][1] for i in range(self.number_of_points)]) - origin[1]
-        self.centroid = self._get_centroid()
+    """
+    A class used to create a Building from shapefile data
 
-    def _get_centroid(self, start_index=0):
-        centroid_point = Point(sum(self.x_coord) / self.number_of_points, sum(self.y_coord) / self.number_of_points)
-        points = [(xi, yi) for xi, yi in zip(self.x_coord, self.y_coord)]
-        polygon = Polygon(points)
-        if centroid_point.within(polygon):
-            return centroid_point.coords[0]
-        else:
-            for i in range(self.number_of_points - 3):
-                sub_set_x = self.x_coord[start_index + i: start_index + i + 3]
-                sub_set_y = self.y_coord[start_index + i: start_index + i + 3]
-                points = [(xi, yi) for xi, yi in zip(sub_set_x, sub_set_y)]
-                polygon = Polygon(points)
-                centroid_point = Point(sum(sub_set_x) / 3, sum(sub_set_y) / 3)
-                if centroid_point.within(polygon):
-                    return centroid_point.coords[0]
+    ...
+    Attributes
+    ----------
+    exterior_points: tuple
+        Tuple of exterior points
+    interior_points: tuple
+        Tuple of interior points. It is empty if the building does not have holes. Otherwise, this tuple contains a tuple
+        for each hole.
+        Example: interior_points = [[(hole_1_point_1),...,(hole_1_point_L1)],...,[(hole_n_point_1),...,(hole_n_point_Ln)]]
+    centroid: list
+        Center of the face at the bottom of the building.
+    height: float
+        Height of the building
+    star_bool: bool
+        Boolean, is equal to True if the building is a star-building
+
+    Methods
+    -------
+    exterior_x:
+        Return an array containing the x-coordinates of exterior points.
+    exterior_y:
+        Return an array containing the y-coordinates of exterior points.
+    roof_center:
+        Create and return the top face of the building
+    walls_centers:
+        Create and return the lateral faces of the building
+   """
+
+    def __init__(self, base_points, centroid, height, star_bool, min_height=1, origin=shapefile_origin):
+        self.interior_points = base_points[1]
+        self.exterior_points = base_points[0]
+        self.centroid = centroid
+        self.height = max(min_height, height)
+        self.star_bool = star_bool
+        self.origin = origin
+
+    @property
+    def exterior_x(self):
+        """
+        @return: Array containing the x-coordinates of exterior points
+        """
+        return np.array([points[0] for points in self.exterior_points]) - self.origin[0]
+
+    @property
+    def exterior_y(self):
+        """
+        @return: Array containing the y-coordinates of exterior points
+        """
+        return np.array([points[1] for points in self.exterior_points]) - self.origin[1]
 
     @property
     def roof_center(self):
-        return geompy.MakeVertex(self.centroid[0], self.centroid[1], self.height)
+        """
+        Create and return the top face of the building
+        @return: GEOM._objref_GEOM_Object representing the building's roof center
+        """
+        return geompy.MakeVertex(self.centroid[0] - self.origin[0], self.centroid[1] - self.origin[1], self.height)
 
     @property
     def walls_centers(self):
+        """
+        Create and return the lateral faces of the building
+        @return: List of GEOM._objref_GEOM_Object, each element represents the center of one of the walls.
+        """
+        # The x and y coordinates of this point correspond to the coordinates of the middle of the segment lying at
+        # the bottom of the wall.
+        # The z coordinate of this point should be equal to self.height/2. However, by giving such value to SALOME, the
+        # software fails to identify the wall faces properly. When to building are about the same height and are close
+        # from each other SALOME may select twice the same face. Using z = 9 * self.height / 100 enables to circumvent
+        # this issue.
         walls_centers = []
-        for i in range(self.number_of_points - 1):
+        # Exterior walls 
+        number_of_exterior_points = len(self.exterior_x)
+        for i in range(number_of_exterior_points - 1):
             walls_centers.append(
-                geompy.MakeVertex((self.x_coord[i] + self.x_coord[i + 1]) / 2, (self.y_coord[i] + self.y_coord[i + 1]) / 2,
+                geompy.MakeVertex((self.exterior_x[i] + self.exterior_x[i + 1]) / 2,
+                                  (self.exterior_y[i] + self.exterior_y[i + 1]) / 2,
                                   99 * self.height / 100))
+        # Interior walls
+        if len(self.interior_points) != 0:
+            for hole in self.interior_points:
+                hole_x_coord = [hole_point[0] - self.origin[0] for hole_point in hole]
+                hole_y_coord = [hole_point[1] - self.origin[1] for hole_point in hole]
+                for j in range(len(hole) - 1):
+                    walls_centers.append(
+                        geompy.MakeVertex((hole_x_coord[j] + hole_x_coord[j + 1]) / 2,
+                                          (hole_y_coord[j] + hole_y_coord[j + 1]) / 2,
+                                          99 * self.height / 100))
         return walls_centers

@@ -1,17 +1,15 @@
 # Folders and file to ignore
-CASE_CONFIG/
-MESHGEMS/
-profil_meteo/
-RUN_ATMO_STUDY/
+# ATMO STUDY
+ATMO_STUDY/CASE_CONFIG
+ATMO_STUDY/MESH
 .idea/
-*.mesh
-*.med
-*.xao
-study_manager_config.xml
 __pycache__/
-/ATMO_STUDY/MESH/mesh_hexa/
-1qgis
-shapefile/
-topography/
-coordinates/
-2salome_shp_to_geometry_file
+ATMO_STUDY/lib/create_config/box_deprecated
+study_manager_config.xml
+# MESHGEMS
+MESHGEMS/
+# profil_meteo/
+profil_meteo/
+# RUN_ATMO_STUDY
+RUN_ATMO_STUDY/
+

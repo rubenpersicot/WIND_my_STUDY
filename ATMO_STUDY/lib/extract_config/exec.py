@@ -137,9 +137,9 @@ write_coordinates_in_csv(os.path.join(path_qgis_output, 'bats_coords.csv'))
 path_csv = os.path.join("file:///", path_qgis_output,
                         "bats_coords.csv?encoding=%s&delimiter=%s&xField=%s&yField=%s&crs=%s" % (
                             "UTF-8", ";", "long(x)", "lat(y)", "epsg:4326"))
-
+print(path_csv)
 bats_coords = load_vector_layer(path_csv, provider_name="delimitedtext")
-write_in_shp(bats_coords, os.path.join(path_qgis_output, 'bats_coords.shp'), False)
+write_in_shp(bats_coords, os.path.join(path_qgis_output, 'bats_coords.shp'), True)
 result = processing.run("qgis:reprojectlayer", {'INPUT': os.path.join(path_qgis_output, 'bats_coords.csv'),
                                                 'TARGET_CRS': QgsCoordinateReferenceSystem('IGNF:LAMB93'),
                                                 'OUTPUT': os.path.join(path_qgis_output,
@@ -165,6 +165,22 @@ domain_radius = study_radius + compute_max_distance(x_barycentre, y_barycentre, 
 batstar_path = os.path.join(path_qgis_output, 'batstar.shp')
 buffer_path = os.path.join(path_qgis_output, 'buffer.shp')
 
+#processing.run('qgis:selectbylocation', {'INPUT': layer_dict["bats"][2], 'PREDICATE': [1],
+                                         # 'INTERSECT': os.path.join(path_qgis_output, 'bats_coords.shp'),
+                                         # 'METHOD': 0})
+
+
+
+processing.run("qgis:buffer",
+               {'INPUT': os.path.join(path_qgis_output, 'barycentre_reprojected.shp'), 'DISTANCE': domain_radius,
+                'SEGMENTS': 20, 'END_CAP_STYLE': 0, 'JOIN_STYLE': 0, 'MITER_LIMIT': 2, 'DISSOLVE': False,
+                'OUTPUT': buffer_path})
+buffer = load_vector_layer(buffer_path)
+
+# Relimitation of shapefiles on the buffer and loading of the new shapefiles
+for key in layer_dict.keys():
+    relimit_buffer(layer_dict[key][0], buffer_path, layer_dict[key][1])
+
 processing.run('qgis:selectbylocation', {'INPUT': layer_dict["bats"][2], 'PREDICATE': [0],
                                          'INTERSECT': os.path.join(path_qgis_output, 'barycentre_reprojected.shp'),
                                          'METHOD': 0})
@@ -173,15 +189,8 @@ selection = layer_dict["bats"][2].selectedFeatures()
 write_in_shp(layer_dict["bats"][2], batstar_path, True)
 
 batstar_selected = QgsVectorLayer(batstar_path, '', 'ogr')  # besoin d un nom different de batstar ???
-
-processing.run("qgis:buffer",
-               {'INPUT': os.path.join(path_qgis_output, 'barycentre_reprojected.shp'), 'DISTANCE': domain_radius,
-                'SEGMENTS': 20, 'END_CAP_STYLE': 0, 'JOIN_STYLE': 0, 'MITER_LIMIT': 2, 'DISSOLVE': False,
-                'OUTPUT': buffer_path})
-buffer = load_vector_layer(buffer_path)
-
-## Relimitation of shapefiles on the buffer and loading of the new shapefiles
-for key in layer_dict.keys():
-    relimit_buffer(layer_dict[key][0], buffer_path, layer_dict[key][1])
-
+# processing.run("native:selectbylocation", {'INPUT':'/home/wind/Ruben/WIND_my_STUDY/ATMO_STUDY/MESH/shapefile/bats.shp','PREDICATE':[1],'INTERSECT':'delimitedtext://file:///home/wind/Ruben/WIND_my_STUDY/ATMO_STUDY/MESH/shapefile/bats_coords.csv?type=csv&delimiter=;&maxFields=10000&detectTypes=yes&xField=long(x)&yField=lat(y)&crs=EPSG:4326&spatialIndex=yes&subsetIndex=no&watchFile=no','METHOD':0})
+# selection = layer_dict["bats"][2].selectedFeatures()
+# write_in_shp(layer_dict["bats"][2], batstar_path, True)
+# batstar_selected = QgsVectorLayer(batstar_path, '', 'ogr')  # besoin d un nom different de batstar ???
 qgs.exitQgis()

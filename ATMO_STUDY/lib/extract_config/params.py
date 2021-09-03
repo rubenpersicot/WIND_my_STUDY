@@ -31,11 +31,8 @@ qgis_prefix_path = "/usr"
 qgis_plugins_path = qgis_prefix_path + "/share/qgis/python/plugins/"
 
 #   Name and coordinates of buildings (latitude then longitude)
-# coordinates = [['sdel', 48.664546,  2.366903],
-#                  ['da salva', 48.663303,  2.364705],
-#                  ['jsp', 48.662325,  2.371123],
-#                  ['La roseraie', 48.671403, 2.379829]]
-coordinates = [['villemoison',48.661962591455335, 2.331035535837897]]
+#coordinates = [['bat_1', 48.662561625044084, 2.3802038150578766], ["bat2", 48.66272526264968, 2.381504698017436]]
+coordinates = [['1', 48.66738379285402, 2.3734670175925836]]
 # Study radius in meters
 study_radius = 100
 
