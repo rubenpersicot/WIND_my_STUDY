@@ -1,10 +1,10 @@
 # Folders and file to ignore
 # ATMO STUDY
-ATMO_STUDY/CASE_CONFIG/
+ATMO_STUDY/CASE_CONFIG
 ATMO_STUDY/MESH
 .idea/
 __pycache__/
-ATMO_STUDY/lib/create_config/box_deprecated/
+ATMO_STUDY/lib/create_config/box_deprecated
 study_manager_config.xml
 # MESHGEMS
 MESHGEMS/

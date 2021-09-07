@@ -1,11 +1,4 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-
-"""
-Module containing the user parameters
-"""
-
-import sys
+import numpy as np
 from pathlib import Path
 
 # Authorship information
@@ -31,10 +24,9 @@ qgis_prefix_path = "/usr"
 qgis_plugins_path = qgis_prefix_path + "/share/qgis/python/plugins/"
 
 #   Name and coordinates of buildings (latitude then longitude)
-#coordinates = [['bat_1', 48.662561625044084, 2.3802038150578766], ["bat2", 48.66272526264968, 2.381504698017436]]
-coordinates = [['1', 48.66738379285402, 2.3734670175925836]]
+buildings_coordinates = np.array([[48.66455531718257, 2.366904921390567], [48.66450329418846, 2.3661172510613797]])
 # Study radius in meters
-study_radius = 100
+extra_length = 50
 
 # Choice of layers
 buildings_bool = True
