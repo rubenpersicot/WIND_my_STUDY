@@ -1,8 +1,0 @@
-FORMAT
-type: ensight gold
-
-GEOMETRY
-model: results_boundary.geo
-
-VARIABLE
-scalar per element:                        mpi_rank_id       results_boundary.mpi_rank_id

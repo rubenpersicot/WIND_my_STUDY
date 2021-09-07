@@ -24,7 +24,7 @@ qgis_prefix_path = "/usr"
 qgis_plugins_path = qgis_prefix_path + "/share/qgis/python/plugins/"
 
 #   Name and coordinates of buildings (latitude then longitude)
-buildings_coordinates = np.array([[48.66455531718257, 2.366904921390567], [48.66450329418846, 2.3661172510613797]])
+buildings_coordinates = np.array([[48.666966590114605, 2.372655608735163], [48.66697825679851, 2.3716965113310975]])
 # Study radius in meters
 extra_length = 50
 

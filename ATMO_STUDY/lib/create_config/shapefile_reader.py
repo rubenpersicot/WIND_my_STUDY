@@ -28,18 +28,14 @@ shapefile_path = Path(MESH_path, "shapefile")
 def read_shapefile(file: str):
     """
     Read a shapefile and return data relative to each building
-
     @param file: str
         The name of the shapefile located in WIND_MY_STUDY/ATMO_STUDY/MESH/shapefile/
-
     @return:
     features: List containing the data of each building
-
     shapefile_coords: Tuple containing the base coordinates of each building. The first element is a tuple of exterior points.
     The second element is a tuple of interior points. It is empty if the building does not have holes. Otherwise, this
     tuple contains a tuple for each hole.
     Example: interior_points = [[(hole_1_point_1),...,(hole_1_point_L1)],...,[(hole_n_point_1),...,(hole_n_point_Ln)]]
-
     centroids: List containing the centroid of each building
     """
     shapes = shapefile.Reader(str(Path(shapefile_path, file)))
@@ -62,7 +58,7 @@ def read_shapefile(file: str):
     return features, shapefile_coords, centroids
 
 
-def get_origin(file="barycentre_reprojected.shp"):
+def get_origin(file="centroid_coordinates.shp"):
     """
     Open a shapefile and return its barycenter
     @param file: str
@@ -80,7 +76,7 @@ def get_origin(file="barycentre_reprojected.shp"):
             return "Error: the shapefile describing the centroid of the domain is invalid"
 
 
-def get_star_ids(file="batstar.shp"):
+def get_star_ids(file="star_buildings.shp"):
     """
     Open a shapefile and return a list containing the ids of each building represented in the file.
     In practice, this function is used to collect the ids of all star-buildings i.e. buildings of interest.

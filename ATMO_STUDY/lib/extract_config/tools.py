@@ -47,6 +47,16 @@ def load_vector_layer(path, provider_name="ogr"):
 
 
 def topographic_dict():
+    """
+    Create and return a dictionary to manage topographical data
+    Example: layer_dict = {'topographical_type': ['path_to_database',
+                                                  'path_to_shapefile',
+                                                   corresponding_vector_layer]}
+
+    Example: layer_dict = {'bats': ['/home/wind/Ruben/WIND_my_STUDY/ATMO_STUDY/MESH/topography/topo93/BATI/BATIMENT.shp',
+                                    '/home/wind/Ruben/WIND_my_STUDY/ATMO_STUDY/MESH/shapefile/bats.shp',
+                                    <QgsVectorLayer: '' (ogr)>]}
+    """
     layer_dict = {}
     if buildings_bool:
         layer_dict["bats"] = [os.path.join(path_data_topo, "BATI/BATIMENT.shp"),
@@ -66,6 +76,12 @@ def topographic_dict():
 
 
 def write_coordinates_in_csv(array, file):
+    """
+    @param array: numpy array
+        array of coordinates, please note that the first coordinate is the y-coordinate
+        Example : array = np.array([[y0, x0]])
+    @param file: csv file containing the coordinates stored in the array
+    """
     with open(file, 'w', newline='') as csvfile:
         writer = csv.writer(csvfile, delimiter=';')
         writer.writerow(['lat(y)', 'long(x)'])
@@ -74,17 +90,34 @@ def write_coordinates_in_csv(array, file):
 
 
 def shapefile_from_coordinates(array, array_name):
+    """
+    Create a shapefile made of points
+    @param array: numpy array
+        array containing points coordinates
+    @param array_name: str
+        name of the array
+    @return: shapefile made of points stored in the input array.
+    Its name is "array_name.shp"
+    """
     path_csv = os.path.join(path_qgis_output, array_name + ".csv")
     write_coordinates_in_csv(array, os.path.join(path_csv))
     processing.run("native:reprojectlayer",
-                   {
-                       'INPUT': 'delimitedtext://file://' + path_csv + '?type=csv&delimiter=;&maxFields=10000&detectTypes=yes&xField=long(x)&yField=lat(y)&crs=EPSG:4326&spatialIndex=yes&subsetIndex=no&watchFile=no',
-                       'TARGET_CRS': QgsCoordinateReferenceSystem('IGNF:LAMB93'),
-                       'OPERATION': '+proj=pipeline +step +proj=unitconvert +xy_in=deg +xy_out=rad +step +proj=lcc +lat_0=46.5 +lon_0=3 +lat_1=44 +lat_2=49 +x_0=700000 +y_0=6600000 +ellps=GRS80',
-                       'OUTPUT': os.path.join(path_qgis_output, array_name + ".shp")})
+                   {'INPUT': 'delimitedtext://file://' + path_csv + '?type=csv&delimiter=;&maxFields=10000&detectTypes=yes&xField=long(x)&yField=lat(y)&crs=EPSG:4326&spatialIndex=yes&subsetIndex=no&watchFile=no',
+                    'TARGET_CRS': QgsCoordinateReferenceSystem('IGNF:LAMB93'),
+                    'OPERATION': '+proj=pipeline +step +proj=unitconvert +xy_in=deg +xy_out=rad +step +proj=lcc +lat_0=46.5 +lon_0=3 +lat_1=44 +lat_2=49 +x_0=700000 +y_0=6600000 +ellps=GRS80',
+                    'OUTPUT': os.path.join(path_qgis_output, array_name + ".shp")})
 
 
 def compute_study_centroid():
+    """
+    Computes and return the coordinates of the study's centroid in the CRS EPSG:4326
+    These coordinates are computed thanks to the coordinates of the star buildings which are stored in
+    the numpy array buildings_coordinates.
+    NOTE: This function might seem redundant with the one called "centroid_XY_coordinates". It is not and these two
+    functions should not be mistaken.
+    @return: float
+    x-coordinate, y-coordinate
+    """
     x = sum(buildings_coordinates[:, 0]) / len(buildings_coordinates)
     y = sum(buildings_coordinates[:, 1]) / len(buildings_coordinates)
     return x, y
@@ -92,10 +125,9 @@ def compute_study_centroid():
 
 def centroid_XY_coordinates():
     """
-    Open a shapefile and return its barycenter
-    @param file: str
-        Name of the shapefile located in WIND_MY_STUDY/ATMO_STUDY/MESH/shapefile/
-    @return: List containing the x,y coordinates of the barycenter
+    Return the coordinates of the study's centroid in the CRS LAMB93
+    @return: numpy array
+        array containing the x-coordinate and the y-coordinate
     """
     shapes = shapefile.Reader(os.path.join(path_qgis_output, "centroid_coordinates.shp"))
     features = shapes.shapeRecords()
@@ -109,6 +141,12 @@ def centroid_XY_coordinates():
 
 
 def compute_study_radius():
+    """
+    Compute and return the study radius
+    This value is computed so that every star building studied  gets selected by the function create_buffer().
+    @return: float
+        study_radius
+    """
     centroid_coordinates = centroid_XY_coordinates()
     buildings_coordinates_LAMB93 = np.zeros((len(buildings_coordinates), 2))
     shapes = shapefile.Reader(os.path.join(path_qgis_output, "star_coordinates.shp"))
@@ -125,9 +163,14 @@ def compute_study_radius():
     return max(distances) + extra_length
 
 
-def create_buffer(buffer_layer):
+def create_buffer():
+    """
+    Create a buffer shapefile which center corresponds to the study centroid. It's radius is computed by
+    using the function compute_study_radius()
+    @return:
+    """
     study_radius = compute_study_radius()
-    path_buffer = os.path.join(path_qgis_output, buffer_layer + ".shp")
+    path_buffer = os.path.join(path_qgis_output, "buffer.shp")
     processing.run("native:buffer",
                    {'INPUT': os.path.join(path_qgis_output, 'centroid_coordinates.shp'),
                     'DISTANCE': float(study_radius), 'SEGMENTS': 20, 'END_CAP_STYLE': 0, 'JOIN_STYLE': 0,
@@ -137,6 +180,18 @@ def create_buffer(buffer_layer):
 
 
 def extract_from_BATI(layer_dict, intersect_layer, output_layer):
+    """
+    Extract features from BATIMENT.shp which intersect with "intersect_layer", create a new layer with these
+    features and save it as a shapefile.
+    Key function of the script. Allows to perform the selection extremely quickly without having to iterate over
+    each building of the database which would take a tremendous amount of time
+    @param layer_dict: dict
+        topographical dictionary, see the function topographic_dict()
+    @param intersect_layer: str
+        path to intersect layer
+    @param output_layer: str
+        path to output layer
+    """
     BATI_layer = QgsVectorLayer(os.path.join(path_data_topo, "BATI/BATIMENT.shp"),
                                 "", "ogr")
     processing.run("native:selectbylocation",
@@ -149,3 +204,22 @@ def extract_from_BATI(layer_dict, intersect_layer, output_layer):
     processing.run("native:saveselectedfeatures",
                    {'INPUT': BATI_layer,
                     'OUTPUT': os.path.join(path_qgis_output, output_layer + ".shp")})
+
+
+def get_star_ids(file="star_buildings.shp"):
+    """
+    Open a shapefile and return a list containing the ids of each building represented in the file.
+    In practice, this function is used to collect the ids of all star-buildings i.e. buildings of interest.
+    @param file: str
+        Name of the shapefile to analyse
+    @return: List of strings. Each string is the id of a building
+    Ex : 'BATIMENT0000000247331496'
+    """
+    shapes = shapefile.Reader(os.path.join(path_qgis_output, file))
+    features = shapes.shapeRecords()
+    number_of_star_buildings = len(features)
+    star_ids = []
+    for j in range(number_of_star_buildings):
+        star_ids.append(features[j].record[0])
+    return star_ids
+

@@ -14,26 +14,31 @@ __maintainer__ = "Ruben Persicot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 
-import os
-
 from tools import *
 
-# Gather topographic data and create a dictionnary of layers
-layer_dict = topographic_dict()
 
-# Create buildings coordinates
-shapefile_from_coordinates(buildings_coordinates, "star_coordinates")
+def extract():
+    # Gather topographic data and create a dictionary of layers
+    layer_dict = topographic_dict()
 
-# Compute and create study centroid
-x, y = compute_study_centroid()
-centroid_coordinates = np.array([[x, y]])
-shapefile_from_coordinates(centroid_coordinates, "centroid_coordinates")
+    # Create buildings coordinates
+    shapefile_from_coordinates(buildings_coordinates, "star_coordinates")
 
-# Create buffer
-create_buffer("buffer")
+    # Compute and create study centroid
+    x, y = compute_study_centroid()
+    centroid_coordinates = np.array([[x, y]])
+    shapefile_from_coordinates(centroid_coordinates, "centroid_coordinates")
 
-# Recover study buildings
-extract_from_BATI(layer_dict, "buffer", "study_buildings")
+    # Create buffer
+    create_buffer()
 
-# Recover star buildings
-extract_from_BATI(layer_dict, "star_coordinates", "star_buildings")
+    # Recover study buildings
+    extract_from_BATI(layer_dict, "buffer", "study_buildings")
+
+    # Recover star buildings
+    extract_from_BATI(layer_dict, "star_coordinates", "star_buildings")
+
+
+if __name__ == "__main__":
+    extract()
+

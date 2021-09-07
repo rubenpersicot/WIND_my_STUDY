@@ -6,10 +6,8 @@ This script enables to create a geometrical object described by a shepefile and 
 """
 
 from pathlib import Path
-
 import salome
 from salome.geom import geomBuilder
-
 from building import Building
 from building_geometry import Geometry
 from shapefile_reader import read_shapefile, star_ids
@@ -35,7 +33,7 @@ geompy = geomBuilder.New()
 gg = salome.ImportComponentGUI("GEOM")
 
 buildings = []
-features, shapefile_coords, centroids = read_shapefile("bats.shp")
+features, shapefile_coords, centroids = read_shapefile("study_buildings.shp")
 number_of_buildings = len(features)
 for j in range(number_of_buildings):
     # Get the points at the base of the building
@@ -48,9 +46,9 @@ for j in range(number_of_buildings):
         building = Building(shapefile_coords[j], centroids[j], attribute[18], star_bool)
         buildings.append(building)
 
-if __name__ == "__main__":
-    geometry = Geometry(buildings, "test")
-    geometry.create_groups()
-    geometry.exportXAO()
-    geometry.meshing()
-    salome.sg.updateObjBrowser()
+
+geometry = Geometry(buildings, "demo_OMNI")
+geometry.create_groups()
+geometry.exportXAO()
+geometry.meshing()
+salome.sg.updateObjBrowser()

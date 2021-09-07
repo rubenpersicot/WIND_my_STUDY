@@ -7,7 +7,7 @@ from salome.geom import geomBuilder
 from salome.smesh import smeshBuilder
 import SMESH
 
-GROUP_NAMES = ["IO", "TOP", "GROUND", "ROOF", "WALLS"]
+GROUP_NAMES = ["IO", "TOP", "GROUND", "ROOF", "STAR_ROOF", "WALLS", "STAR_WALLS"]
 
 # Authorship information
 __author__ = "Ruben Persicot"
@@ -50,7 +50,7 @@ def convert_mesh_to_med():
                 if name == "IO":
                     criterion.Tolerance = 1
                 else:
-                    criterion.Tolerance = 0.01
+                    criterion.Tolerance = 0.005
                 filter = smesh.CreateFilterManager().CreateFilter()
                 filter.SetCriteria([criterion])
                 filters.append(filter)

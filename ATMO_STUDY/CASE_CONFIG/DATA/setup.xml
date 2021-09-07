@@ -54,6 +54,8 @@
     <boundary label="BC_3" name="3" nature="inlet">ROOF</boundary>
     <boundary label="BC_4" name="4" nature="wall">TOP</boundary>
     <boundary label="BC_5" name="5" nature="wall">WALLS</boundary>
+    <boundary label="BC_6" name="6" nature="wall">STAR_ROOF</boundary>
+    <boundary label="BC_7" name="7" nature="wall">STAR_WALLS</boundary>
     <inlet label="BC_2" field_id="none">
       <turbulence choice="hydraulic_diameter">
         <hydraulic_diameter>1</hydraulic_diameter>
@@ -71,19 +73,32 @@
       </velocity_pressure>
     </inlet>
     <wall label="BC_4" field_id="none">
-      <velocity_pressure choice="off"/>
+      <velocity_pressure choice="off">
+        <dirichlet name="velocity" component="0">0</dirichlet>
+        <dirichlet name="velocity" component="1">0</dirichlet>
+        <dirichlet name="velocity" component="2">0</dirichlet>
+      </velocity_pressure>
     </wall>
     <wall label="BC_5" field_id="none">
-      <velocity_pressure choice="off"/>
+      <velocity_pressure choice="off">
+        <dirichlet name="velocity" component="0">0</dirichlet>
+        <dirichlet name="velocity" component="1">0</dirichlet>
+        <dirichlet name="velocity" component="2">0</dirichlet>
+      </velocity_pressure>
     </wall>
     <wall label="BC_1" field_id="none">
+      <velocity_pressure choice="off"/>
+    </wall>
+    <wall label="BC_6" field_id="none">
+      <velocity_pressure choice="off"/>
+    </wall>
+    <wall label="BC_7" field_id="none">
       <velocity_pressure choice="off"/>
     </wall>
   </boundary_conditions>
   <calculation_management>
     <block_io/>
     <partitioning/>
-    <run_type>mesh preprocess</run_type>
     <start_restart>
       <frozen_field status="off"/>
     </start_restart>
@@ -143,7 +158,7 @@
     </mesh_cartesian>
     <mesh_smoothing status="off"/>
     <meshes_list>
-      <mesh name="configuration_1_alpha2.med"/>
+      <mesh name="demo_OMNI.med"/>
       <meshdir name="../MESH/mesh_hexa"/>
     </meshes_list>
     <periodicity/>

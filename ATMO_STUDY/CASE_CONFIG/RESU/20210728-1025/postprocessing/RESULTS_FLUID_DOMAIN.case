@@ -1,8 +1,0 @@
-FORMAT
-type: ensight gold
-
-GEOMETRY
-model: results_fluid_domain.geo
-
-VARIABLE
-scalar per element:                        mpi_rank_id       results_fluid_domain.mpi_rank_id
