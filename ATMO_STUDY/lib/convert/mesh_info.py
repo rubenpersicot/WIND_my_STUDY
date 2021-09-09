@@ -4,7 +4,10 @@
 """
 Add description
 """
-
+import struct
+import shapefile
+from shapely.geometry import Point, shape
+import numpy as np
 from collections import Counter
 from ctypes import *
 from pathlib import Path
@@ -21,6 +24,7 @@ __status__ = "Production"
 # Paths
 convert_path = Path.cwd()
 resources_path = Path(Path(convert_path).parents[1], "MESH")
+shapefile_path = Path(resources_path, "shapefile")
 mesh_tetra_path = Path(resources_path, "mesh_tetra")
 mesh_hexa_path = Path(resources_path, "mesh_hexa")
 
@@ -86,7 +90,54 @@ class Mesh:
             outter_tags += str(tag) + ","
         return outter_tags[:-1]
 
+    def triangle_centroid_and_tag(self, triangle_array):
+        vertices = np.zeros((3, 4))
+        vertices_start_index = self.geometry_index[0]
+        for i, index in enumerate(triangle_array[0, :-1]):
+            vertex_line = self.lines[index + vertices_start_index]
+            temp_data = [float(elem) for elem in str.split(vertex_line)]
+            vertex = np.array([temp_data[:-1]])
+            vertices[i, :3] = vertex
+        centroid_and_tag = np.sum(vertices, axis=0) / 3
+        centroid_and_tag[3] = triangle_array[0][3] #tag
+        return centroid_and_tag
 
+    def representative_triangles(self):
+        total_triangles = self.geometry[2]
+        triangles_index = self.geometry_index[2]
+        first_line = self.lines[triangles_index + 1]
+        first_triangle = np.array([[int(elem) for elem in str.split(first_line)]])
+        centroids_and_tags = np.array([self.triangle_centroid_and_tag(first_triangle)])
+        print(centroids_and_tags[:, 3])
+        for line in self.lines[triangles_index + 2 + 1: triangles_index + total_triangles]:
+            triangle_temp = np.array([[int(elem) for elem in str.split(line)]])
+            if triangle_temp[0, 3] not in centroids_and_tags[:, 3]:
+                triangle_temp = np.array([self.triangle_centroid_and_tag(triangle_temp)])
+                centroids_and_tags = np.concatenate((centroids_and_tags, triangle_temp))
+        return centroids_and_tags
+
+    def read_shapefile(self):
+        star_tags = []
+        centroids_and_tags = self.representative_triangles()
+        tags = centroids_and_tags[:,3]
+        points = [Point(coordinates) for coordinates in centroids_and_tags[:, :3]]
+        shapes = shapefile.Reader(str(Path(shapefile_path, "star_buildings.shp")))
+        features = shapes.shapeRecords()
+        for feature in features:
+            building = feature.shape.__geo_interface__
+            shp_geom = shape(building)
+            for i, point in enumerate(points):
+                if shp_geom.contains(point):
+                    star_tags.append(tags[i])
+        return star_tags
+
+
+
+test_mesh = Mesh("configuration_4_n3.mesh")
+test_mesh.read_shapefile()
+# test_arr = np.array([[3, 4, 1, 292]])
+# test_mesh.representative_triangles()
+# print(len(test_mesh.get_list_of_tags()))
 # class Mesh:
 #     def __init__(self, name):
 #         self.name = name
