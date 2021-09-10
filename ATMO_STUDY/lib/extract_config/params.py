@@ -24,11 +24,10 @@ qgis_prefix_path = "/usr"
 qgis_plugins_path = qgis_prefix_path + "/share/qgis/python/plugins/"
 
 #   Name and coordinates of buildings (latitude then longitude)
-buildings_coordinates = np.array([[48.666966590114605, 2.372655608735163], [48.66697825679851, 2.3716965113310975]])
+buildings_coordinates = np.array([[48.66273247124418, 2.352971796792401], [48.663064050370274, 2.3516640619139535]])
 # Study radius in meters
 extra_length = 50
-
-# Choice of layers
+# Choice of topographical data to model
 buildings_bool = True
 water_bool = True
 watercourse_bool = False

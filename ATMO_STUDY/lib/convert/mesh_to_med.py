@@ -1,6 +1,10 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
+"""
+This script converts a mesh file under the .mesh format into a mesh file under the .med format
+"""
+
 from pathlib import Path
 import salome
 from salome.geom import geomBuilder
@@ -48,9 +52,9 @@ def convert_mesh_to_med():
             for i, name in enumerate(group_names):
                 criterion = smesh.GetCriterion(SMESH.FACE, SMESH.FT_BelongToGeom, groups[i])
                 if name == "IO":
-                    criterion.Tolerance = 1
+                    criterion.Tolerance = 5
                 else:
-                    criterion.Tolerance = 0.005
+                    criterion.Tolerance = 0.5
                 filter = smesh.CreateFilterManager().CreateFilter()
                 filter.SetCriteria([criterion])
                 filters.append(filter)

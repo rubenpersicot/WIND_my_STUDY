@@ -7,7 +7,7 @@ This module is designed to read a shapefile and extract some relevant values.
 
 from pathlib import Path
 import shapefile
-from shapely.geometry import Polygon, MultiPolygon, LineString, shape
+from shapely.geometry import shape
 
 # Authorship information
 __author__ = "Ruben Persicot"
