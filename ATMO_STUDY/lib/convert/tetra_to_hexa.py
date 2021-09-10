@@ -37,7 +37,12 @@ if __name__ == '__main__':
                 " --min_level 1" +
                 " --in " + str(Path(mesh_tetra_path, mesh_name)) +
                 " --out " + str(Path(mesh_hexa_path, mesh_name)) +
-                " --local_level_tags " + mesh.star_tags() + ":10" +
+                " --local_level_tags " + mesh.tags_dict()['star_tags'] + ":10" +
+                " --boundary_layers_surface_ids " + mesh.tags_dict()['star_tags'] + "," + mesh.tags_dict()['ground_tag'] +
+                " --boundary_layers_subdomain_direction 1" +
+                " --number_of_boundary_layers 5" +
+                " --height_of_the_first_layer 0.0001" +
+                " --boundary_layers_geometric_progression 1.3" +
                 #" --local_level_tags " + mesh.outter_tags_string() + ":0.1" + # Useless
                 " --key " + key),
                 cwd=convert_path)
