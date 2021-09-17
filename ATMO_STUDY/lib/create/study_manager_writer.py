@@ -5,8 +5,7 @@
 Module allowing to write all options relative to a computation in the file study_manager_config.xml
 """
 
-from pathlib import Path
-import xml.etree.ElementTree as ET
+from create_parameters import *
 
 # Authorship information
 __author__ = "Ruben Persicot"
@@ -17,11 +16,6 @@ __maintainer__ = "Ruben Persicot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 __all__ = "add_case"
-
-
-# Paths
-auto_config_path = Path.cwd()
-ATMO_STUDY_path = Path(auto_config_path).parents[1]
 
 
 # Management of the indentation

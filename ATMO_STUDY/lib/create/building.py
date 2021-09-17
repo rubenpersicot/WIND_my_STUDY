@@ -6,11 +6,11 @@ Module defining the Building class
 """
 
 import numpy as np
-from pathlib import Path
 
 import salome
 from salome.geom import geomBuilder
 
+from create_parameters import *
 from shapefile_reader import shapefile_origin
 
 # Authorship information
@@ -21,12 +21,6 @@ __version__ = "1.0"
 __maintainer__ = "Ruben Persicot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
-
-# Paths
-current_path = Path.cwd()
-ATMO_STUDY_path = Path(current_path).parents[1]
-MESH_path = Path(ATMO_STUDY_path, "MESH")
-shapefile_path = Path(MESH_path, "shapefile")
 
 # Salome initialization
 salome.salome_init()
@@ -66,7 +60,7 @@ class Building:
         Create and return the lateral faces of the building
    """
 
-    def __init__(self, base_points, centroid, height, star_bool, min_height=1, origin=shapefile_origin):
+    def __init__(self, base_points, centroid, height, star_bool, origin=shapefile_origin):
         self.interior_points = base_points[1]
         self.exterior_points = base_points[0]
         self.centroid = centroid
@@ -115,7 +109,7 @@ class Building:
             walls_centers.append(
                 geompy.MakeVertex((self.exterior_x[i] + self.exterior_x[i + 1]) / 2,
                                   (self.exterior_y[i] + self.exterior_y[i + 1]) / 2,
-                                  99 * self.height / 100))
+                                  self.height * walls_trick_ratio))
         # Interior walls
         if len(self.interior_points) != 0:
             for hole in self.interior_points:

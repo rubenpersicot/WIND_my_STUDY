@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """
-This module contains all functions used in the exec.py script
+This module contains all functions used in the extract.py script
 """
 
 # Authorship information
@@ -24,14 +24,13 @@ from qgis.core import QgsApplication, QgsVectorLayer, QgsCoordinateReferenceSyst
 import shapefile
 from shapely.geometry import shape
 
-from params import *
+from extract_parameters import *
 
 qgs = QgsApplication([], False)
 qgs.initQgis()
 sys.path.append(qgis_plugins_path)
 QgsApplication.setPrefixPath(qgis_prefix_path, True)
 QgsApplication.processingRegistry().addProvider(QgsNativeAlgorithms())
-
 
 def load_vector_layer(path, provider_name="ogr"):
     """
@@ -102,10 +101,11 @@ def shapefile_from_coordinates(array, array_name):
     path_csv = os.path.join(path_qgis_output, array_name + ".csv")
     write_coordinates_in_csv(array, os.path.join(path_csv))
     processing.run("native:reprojectlayer",
-                   {'INPUT': 'delimitedtext://file://' + path_csv + '?type=csv&delimiter=;&maxFields=10000&detectTypes=yes&xField=long(x)&yField=lat(y)&crs=EPSG:4326&spatialIndex=yes&subsetIndex=no&watchFile=no',
-                    'TARGET_CRS': QgsCoordinateReferenceSystem('IGNF:LAMB93'),
-                    'OPERATION': '+proj=pipeline +step +proj=unitconvert +xy_in=deg +xy_out=rad +step +proj=lcc +lat_0=46.5 +lon_0=3 +lat_1=44 +lat_2=49 +x_0=700000 +y_0=6600000 +ellps=GRS80',
-                    'OUTPUT': os.path.join(path_qgis_output, array_name + ".shp")})
+                   {
+                       'INPUT': 'delimitedtext://file://' + path_csv + '?type=csv&delimiter=;&maxFields=10000&detectTypes=yes&xField=long(x)&yField=lat(y)&crs=EPSG:4326&spatialIndex=yes&subsetIndex=no&watchFile=no',
+                       'TARGET_CRS': QgsCoordinateReferenceSystem('IGNF:LAMB93'),
+                       'OPERATION': '+proj=pipeline +step +proj=unitconvert +xy_in=deg +xy_out=rad +step +proj=lcc +lat_0=46.5 +lon_0=3 +lat_1=44 +lat_2=49 +x_0=700000 +y_0=6600000 +ellps=GRS80',
+                       'OUTPUT': os.path.join(path_qgis_output, array_name + ".shp")})
 
 
 def compute_study_centroid():
@@ -160,7 +160,7 @@ def compute_study_radius():
         else:
             return "Error: the shapefile describing the centroid of the domain is invalid"
     distances = np.sqrt(np.sum((buildings_coordinates_LAMB93 - centroid_coordinates) ** 2, axis=1))
-    return max(distances) + extra_length
+    return max(distances) + extra_buffer_length
 
 
 def create_buffer():
@@ -222,4 +222,3 @@ def get_star_ids(file="star_buildings.shp"):
     for j in range(number_of_star_buildings):
         star_ids.append(features[j].record[0])
     return star_ids
-

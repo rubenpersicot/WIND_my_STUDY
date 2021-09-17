@@ -5,11 +5,11 @@
 This script enables to create a geometrical object described by a shepefile and mesh it.
 """
 
-from pathlib import Path
 import salome
 from salome.geom import geomBuilder
 from building import Building
 from building_geometry import Geometry
+from create_parameters import *
 from shapefile_reader import read_shapefile, star_ids
 
 # Authorship information
@@ -21,11 +21,6 @@ __maintainer__ = "Ruben Persicot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 
-# Paths
-current_path = Path.cwd()
-ATMO_STUDY_path = Path(current_path).parents[1]
-MESH_path = Path(ATMO_STUDY_path, "MESH")
-shapefile_path = Path(MESH_path, "shapefile")
 
 # Salome initialization
 salome.salome_init()
@@ -47,8 +42,9 @@ for j in range(number_of_buildings):
         buildings.append(building)
 
 
-geometry = Geometry(buildings, "demo_OMNI")
+geometry = Geometry(buildings, name)
 geometry.create_groups()
 geometry.exportXAO()
 geometry.meshing()
 salome.sg.updateObjBrowser()
+exit()

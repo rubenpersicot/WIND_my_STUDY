@@ -23,4 +23,5 @@ if __name__ == "__main__":
     configuration_3(3)
     configuration_4(3)
     configuration_5(2)
+    exit()
 

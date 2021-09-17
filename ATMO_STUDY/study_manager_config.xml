@@ -1,6 +1,5 @@
 <studymanager solver_version="7.0.0;7.0">
   <repository>/home/wind/Ruben/WIND_my_STUDY</repository>
   <destination>/home/wind/Ruben/WIND_my_STUDY/RUN_ATMO_STUDY/</destination>
-  <study label="ATMO_STUDY" status="on">
-    </study>
+  <study label="ATMO_STUDY" status="on" />
 </studymanager>

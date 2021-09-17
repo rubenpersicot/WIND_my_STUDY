@@ -5,11 +5,12 @@
 This script converts a mesh file under the .mesh format into a mesh file under the .med format
 """
 
-from pathlib import Path
 import salome
 from salome.geom import geomBuilder
 from salome.smesh import smeshBuilder
 import SMESH
+
+from convert_parameters import *
 
 GROUP_NAMES = ["IO", "TOP", "GROUND", "ROOF", "STAR_ROOF", "WALLS", "STAR_WALLS"]
 
@@ -23,13 +24,6 @@ __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 
 
-# Paths
-convert_path = Path.cwd()
-resources_path = Path(Path(convert_path).parents[1], "MESH")
-mesh_tetra_path = Path(resources_path, "mesh_tetra")
-mesh_hexa_path = Path(resources_path, "mesh_hexa")
-geometry_path = Path(resources_path, "geometry")
-
 # SALOME Initialisation
 salome.salome_init()
 geompy = geomBuilder.New()
@@ -40,15 +34,16 @@ smesh = smeshBuilder.New()
 def convert_mesh_to_med():
     for mesh in mesh_tetra_path.iterdir():
         input_mesh_name = mesh.name
-        if input_mesh_name.endswith(".mesh"):
+        if input_mesh_name == study_name + ".mesh":
             # Creation of the geometry from the .xao file
             xao_file_name = input_mesh_name[:-5] + ".xao"
             ok, cut, sub_shapes, groups, fields = geompy.ImportXAO(str(Path(geometry_path, xao_file_name)))
             # Creation of the mesh from the .mesh file
+            print(input_mesh_name)
             mesh = smesh.CreateMeshesFromGMF(str(Path(mesh_hexa_path, input_mesh_name)))[0]
             filters = []
             # Creation of the mesh-groups using filters defined on the geometry
-            group_names = GROUP_NAMES  # fix this with import from create_config.geometry
+            group_names = GROUP_NAMES  # fix this with import from construct.geometry
             for i, name in enumerate(group_names):
                 criterion = smesh.GetCriterion(SMESH.FACE, SMESH.FT_BelongToGeom, groups[i])
                 if name == "IO":
@@ -63,6 +58,7 @@ def convert_mesh_to_med():
             # Exportation of the mesh as a .med file
             mesh.ExportMED(str(Path(mesh_hexa_path, input_mesh_name[:-5] + ".med")))
             salome.sg.updateObjBrowser()
+            exit()
 
 
 if __name__ == "__main__":

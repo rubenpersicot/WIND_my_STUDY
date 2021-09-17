@@ -5,9 +5,9 @@
 This module is designed to read a shapefile and extract some relevant values.
 """
 
-from pathlib import Path
 import shapefile
 from shapely.geometry import shape
+from create_parameters import *
 
 # Authorship information
 __author__ = "Ruben Persicot"
@@ -17,12 +17,6 @@ __version__ = "1.0"
 __maintainer__ = "Ruben Persicot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
-
-# Paths
-current_path = Path.cwd()
-ATMO_STUDY_path = Path(current_path).parents[1]
-MESH_path = Path(ATMO_STUDY_path, "MESH")
-shapefile_path = Path(MESH_path, "shapefile")
 
 
 def read_shapefile(file: str):

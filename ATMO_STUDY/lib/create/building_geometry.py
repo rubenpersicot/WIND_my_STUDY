@@ -7,14 +7,13 @@ Module defining the Geometry class
 
 # Useful modules
 from math import sqrt
-from pathlib import Path
 
 import numpy as np
 import salome
 from salome.geom import geomBuilder
 from salome.smesh import smeshBuilder
 
-# from shapefile_reader import origin
+from create_parameters import *
 
 # Authorship information
 __author__ = "Ruben Persicot"
@@ -25,12 +24,6 @@ __maintainer__ = "Ruben Persicot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 __all__ = "Geometry"
-
-# Paths
-auto_config_path = Path.cwd()
-MESH_path = Path(Path(auto_config_path).parents[1], "MESH")
-mesh_tetra_path = Path(MESH_path, "mesh_tetra")
-geometry_path = Path(MESH_path, "geometry")
 
 # SALOME initialisation
 salome.salome_init()
@@ -256,8 +249,8 @@ class Geometry:
         params = algo3d.Parameters()
         # params.SetMinSize(1)
         # params.SetMaxSize(5)
-        params.SetMinSize(1)
-        algo3d.SetFineness(10)
+        params.SetMinSize(tetra_min_size)
+        algo3d.SetFineness(tetra_fineness)
         # Mesh the groups
         for group in self.groups:
             tetra.Group(group)

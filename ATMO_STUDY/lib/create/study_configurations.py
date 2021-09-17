@@ -153,10 +153,8 @@ def configuration_3(w):
     base_points, centroid, height = box_to_building([0, 0], lx=1, ly=1, height=1)
     building_1 = Building(base_points, centroid, height, True, origin=[0, 0])
     base_points_2, centroid_2, height_2 = box_to_building([5, 0], lx=w, ly=w, height=1)
-    print(centroid_2)
     building_2 = Building(base_points_2, centroid_2, height_2, False, origin=[0, 0])
     buildings = [building_1, building_2]
-    print("3", buildings)
     name = "configuration_3_w" + str(round(w, 2))
     Salome_model(buildings, name).run()
 
@@ -179,7 +177,6 @@ def configuration_4(n):
             else:
                 building = Building(base_points, centroid, height, False, origin=[0, 0])
             buildings.append(building)
-    print("4", buildings)
     name = "configuration_4_n" + str(round(n, 2))
     Salome_model(buildings, name).run()
 

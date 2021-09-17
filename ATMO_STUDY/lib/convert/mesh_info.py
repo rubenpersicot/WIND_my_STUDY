@@ -6,14 +6,13 @@ Module describing the Mesh class.
 The main purpose of this class is to read and create relevant  mesh properties
 """
 
-import struct
 import shapefile
 from shapely import affinity
-from shapely.geometry import Point, Polygon, shape
+from shapely.geometry import Point, shape
 import numpy as np
-from collections import Counter
 from ctypes import *
-from pathlib import Path
+
+from convert_parameters import *
 
 # Authorship information
 __author__ = "Ruben Persicot"
@@ -23,13 +22,6 @@ __version__ = "1.0"
 __maintainer__ = "Ruben Persicot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
-
-# Paths
-convert_path = Path.cwd()
-resources_path = Path(Path(convert_path).parents[1], "MESH")
-shapefile_path = Path(resources_path, "shapefile")
-mesh_tetra_path = Path(resources_path, "mesh_tetra")
-mesh_hexa_path = Path(resources_path, "mesh_hexa")
 
 
 def centroid_XY_coordinates():
@@ -90,7 +82,7 @@ class Mesh:
         Write mesh key
         """
         vertices, edges, triangles, tetrahedra = self.geometry
-        so_file = Path(convert_path, "sign_mesh.so")
+        so_file = Path(current_path, "sign_mesh.so")
         sign_mesh = CDLL(str(so_file))
         sign_mesh.write_key(self.name, vertices, edges, triangles, tetrahedra)
 
@@ -122,6 +114,21 @@ class Mesh:
         centroid_and_tag[3] = triangle_array[0][3]  # tag
         return centroid_and_tag
 
+    # Useless
+    # def polygon_and_tag(self, triangle_array):
+    #     points_array = []
+    #     vertices_start_index = self.geometry_index[0]
+    #     for index in triangle_array[0, :-1]:
+    #         vertex_line = self.lines[int(index) + vertices_start_index]
+    #         temp_data = [float(elem) for elem in str.split(vertex_line)]
+    #         vertex = np.array([temp_data[:-1]])
+    #         # points_array.append(Point(vertex[0]))
+    #         points_array.append(vertex[0])
+    #     u = points_array[0] - points_array[1]
+    #     v = points_array[1] - points_array[2]
+    #     normal = np.cross(u, v)
+    #     return [normal, triangle_array[0][3]]
+
     def representative_centroids(self):
         """
         Browse the lines of the mesh file
@@ -146,7 +153,7 @@ class Mesh:
         """
         Return a string containing the tags of star faces
         """
-        tags_dictionary = {'star_tags': '', 'ground_tag': ''}
+        tags_dictionary = {'star_tags': '', 'ground_tags': ''}
         # Create a representative point for each face of the mesh
         centroids_and_tags = self.representative_centroids()
         tags = centroids_and_tags[:, 3]
@@ -157,12 +164,24 @@ class Mesh:
         y0 = centroid_XY_coordinates()[1]
         points = [affinity.translate(point, x0, y0) for point in points]
         # GROUND TAG
-        # print(centroids_and_tags[:,2]==0)
+        # Tags recovery
         ground_tag_index = np.where(centroids_and_tags[:, 2] == 0)
-        # print(ground_tag_index)
         ground_tag = centroids_and_tags[ground_tag_index, 3]
-        # print(ground_tag)
-        tags_dictionary['ground_tag'] = str(int(ground_tag))
+        # # Faces recovery
+        # total_triangles = self.geometry[2]
+        # triangles_index = self.geometry_index[2]
+        # potential_ground_elements = np.zeros((len(ground_tag[0]), 4))
+        # for i, tag in enumerate(ground_tag[0]):
+        #     for index, line in enumerate(self.lines[triangles_index + 2 + 1: triangles_index + total_triangles]):
+        #         triangle_temp = np.array([[int(elem) for elem in str.split(line)]])
+        #         if triangle_temp[:,3] == tag:
+        #             potential_ground_elements[i, :] = triangle_temp
+        #             pass
+        # for element in potential_ground_elements:
+        #     self.polygon_and_tag(np.array([element]))
+        for tag in ground_tag[0]:
+            tags_dictionary['ground_tags'] += str(int(tag)) + ','
+        tags_dictionary['ground_tags'] = tags_dictionary['ground_tags'][:-1]  # remove comma
         # STAR TAGS
         # Loop: For each 2D polygon representing the base of a building, for each point constructed in the first part
         # of the code, check if the point belongs to the polygon
@@ -175,14 +194,5 @@ class Mesh:
                 if shp_geom.intersects(point):
                     tags_dictionary['star_tags'] += str(int(tags[i])) + ","
                     # tags_dictionary.append(tags[i])
-        tags_dictionary['star_tags'] = tags_dictionary['star_tags'][:-1]  #remove comma
+        tags_dictionary['star_tags'] = tags_dictionary['star_tags'][:-1]  # remove comma
         return tags_dictionary
-
-mesh_test = Mesh("demo_OMNI.mesh")
-print(mesh_test.tags_dict())
-
-
-# Dict test
-# tags_dict = {'star_tags':'2,3,4', 'ground_tag':'18'}
-# tags_dict['ground_tag'] = "29"
-# print(tags_dict)
