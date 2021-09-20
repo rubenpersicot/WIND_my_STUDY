@@ -27,6 +27,7 @@ if __name__ == '__main__':
             key = mesh.get_key()
             subprocess.call(str.split(
                 "./mg-hexa.exe" +
+                " --verbose 0"
                 " --min_level 1" +
                 " --in " + str(Path(mesh_tetra_path, mesh_name)) +
                 " --out " + str(Path(mesh_hexa_path, mesh_name)) +

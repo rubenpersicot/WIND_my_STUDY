@@ -42,4 +42,3 @@ walls_trick_ratio = float(package_parameters["walls_trick_ratio"])
 tetra_min_size = float(package_parameters["tetra_min_size"])
 # Tetra_fineness
 tetra_fineness = int(package_parameters["tetra_fineness"])
-

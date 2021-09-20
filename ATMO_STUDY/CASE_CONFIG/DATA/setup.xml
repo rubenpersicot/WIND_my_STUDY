@@ -155,7 +155,7 @@
     </mesh_cartesian>
     <mesh_smoothing status="off"/>
     <meshes_list>
-      <mesh name="demo_EDF.med"/>
+      <mesh name="test.med"/>
       <meshdir name="../MESH/mesh_hexa"/>
     </meshes_list>
     <periodicity/>

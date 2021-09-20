@@ -2,33 +2,56 @@
 salome="/home/wind/Téléchargements/SALOME-9.6.0-UB20.04-SRC/salome"
 code_saturne="/home/wind/code_saturne/7.0.0/bin/code_saturne"
 
-#echo "Do you want to remove the RUN_ATMO_STUDY folder(y/n) ?"
-#read answer_RUN
-#if [ "$answer_RUN" != "${answer_RUN#[Yy]}"] ;then
-# rm -rf RUN_ATMO_STUDY
-# echo "The folder RUN_ATMO_STUDY folder has been removed"
-#else
-#  now=$(date +"%m_%d_%Y_%M_%S")
-#  new_RUN_ATMO_STUDY="RUN_ATMO_STUDY_$now"
-#  mv RUN_ATMO_STUDY $new_RUN_ATMO_STUDY
-# echo "The folder RUN_ATMO_STUDY has not been renamed"
-#fi
+NEWLINE=$'\n'
+equal_line="========================"
+dash_line="-----"
+echo "$equal_line WIND_my_STUDY $equal_line ${NEWLINE}"
 
 cd ATMO_STUDY/lib || exit
+echo "> $dash_line Extraction of the geometry $dash_line"
 cd extract || exit
 python3 extract.py
+echo "> $dash_line End of extraction $dash_line ${NEWLINE}"
+
+echo "> $dash_line Reconstruction of the geometry and meshing $dash_line"
 cd ../create || exit
 $salome shp_to_geometry.py
+echo "> $dash_line End of reconstruction $dash_line ${NEWLINE}"
+
+echo "> $dash_line Conversion of tetrahedral mesh into hexaedral mesh $dash_line"
 cd ../convert || exit
 python3 tetra_to_hexa.py
+echo "> $dash_line End of conversion of tetrahedral mesh into hexaedral mesh $dash_line ${NEWLINE}"
+
+
+echo "> $dash_line Conversion of GMF format into MED format $dash_line"
 $salome mesh_to_med.py
-cd ../../
+echo "> $dash_line End of conversion of GMF format into MED format $dash_line ${NEWLINE}"
+
+echo "> $dash_line Simulation of atmospheric flows $dash_line"
+cd ../../ || exit
+ls
 $code_saturne studymanager -f study_manager_config.xml -r
-echo "Do you wish to clean working directories (y/n) "
-read answer1
-if [ "$answer1" != "${answer1#[Yy]}" ] ;then
- echo "Cleaning working directories"
- cd lib
+echo "> $dash_line End of simulations $dash_line ${NEWLINE} ${NEWLINE}"
+
+
+cd ../RESULTS || exit
+echo "Do you want to save results ? (y/n) "
+read answer_results
+if [ "$answer_results" != "${answer_results#[Yy]}" ] ;then
+ now=$(date +"%m_%d_%Y_%H_%M_%S")
+ new_RUN_ATMO_STUDY="RUN_ATMO_STUDY_$now"
+ mv RUN_ATMO_STUDY $new_RUN_ATMO_STUDY
+ echo "Results folder has been renamed"
+else
+  rm -rf RUN_ATMO_STUDY
+  echo "Results deleted"
+fi
+cd ../ATMO_STUDY/lib || exit
+echo "Do you wish to clean working directories ? (y/n) "
+read answer_clean
+if [ "$answer_clean" != "${answer_clean#[Yy]}" ] ;then
+ echo "Working directories cleaned"
  python3 clean.py
 else
  echo "Working directories did not get cleaned"
