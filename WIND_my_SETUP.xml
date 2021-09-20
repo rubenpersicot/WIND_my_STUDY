@@ -2,8 +2,10 @@
 <WIND_my_SETUP  name="test">
     <extract>
         <parameters
-                    extra_buffer_length="40"
-                    coordinates="48.66727184315652, 2.3733803978392762;48.66695972999785, 2.3717008792777197"/>
+                    country = "France"
+                    departement = "93"
+                    coordinates="48.66727184315652, 2.3733803978392762;48.66695972999785, 2.3717008792777197"
+                    extra_buffer_length="40"/>
     </extract>
     <create>
         <parameters min_height="1"
@@ -12,13 +14,13 @@
                     tetra_fineness="10"/>
     </create>
     <convert>
-        <parameters IO_tolerance="1"
-                    TOP_tolerance="1"
-                    GROUND_tolerance="1"
-                    ROOF_tolerance="1"
-                    STAR_ROOF_tolerance="1"
-                    WALLS_tolerance="1"
-                    STAR_WALLS_tolerance="1"
+        <parameters IO_tolerance="5"
+                    TOP_tolerance="0.5"
+                    GROUND_tolerance="0.5"
+                    ROOF_tolerance="0.5"
+                    STAR_ROOF_tolerance="0.5"
+                    WALLS_tolerance="0.5"
+                    STAR_WALLS_tolerance="0.5"
                     hexa_min_level="1"
                     hexa_local_levels="10"/>
     </convert>

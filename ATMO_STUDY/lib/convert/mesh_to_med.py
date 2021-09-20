@@ -46,10 +46,7 @@ def convert_mesh_to_med():
             group_names = GROUP_NAMES  # fix this with import from construct.geometry
             for i, name in enumerate(group_names):
                 criterion = smesh.GetCriterion(SMESH.FACE, SMESH.FT_BelongToGeom, groups[i])
-                if name == "IO":
-                    criterion.Tolerance = 5
-                else:
-                    criterion.Tolerance = 0.5
+                criterion.Tolerance = float(package_parameters[name + "_tolerance"])
                 filter = smesh.CreateFilterManager().CreateFilter()
                 filter.SetCriteria([criterion])
                 filters.append(filter)

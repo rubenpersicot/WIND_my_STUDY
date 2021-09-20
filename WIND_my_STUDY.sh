@@ -34,26 +34,27 @@ ls
 $code_saturne studymanager -f study_manager_config.xml -r
 echo "> $dash_line End of simulations $dash_line ${NEWLINE} ${NEWLINE}"
 
-
-cd ../RESULTS || exit
+echo "> $dash_line Post processing operations $dash_line"
+cd ../ || exit
 echo "Do you want to save results ? (y/n) "
 read answer_results
 if [ "$answer_results" != "${answer_results#[Yy]}" ] ;then
  now=$(date +"%m_%d_%Y_%H_%M_%S")
  new_RUN_ATMO_STUDY="RUN_ATMO_STUDY_$now"
  mv RUN_ATMO_STUDY $new_RUN_ATMO_STUDY
- echo "Results folder has been renamed"
+ echo "Results folder has been renamed ${NEWLINE}"
 else
   rm -rf RUN_ATMO_STUDY
-  echo "Results deleted"
+  echo "Results deleted ${NEWLINE}"
 fi
-cd ../ATMO_STUDY/lib || exit
+cd ATMO_STUDY/lib || exit
 echo "Do you wish to clean working directories ? (y/n) "
 read answer_clean
 if [ "$answer_clean" != "${answer_clean#[Yy]}" ] ;then
- echo "Working directories cleaned"
+ echo "Working directories cleaned ${NEWLINE}"
  python3 clean.py
 else
- echo "Working directories did not get cleaned"
+ echo "Working directories did not get cleaned ${NEWLINE}"
 fi
 
+echo "$equal_line WIND_my_STUDY $equal_line ${NEWLINE}"

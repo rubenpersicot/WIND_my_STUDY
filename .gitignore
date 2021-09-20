@@ -1,6 +1,6 @@
 # Folders and file to ignore
 # ATMO STUDY
-ATMO_STUDY/CASE_CONFIG
+ATMO_STUDY/CASE_CONFIG/RESU
 ATMO_STUDY/MESH
 .idea/
 __pycache__/

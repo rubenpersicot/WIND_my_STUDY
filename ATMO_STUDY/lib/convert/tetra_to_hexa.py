@@ -28,10 +28,10 @@ if __name__ == '__main__':
             subprocess.call(str.split(
                 "./mg-hexa.exe" +
                 " --verbose 0"
-                " --min_level 1" +
+                " --min_level " + package_parameters["hexa_min_level"]+
                 " --in " + str(Path(mesh_tetra_path, mesh_name)) +
                 " --out " + str(Path(mesh_hexa_path, mesh_name)) +
-                " --local_level_tags " + mesh.tags_dict()['star_tags'] + ":10" +
+                " --local_level_tags " + mesh.tags_dict()['star_tags'] + ":" + package_parameters["hexa_local_levels"] +
                 # " --boundary_layers_surface_ids " + mesh.tags_dict()['ground_tags'] +
                 # " --boundary_layers_subdomain_direction -1" +
                 # " --number_of_boundary_layers 5" +

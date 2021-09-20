@@ -40,9 +40,6 @@ root = tree.getroot()
 package = root.find('extract')
 package_parameters = package.find('parameters').attrib
 
-# Extra buffer length
-extra_buffer_length = float(package_parameters["extra_buffer_length"])
-
 # Name and coordinates of buildings (latitude then longitude)
 coordinates = package_parameters["coordinates"]
 number_of_star_buildings = len(coordinates.split(";"))
@@ -50,6 +47,9 @@ buildings_coordinates = np.ones((number_of_star_buildings, 2))
 for i, coord in enumerate(coordinates.split(";")):
     buildings_coordinates[i, 0] = float(coord.split(",")[0])
     buildings_coordinates[i, 1] = float(coord.split(",")[1])
+
+# Extra buffer length
+extra_buffer_length = float(package_parameters["extra_buffer_length"])
 
 # Choice of topographical data to model
 buildings_bool = True
