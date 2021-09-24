@@ -14,6 +14,7 @@ __maintainer__ = "Ruben Persicot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 
+import shapefile_reader
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -42,3 +43,15 @@ walls_trick_ratio = float(package_parameters["walls_trick_ratio"])
 tetra_min_size = float(package_parameters["tetra_min_size"])
 # Tetra_fineness
 tetra_fineness = int(package_parameters["tetra_fineness"])
+
+
+# Recovery of the parameters for the convert package
+tree = ET.parse(str(setup_path))
+root = tree.getroot()
+study_name = root.attrib["name"]
+computation_mode = root.attrib["computation_mode"]
+
+# if computation_mode == "study":
+#     origin = [0, 0]
+# else:
+#     origin = shapefile_reader.get_origin()

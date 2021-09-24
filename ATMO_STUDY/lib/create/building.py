@@ -9,9 +9,8 @@ import numpy as np
 
 import salome
 from salome.geom import geomBuilder
-
+import shapefile_reader
 from create_parameters import *
-from shapefile_reader import shapefile_origin
 
 # Authorship information
 __author__ = "Ruben Persicot"
@@ -60,7 +59,7 @@ class Building:
         Create and return the lateral faces of the building
    """
 
-    def __init__(self, base_points, centroid, height, star_bool, origin=shapefile_origin):
+    def __init__(self, base_points, centroid, height, star_bool, origin=shapefile_reader.get_origin()):
         self.interior_points = base_points[1]
         self.exterior_points = base_points[0]
         self.centroid = centroid

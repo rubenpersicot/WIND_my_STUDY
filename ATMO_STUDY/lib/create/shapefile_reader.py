@@ -88,5 +88,5 @@ def get_star_ids(file="star_buildings.shp"):
     return star_ids
 
 
-shapefile_origin = get_origin()
-star_ids = get_star_ids()
+# shapefile_origin = get_origin()
+# star_ids = get_star_ids()

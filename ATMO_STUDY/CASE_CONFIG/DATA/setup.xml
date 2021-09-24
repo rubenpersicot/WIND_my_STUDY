@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><Code_Saturne_GUI case="CASE_CONFIG" solver_version="6.0;;7.0" study="ATMO_STUDY" version="2.0">
+<?xml version="1.0" encoding="utf-8"?><Code_Saturne_GUI case="CASE_CONFIG" solver_version="6.0;;7.0;7.1-alpha;7.0;7.1-alpha;7.0-beta;7.0;7.1-alpha;7.0" study="ATMO_STUDY" version="2.0">
   <additional_scalars>
     <users/>
   </additional_scalars>
@@ -34,9 +34,9 @@
       <iterations>2</iterations>
       <max_courant_num>1</max_courant_num>
       <max_fourier_num>10</max_fourier_num>
-      <property name="courant_number" label="CourantNb"/>
-      <property name="fourier_number" label="FourierNb"/>
-      <property name="local_time_step" label="LocalTime">
+      <property label="CourantNb" name="courant_number"/>
+      <property label="FourierNb" name="fourier_number"/>
+      <property label="LocalTime" name="local_time_step">
         <postprocessing_recording status="off"/>
         <probes choice="0"/>
       </property>
@@ -49,53 +49,44 @@
     </time_parameters>
   </analysis_control>
   <boundary_conditions>
-    <boundary label="BC_1" name="1" nature="wall">GROUND</boundary>
-    <boundary label="BC_2" name="2" nature="inlet">IO</boundary>
-    <boundary label="BC_3" name="3" nature="wall">ROOF</boundary>
-    <boundary label="BC_4" name="4" nature="inlet">TOP</boundary>
-    <boundary label="BC_5" name="5" nature="wall">WALLS</boundary>
-    <boundary label="BC_6" name="6" nature="wall">STAR_ROOF</boundary>
-    <boundary label="BC_7" name="7" nature="wall">STAR_WALLS</boundary>
-    <inlet label="BC_2" field_id="none">
+    <boundary label="IO" name="1" nature="inlet">IO</boundary>
+    <boundary label="TOP" name="2" nature="inlet">TOP</boundary>
+    <boundary label="GROUND" name="3" nature="wall">GROUND</boundary>
+    <boundary label="Reste" name="4" nature="wall">not (IO or TOP or GROUND)</boundary>
+    <inlet field_id="none" label="IO">
       <turbulence choice="hydraulic_diameter">
         <hydraulic_diameter>1</hydraulic_diameter>
       </turbulence>
       <velocity_pressure choice="norm" direction="normal">
+        <meteo_automatic status="on"/>
+        <meteo_data status="on"/>
         <norm>1</norm>
       </velocity_pressure>
     </inlet>
-    <inlet label="BC_4" field_id="none">
+    <inlet field_id="none" label="TOP">
       <turbulence choice="hydraulic_diameter">
         <hydraulic_diameter>1</hydraulic_diameter>
       </turbulence>
       <velocity_pressure choice="norm" direction="normal">
+        <meteo_automatic status="off"/>
+        <meteo_data status="on"/>
         <norm>1</norm>
       </velocity_pressure>
     </inlet>
-    <wall label="BC_5" field_id="none">
+    <wall field_id="none" label="GROUND">
       <velocity_pressure choice="off">
-        <dirichlet name="velocity" component="0">0</dirichlet>
-        <dirichlet name="velocity" component="1">0</dirichlet>
-        <dirichlet name="velocity" component="2">0</dirichlet>
+        <dirichlet component="0" name="velocity">0</dirichlet>
+        <dirichlet component="1" name="velocity">0</dirichlet>
+        <dirichlet component="2" name="velocity">0</dirichlet>
       </velocity_pressure>
     </wall>
-    <wall label="BC_1" field_id="none">
-      <velocity_pressure choice="off"/>
-    </wall>
-    <wall label="BC_6" field_id="none">
-      <velocity_pressure choice="off"/>
-    </wall>
-    <wall label="BC_7" field_id="none">
-      <velocity_pressure choice="off"/>
-    </wall>
-    <wall label="BC_3" field_id="none">
+    <wall field_id="none" label="Reste">
       <velocity_pressure choice="off"/>
     </wall>
   </boundary_conditions>
   <calculation_management>
     <block_io/>
     <partitioning/>
-    <run_type>mesh preprocess</run_type>
     <start_restart>
       <frozen_field status="off"/>
     </start_restart>
@@ -106,7 +97,6 @@
     <extended_neighborhood choice="complete"/>
     <gradient_reconstruction choice="lsq"/>
     <gradient_transposed status="off"/>
-    <pressure_relaxation>1</pressure_relaxation>
     <velocity_pressure_algo choice="simplec">
       <piso_sweep_number>1</piso_sweep_number>
     </velocity_pressure_algo>
@@ -116,21 +106,21 @@
     <fluid_properties>
       <material choice="user_material"/>
       <method choice="user_properties"/>
-      <property name="density" choice="predefined_law" label="Density">
+      <property choice="predefined_law" label="Density" name="density">
         <initial_value>1.17862</initial_value>
       </property>
-      <property name="dynamic_diffusion" choice="constant" label="DiffDyn">
+      <property choice="constant" label="DiffDyn" name="dynamic_diffusion">
         <initial_value>0.01</initial_value>
         <listing_printing status="off"/>
         <postprocessing_recording status="off"/>
       </property>
-      <property name="molecular_viscosity" choice="constant" label="LamVisc">
+      <property choice="constant" label="LamVisc" name="molecular_viscosity">
         <initial_value>1.83e-05</initial_value>
         <listing_printing status="off"/>
         <postprocessing_recording status="off"/>
       </property>
       <reference_pressure>101325</reference_pressure>
-      <reference_temperature>293.15</reference_temperature>
+      <reference_temperature>284.15</reference_temperature>
     </fluid_properties>
     <gravity>
       <gravity_x>0</gravity_x>
@@ -149,9 +139,9 @@
     <faces_cutting status="off"/>
     <joining/>
     <mesh_cartesian>
-      <x_direction ncells="1" min="0.0" max="1.0" prog="1.0" law="constant"/>
-      <y_direction ncells="1" min="0.0" max="1.0" prog="1.0" law="constant"/>
-      <z_direction ncells="1" min="0.0" max="1.0" prog="1.0" law="constant"/>
+      <x_direction law="constant" max="1.0" min="0.0" ncells="1" prog="1.0"/>
+      <y_direction law="constant" max="1.0" min="0.0" ncells="1" prog="1.0"/>
+      <z_direction law="constant" max="1.0" min="0.0" ncells="1" prog="1.0"/>
     </mesh_cartesian>
     <mesh_smoothing status="off"/>
     <meshes_list>
@@ -159,9 +149,11 @@
       <meshdir name="../MESH/mesh_hexa"/>
     </meshes_list>
     <periodicity/>
+    <preprocess_on_restart>yes</preprocess_on_restart>
     <thin_walls/>
     <volumic_conditions>
-      <zone label="all_cells" id="1" initialization="on" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="on" solid="off">all[]</zone>
+      <zone groundwater_law="off" head_losses="off" id="1" initialization="on" label="all_cells" momentum_source_term="off" physical_properties="on" porosity="off" scalar_source_term="off" solid="off" thermal_source_term="off">all[]</zone>
+      <zone label="Probe1" id="2" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[43.975,3.051,14.7628,1.156,2.326,0,-1.791,0.8901,0,0,0,2]</zone>
     </volumic_conditions>
   </solution_domain>
   <thermophysical_models>
@@ -169,7 +161,7 @@
     <atmospheric_flows model="constant">
       <activate_chemistry status="off"/>
       <domain_orientation>0</domain_orientation>
-      <large_scale_meteo status="off"/>
+      <large_scale_meteo status="on"/>
       <latitude>4.39</latitude>
       <longitude>45.44</longitude>
       <meteo_data>meteo</meteo_data>
@@ -180,7 +172,7 @@
       <meteo_ustar>-1</meteo_ustar>
       <meteo_z0>0.1</meteo_z0>
       <meteo_zref>10</meteo_zref>
-      <read_meteo_data status="on"/>
+      <read_meteo_data status="off"/>
       <start_day>189</start_day>
       <start_hour>12</start_hour>
       <start_min>37</start_min>
@@ -217,15 +209,15 @@
       <joining/>
     </turbomachinery>
     <turbulence model="k-epsilon-PL">
-      <initialization zone_id="1" choice="reference_value"/>
-      <property name="turbulent_viscosity" label="TurbVisc"/>
+      <initialization choice="reference_value" zone_id="1"/>
+      <property label="TurbVisc" name="turbulent_viscosity"/>
       <reference_velocity>1</reference_velocity>
-      <variable name="epsilon" label="epsilon">
+      <variable label="epsilon" name="epsilon">
         <blending_factor>0</blending_factor>
         <order_scheme choice="upwind"/>
         <rhs_reconstruction>1</rhs_reconstruction>
       </variable>
-      <variable name="k" label="k">
+      <variable label="k" name="k">
         <blending_factor>0</blending_factor>
         <order_scheme choice="upwind"/>
         <rhs_reconstruction>1</rhs_reconstruction>
@@ -238,20 +230,20 @@
 velocity[1] = 0.;
 velocity[2] = 0.;</formula>
       </initialization>
-      <property name="stress" label="Stress" support="boundary"/>
-      <property name="stress_normal" label="Stress, normal" support="boundary">
+      <property label="Stress" name="stress" support="boundary"/>
+      <property label="Stress, normal" name="stress_normal" support="boundary">
         <postprocessing_recording status="off"/>
       </property>
-      <property name="stress_tangential" label="Stress, tangential" support="boundary">
+      <property label="Stress, tangential" name="stress_tangential" support="boundary">
         <postprocessing_recording status="off"/>
       </property>
-      <property name="total_pressure" label="total_pressure"/>
-      <property name="yplus" label="Yplus" support="boundary"/>
-      <variable name="pressure" label="Pressure">
+      <property label="total_pressure" name="total_pressure"/>
+      <property label="Yplus" name="yplus" support="boundary"/>
+      <variable label="Pressure" name="pressure">
         <rhs_reconstruction>2</rhs_reconstruction>
         <solver_precision>1e-05</solver_precision>
       </variable>
-      <variable name="velocity" dimension="3" label="Velocity">
+      <variable dimension="3" label="Velocity" name="velocity">
         <blending_factor>0</blending_factor>
         <order_scheme choice="upwind"/>
         <rhs_reconstruction>1</rhs_reconstruction>

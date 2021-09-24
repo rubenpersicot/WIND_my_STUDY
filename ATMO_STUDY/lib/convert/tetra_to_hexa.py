@@ -23,11 +23,12 @@ if __name__ == '__main__':
     for mesh in mesh_tetra_path.iterdir():
         mesh_name = mesh.name
         if mesh_name == study_name + ".mesh":
+        # if mesh_name.endswith("mesh"):
             mesh = Mesh(mesh_name)
             key = mesh.get_key()
             subprocess.call(str.split(
                 "./mg-hexa.exe" +
-                " --verbose 0"
+                # " --verbose 0"
                 " --min_level " + package_parameters["hexa_min_level"]+
                 " --in " + str(Path(mesh_tetra_path, mesh_name)) +
                 " --out " + str(Path(mesh_hexa_path, mesh_name)) +

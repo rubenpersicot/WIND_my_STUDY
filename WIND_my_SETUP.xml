@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<WIND_my_SETUP  name="test">
+<WIND_my_SETUP  name="test" computation_mode="standard">
     <extract>
         <parameters
                     country = "France"
                     departement = "93"
-                    coordinates="48.66727184315652, 2.3733803978392762;48.66695972999785, 2.3717008792777197"
+                    coordinates="48.66727588245374, 2.373376830410658; 48.66708026393607, 2.3715723714743833"
                     extra_buffer_length="40"/>
     </extract>
     <create>
@@ -14,7 +14,7 @@
                     tetra_fineness="10"/>
     </create>
     <convert>
-        <parameters IO_tolerance="5"
+        <parameters IO_tolerance="10"
                     TOP_tolerance="0.5"
                     GROUND_tolerance="0.5"
                     ROOF_tolerance="0.5"

@@ -18,10 +18,10 @@ __status__ = "Production"
 
 
 if __name__ == "__main__":
-    configuration_2(3)
     configuration_1(4)
+    configuration_2(3)
     configuration_3(3)
     configuration_4(3)
     configuration_5(2)
-    exit()
+
 

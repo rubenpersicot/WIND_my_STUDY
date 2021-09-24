@@ -11,7 +11,7 @@ from building import Building
 from building_geometry import Geometry
 
 from create_parameters import *
-from shapefile_reader import read_shapefile, star_ids
+from shapefile_reader import read_shapefile, get_star_ids
 from study_manager_writer import add_case
 
 # Authorship information
@@ -38,7 +38,7 @@ def create():
         shape_record = features[j]
         # Get the attributes of the building
         attribute = shape_record.record
-        star_bool = attribute[0] in star_ids
+        star_bool = attribute[0] in get_star_ids()
         # Create the building if its height i.e. attribute[18] is not None
         if attribute[18] is not None:
             building = Building(shapefile_coords[j], centroids[j], attribute[18], star_bool)

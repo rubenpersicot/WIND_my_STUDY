@@ -120,7 +120,7 @@ def configuration_1(alpha):
     # Salome_model(buildings, name).run()
     base_points, centroid, height = box_to_building([0, 0], lx=1, ly=1, height=1)
     building_1 = Building(base_points, centroid, height, True, origin=[0, 0])
-    base_points_2, centroid_2, height_2 = box_to_building([4, 0], lx=1, ly=1, height=1)
+    base_points_2, centroid_2, height_2 = box_to_building([4, 0], lx=1, ly=1, height=alpha)
     building_2 = Building(base_points_2, centroid_2, height_2, False, origin=[0, 0])
     buildings = [building_1, building_2]
     name = "configuration_1_alpha" + str(round(alpha, 2))
