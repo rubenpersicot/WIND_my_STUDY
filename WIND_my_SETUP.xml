@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<WIND_my_SETUP  name="test" computation_mode="standard">
+<WIND_my_SETUP  name="test" computation_mode="study">
     <extract>
         <parameters
                     country = "France"

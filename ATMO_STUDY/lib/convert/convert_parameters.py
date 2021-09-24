@@ -35,3 +35,4 @@ root = tree.getroot()
 study_name = root.attrib["name"]
 package = root.find('convert')
 package_parameters = package.find('parameters').attrib
+computation_mode = root.attrib["computation_mode"]

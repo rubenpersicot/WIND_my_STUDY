@@ -59,15 +59,18 @@ def get_origin(file="centroid_coordinates.shp"):
         Name of the shapefile located in WIND_MY_STUDY/ATMO_STUDY/MESH/shapefile/
     @return: List containing the x,y coordinates of the barycenter
     """
-    shapes = shapefile.Reader(str(Path(shapefile_path, file)))
-    features = shapes.shapeRecords()
-    for feature in features:
-        building = feature.shape.__geo_interface__
-        shp_geom = shape(building)
-        if shp_geom.type == 'Point':
-            return [shp_geom.x, shp_geom.y]
-        else:
-            return "Error: the shapefile describing the centroid of the domain is invalid"
+    if computation_mode == "study":
+        return [0, 0]
+    else:
+        shapes = shapefile.Reader(str(Path(shapefile_path, file)))
+        features = shapes.shapeRecords()
+        for feature in features:
+            building = feature.shape.__geo_interface__
+            shp_geom = shape(building)
+            if shp_geom.type == 'Point':
+                return [shp_geom.x, shp_geom.y]
+            else:
+                return "Error: the shapefile describing the centroid of the domain is invalid"
 
 
 def get_star_ids(file="star_buildings.shp"):

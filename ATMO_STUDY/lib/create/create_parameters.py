@@ -14,7 +14,6 @@ __maintainer__ = "Ruben Persicot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 
-import shapefile_reader
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -50,8 +49,3 @@ tree = ET.parse(str(setup_path))
 root = tree.getroot()
 study_name = root.attrib["name"]
 computation_mode = root.attrib["computation_mode"]
-
-# if computation_mode == "study":
-#     origin = [0, 0]
-# else:
-#     origin = shapefile_reader.get_origin()

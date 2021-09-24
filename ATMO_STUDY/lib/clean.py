@@ -77,3 +77,5 @@ if __name__ == "__main__":
     clean_directories([mesh_hexa_path, mesh_tetra_path, geometry_path, shapefile_path])
     clean_study_manager()
     clean_study_manager()
+    clean_study_manager()
+
