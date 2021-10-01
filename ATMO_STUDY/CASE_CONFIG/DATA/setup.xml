@@ -1,46 +1,46 @@
-<?xml version="1.0" encoding="utf-8"?><Code_Saturne_GUI case="CASE_CONFIG" solver_version="6.0;;7.0;7.1-alpha;7.0;7.1-alpha;7.0-beta;7.0;7.1-alpha;7.0" study="ATMO_STUDY" version="2.0">
+<Code_Saturne_GUI case="CASE_CONFIG" solver_version="6.0;;7.0;7.1-alpha;7.0;7.1-alpha;7.0-beta;7.0;7.1-alpha;7.0" study="ATMO_STUDY" version="2.0">
   <additional_scalars>
-    <users/>
+    <users />
   </additional_scalars>
   <analysis_control>
     <output>
       <listing_printing_frequency>1</listing_printing_frequency>
       <mesh id="-1" label="Fluid domain" type="cells">
-        <all_variables status="on"/>
+        <all_variables status="on" />
         <location>all[]</location>
-        <writer id="-1"/>
+        <writer id="-1" />
       </mesh>
       <mesh id="-2" label="Boundary" type="boundary_faces">
-        <all_variables status="on"/>
+        <all_variables status="on" />
         <location>all[]</location>
-        <writer id="-1"/>
+        <writer id="-1" />
       </mesh>
-      <probe_format choice="CSV"/>
+      <probe_format choice="CSV" />
       <probe_recording_frequency>1</probe_recording_frequency>
-      <probes_interpolation choice=""/>
-      <probes_snap choice=""/>
+      <probes_interpolation choice="" />
+      <probes_snap choice="" />
       <writer id="-1" label="results">
-        <directory name="postprocessing"/>
-        <format name="ensight" options="separate_meshes"/>
-        <frequency period="none"/>
-        <output_at_end status="on"/>
-        <time_dependency choice="fixed_mesh"/>
+        <directory name="postprocessing" />
+        <format name="ensight" options="separate_meshes" />
+        <frequency period="none" />
+        <output_at_end status="on" />
+        <time_dependency choice="fixed_mesh" />
       </writer>
     </output>
-    <profiles/>
-    <scalar_balances/>
-    <time_averages/>
+    <profiles />
+    <scalar_balances />
+    <time_averages />
     <time_parameters>
       <iterations>2</iterations>
       <max_courant_num>1</max_courant_num>
       <max_fourier_num>10</max_fourier_num>
-      <property label="CourantNb" name="courant_number"/>
-      <property label="FourierNb" name="fourier_number"/>
+      <property label="CourantNb" name="courant_number" />
+      <property label="FourierNb" name="fourier_number" />
       <property label="LocalTime" name="local_time_step">
-        <postprocessing_recording status="off"/>
-        <probes choice="0"/>
+        <postprocessing_recording status="off" />
+        <probes choice="0" />
       </property>
-      <thermal_time_step status="off"/>
+      <thermal_time_step status="off" />
       <time_passing>1</time_passing>
       <time_step_max_factor>1000</time_step_max_factor>
       <time_step_min_factor>0.1</time_step_min_factor>
@@ -58,8 +58,8 @@
         <hydraulic_diameter>1</hydraulic_diameter>
       </turbulence>
       <velocity_pressure choice="norm" direction="normal">
-        <meteo_automatic status="on"/>
-        <meteo_data status="on"/>
+        <meteo_automatic status="on" />
+        <meteo_data status="on" />
         <norm>1</norm>
       </velocity_pressure>
     </inlet>
@@ -68,8 +68,8 @@
         <hydraulic_diameter>1</hydraulic_diameter>
       </turbulence>
       <velocity_pressure choice="norm" direction="normal">
-        <meteo_automatic status="off"/>
-        <meteo_data status="on"/>
+        <meteo_automatic status="off" />
+        <meteo_data status="on" />
         <norm>1</norm>
       </velocity_pressure>
     </inlet>
@@ -81,43 +81,43 @@
       </velocity_pressure>
     </wall>
     <wall field_id="none" label="Reste">
-      <velocity_pressure choice="off"/>
+      <velocity_pressure choice="off" />
     </wall>
   </boundary_conditions>
   <calculation_management>
-    <block_io/>
-    <partitioning/>
+    <block_io />
+    <partitioning />
     <start_restart>
-      <frozen_field status="off"/>
+      <frozen_field status="off" />
     </start_restart>
   </calculation_management>
-  <lagrangian model="off"/>
+  <lagrangian model="off" />
   <numerical_parameters>
-    <algo_density_variation choice=""/>
-    <extended_neighborhood choice="complete"/>
-    <gradient_reconstruction choice="lsq"/>
-    <gradient_transposed status="off"/>
+    <algo_density_variation choice="" />
+    <extended_neighborhood choice="complete" />
+    <gradient_reconstruction choice="lsq" />
+    <gradient_transposed status="off" />
     <velocity_pressure_algo choice="simplec">
       <piso_sweep_number>1</piso_sweep_number>
     </velocity_pressure_algo>
-    <velocity_pressure_coupling status="off"/>
+    <velocity_pressure_coupling status="off" />
   </numerical_parameters>
   <physical_properties>
     <fluid_properties>
-      <material choice="user_material"/>
-      <method choice="user_properties"/>
+      <material choice="user_material" />
+      <method choice="user_properties" />
       <property choice="predefined_law" label="Density" name="density">
         <initial_value>1.17862</initial_value>
       </property>
       <property choice="constant" label="DiffDyn" name="dynamic_diffusion">
         <initial_value>0.01</initial_value>
-        <listing_printing status="off"/>
-        <postprocessing_recording status="off"/>
+        <listing_printing status="off" />
+        <postprocessing_recording status="off" />
       </property>
       <property choice="constant" label="LamVisc" name="molecular_viscosity">
         <initial_value>1.83e-05</initial_value>
-        <listing_printing status="off"/>
-        <postprocessing_recording status="off"/>
+        <listing_printing status="off" />
+        <postprocessing_recording status="off" />
       </property>
       <reference_pressure>101325</reference_pressure>
       <reference_temperature>284.15</reference_temperature>
@@ -127,7 +127,7 @@
       <gravity_y>0</gravity_y>
       <gravity_z>-9.81</gravity_z>
     </gravity>
-    <notebook/>
+    <notebook />
     <omega>
       <omega_x>0</omega_x>
       <omega_y>0</omega_y>
@@ -135,33 +135,117 @@
     </omega>
   </physical_properties>
   <solution_domain>
-    <extrusion/>
-    <faces_cutting status="off"/>
-    <joining/>
+    <extrusion />
+    <faces_cutting status="off" />
+    <joining />
     <mesh_cartesian>
-      <x_direction law="constant" max="1.0" min="0.0" ncells="1" prog="1.0"/>
-      <y_direction law="constant" max="1.0" min="0.0" ncells="1" prog="1.0"/>
-      <z_direction law="constant" max="1.0" min="0.0" ncells="1" prog="1.0"/>
+      <x_direction law="constant" max="1.0" min="0.0" ncells="1" prog="1.0" />
+      <y_direction law="constant" max="1.0" min="0.0" ncells="1" prog="1.0" />
+      <z_direction law="constant" max="1.0" min="0.0" ncells="1" prog="1.0" />
     </mesh_cartesian>
-    <mesh_smoothing status="off"/>
+    <mesh_smoothing status="off" />
     <meshes_list>
-      <mesh name="test.med"/>
-      <meshdir name="../MESH/mesh_hexa"/>
+      <mesh name="test.med" />
+      <meshdir name="../MESH/mesh_hexa" />
     </meshes_list>
-    <periodicity/>
+    <periodicity />
     <preprocess_on_restart>yes</preprocess_on_restart>
-    <thin_walls/>
+    <thin_walls />
     <volumic_conditions>
-      <zone groundwater_law="off" head_losses="off" id="1" initialization="on" label="all_cells" momentum_source_term="off" physical_properties="on" porosity="off" scalar_source_term="off" solid="off" thermal_source_term="off">all[]</zone>
-      <zone label="Probe1" id="2" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[43.975,3.051,14.7628,1.156,2.326,0,-1.791,0.8901,0,0,0,2]</zone>
-    </volumic_conditions>
-  </solution_domain>
+  <zone groundwater_law="off" head_losses="off" id="1" initialization="on" label="all_cells" momentum_source_term="off" physical_properties="on" porosity="off" scalar_source_term="off" solid="off" thermal_source_term="off">all[]</zone>
+  <zone label="Probe_Star_building_1_1" id="2" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[22.77977414126508, -5.918705658055842, 6.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_2" id="3" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[22.122020935523324, -6.671939168125391, 6.0, -0.6577532057417557, -0.7532335100695491, 0.0, 0.7528003814411841, -0.6582488782383208, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_3" id="4" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[21.464267729665153, -7.4251726772636175, 6.0, -0.657753205858171, -0.7532335091382265, 0.0, 0.752800380979615, -0.6582488787661901, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_4" id="5" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[20.806514523923397, -8.178406187333167, 6.0, -0.6577532057417557, -0.7532335100695491, 0.0, 0.7528003814411841, -0.6582488782383208, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_5" id="6" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[20.14876131818164, -8.931639697402716, 6.0, -0.6577532057417557, -0.7532335100695491, 0.0, 0.7528003814411841, -0.6582488782383208, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_6" id="7" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[19.49100811232347, -9.684873207472265, 6.0, -0.657753205858171, -0.7532335100695491, 0.0, 0.7528003813834534, -0.6582488783043441, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_7" id="8" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[18.833254906581715, -10.438106716610491, 6.0, -0.6577532057417557, -0.7532335091382265, 0.0, 0.7528003810373457, -0.6582488787001668, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_8" id="9" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[18.17550170083996, -11.19134022668004, 6.0, -0.6577532057417557, -0.7532335100695491, 0.0, 0.7528003814411841, -0.6582488782383208, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_9" id="10" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[17.517748494981788, -11.94457373674959, 6.0, -0.657753205858171, -0.7532335100695491, 0.0, 0.7528003813834534, -0.6582488783043441, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_10" id="11" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[16.859995289240032, -12.697807245887816, 6.0, -0.6577532057417557, -0.7532335091382265, 0.0, 0.7528003810373457, -0.6582488787001668, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_11" id="12" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[16.150448512053117, -12.637754747644067, 6.0, -0.7095467771869153, 0.06005249824374914, 0.0, -0.08572759730562438, -0.9963186132258117, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_12" id="13" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[15.402458233991638, -11.974045064300299, 6.0, -0.7479902780614793, 0.6637096833437681, 0.0, -0.6642686161820148, -0.7474939501799536, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_13" id="14" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[14.654467955813743, -11.31033538095653, 6.0, -0.7479902781778947, 0.6637096833437681, 0.0, -0.6642686161242487, -0.7474939502312881, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_14" id="15" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[13.906477677752264, -10.646625697612762, 6.0, -0.7479902780614793, 0.6637096833437681, 0.0, -0.6642686161820148, -0.7474939501799536, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_15" id="16" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[13.15848739957437, -9.982916013337672, 6.0, -0.7479902781778947, 0.6637096842750907, 0.0, -0.6642686166442774, -0.7474939497691592, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_16" id="17" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[12.410497121396475, -9.319206329993904, 6.0, -0.7479902781778947, 0.6637096833437681, 0.0, -0.6642686161242487, -0.7474939502312881, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_17" id="18" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[11.662506843334995, -8.655496646650136, 6.0, -0.7479902780614793, 0.6637096833437681, 0.0, -0.6642686161820148, -0.7474939501799536, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_18" id="19" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[10.9145165651571, -7.991786963306367, 6.0, -0.7479902781778947, 0.6637096833437681, 0.0, -0.6642686161242487, -0.7474939502312881, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_19" id="20" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[10.166526287095621, -7.328077279962599, 6.0, -0.7479902780614793, 0.6637096833437681, 0.0, -0.6642686161820148, -0.7474939501799536, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_20" id="21" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[9.534542434266768, -6.657851998694241, 6.0, -0.6319838528288528, 0.6702252812683582, 0.0, -0.7280687503052691, -0.6855041172953843, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_21" id="22" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[10.203507165890187, -5.914557852782309, 6.0, 0.6689647316234186, 0.743294145911932, 0.0, -0.7437411613517321, 0.6684677141875865, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_22" id="23" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[10.872471897513606, -5.171263706870377, 6.0, 0.6689647316234186, 0.743294145911932, 0.0, -0.7437411613517321, 0.6684677141875865, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_23" id="24" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[11.541436629137024, -4.4279695600271225, 6.0, 0.6689647316234186, 0.7432941468432546, 0.0, -0.7437411617675835, 0.6684677137249078, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_24" id="25" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[12.210401360760443, -3.6846754141151905, 6.0, 0.6689647316234186, 0.743294145911932, 0.0, -0.7437411613517321, 0.6684677141875865, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_25" id="26" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[12.879366092383862, -2.941381267271936, 6.0, 0.6689647316234186, 0.7432941468432546, 0.0, -0.7437411617675835, 0.6684677137249078, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_26" id="27" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[13.54833082400728, -2.198087121360004, 6.0, 0.6689647316234186, 0.743294145911932, 0.0, -0.7437411613517321, 0.6684677141875865, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_27" id="28" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[14.217295555630699, -1.454792975448072, 6.0, 0.6689647316234186, 0.743294145911932, 0.0, -0.7437411613517321, 0.6684677141875865, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_28" id="29" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[14.886260287254117, -0.7114988286048174, 6.0, 0.6689647316234186, 0.7432941468432546, 0.0, -0.7437411617675835, 0.6684677137249078, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_29" id="30" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[15.555225018877536, 0.0317953173071146, 6.0, 0.6689647316234186, 0.743294145911932, 0.0, -0.7437411613517321, 0.6684677141875865, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_30" id="31" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[15.77977414126508, 0.2812943421304226, 6.0, 0.22454912238754332, 0.249499024823308, 0.0, -0.7446229374458827, 0.6674853414341507, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_31" id="32" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[16.04248051973991, 0.04861154966056347, 6.0, 0.2627063784748316, -0.23268279246985912, 0.0, 0.6614338837688114, 0.7500034782602721, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_32" id="33" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[16.791068699909374, -0.6144236959517002, 6.0, 0.7485881801694632, -0.6630352456122637, 0.0, 0.662474303544539, 0.7490846395055624, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_33" id="34" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[17.539656880078837, -1.2774589406326413, 6.0, 0.7485881801694632, -0.6630352446809411, 0.0, 0.6624743030216014, 0.749084639968037, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_34" id="35" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[18.2882450602483, -1.940494186244905, 6.0, 0.7485881801694632, -0.6630352456122637, 0.0, 0.662474303544539, 0.7490846395055624, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_35" id="36" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[19.036833240417764, -2.6035294318571687, 6.0, 0.7485881801694632, -0.6630352456122637, 0.0, 0.662474303544539, 0.7490846395055624, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_36" id="37" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[19.785421420587227, -3.26656467653811, 6.0, 0.7485881801694632, -0.6630352446809411, 0.0, 0.6624743030216014, 0.749084639968037, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_37" id="38" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[20.53400960075669, -3.9295999221503735, 6.0, 0.7485881801694632, -0.6630352456122637, 0.0, 0.662474303544539, 0.7490846395055624, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_38" id="39" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[21.282597780926153, -4.592635167762637, 6.0, 0.7485881801694632, -0.6630352456122637, 0.0, 0.662474303544539, 0.7490846395055624, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_39" id="40" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[22.031185961095616, -5.255670412443578, 6.0, 0.7485881801694632, -0.6630352446809411, 0.0, 0.6624743030216014, 0.749084639968037, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_1_40" id="41" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[22.77977414126508, -5.918705658055842, 6.0, 0.7485881801694632, -0.6630352456122637, 0.0, 0.662474303544539, 0.7490846395055624, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_1" id="42" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-19.620225858758204, -3.418705658055842, 7.0, 0.0, 0.0, 0.0, 1.0, -0.0, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_2" id="43" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-20.40571753086988, -2.799833431839943, 7.0, -0.7854916721116751, 0.618872226215899, 0.0, -0.6194886511069875, -0.7850056121771647, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_3" id="44" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-21.19120920309797, -2.1809612046927214, 7.0, -0.7854916722280905, 0.6188722271472216, 0.0, -0.6194886516239668, -0.7850056117691896, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_4" id="45" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-21.976700875209644, -1.5620889784768224, 7.0, -0.7854916721116751, 0.618872226215899, 0.0, -0.6194886511069875, -0.7850056121771647, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_5" id="46" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-22.762192547437735, -0.9432167513296008, 7.0, -0.7854916722280905, 0.6188722271472216, 0.0, -0.6194886516239668, -0.7850056117691896, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_6" id="47" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-23.524416091735475, -0.2961627533659339, 7.0, -0.7622235442977399, 0.6470539979636669, 0.0, -0.6477435713638938, -0.7618584289464468, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_7" id="48" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-24.280779264168814, 0.3579891799017787, 7.0, -0.7563631724333391, 0.6541519332677126, 0.0, -0.6547234573614041, -0.755868503365982, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_8" id="49" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-25.037142436602153, 1.0121411122381687, 7.0, -0.7563631724333391, 0.65415193233639, 0.0, -0.6547234568296529, -0.755868503826578, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_9" id="50" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-25.793505608919077, 1.6662930455058813, 7.0, -0.7563631723169237, 0.6541519332677126, 0.0, -0.6547234574189786, -0.7558685033161117, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_10" id="51" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-26.549868781352416, 2.320444978773594, 7.0, -0.7563631724333391, 0.6541519332677126, 0.0, -0.6547234573614041, -0.755868503365982, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_11" id="52" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-26.051661244244315, 3.0879389345645905, 7.0, 0.49820753710810095, 0.7674939557909966, 0.0, -0.8390983624582976, 0.5439797221586512, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_12" id="53" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-25.424784400733188, 3.8670572973787785, 7.0, 0.6268768435111269, 0.779118362814188, 0.0, -0.7795108784503159, 0.6263886895351933, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_13" id="54" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-24.797907557105646, 4.6461756601929665, 7.0, 0.6268768436275423, 0.779118362814188, 0.0, -0.7795108783935173, 0.6263886896058767, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_14" id="55" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-24.17103071359452, 5.4252940230071545, 7.0, 0.6268768435111269, 0.779118362814188, 0.0, -0.7795108784503159, 0.6263886895351933, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_15" id="56" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-23.54415387008339, 6.2044123858213425, 7.0, 0.6268768435111269, 0.779118362814188, 0.0, -0.7795108784503159, 0.6263886895351933, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_16" id="57" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-22.91727702645585, 6.983530747704208, 7.0, 0.6268768436275423, 0.7791183618828654, 0.0, -0.7795108780283855, 0.6263886900602657, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_17" id="58" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-22.290400182944722, 7.762649110518396, 7.0, 0.6268768435111269, 0.779118362814188, 0.0, -0.7795108784503159, 0.6263886895351933, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_18" id="59" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-21.66352333931718, 8.541767473332584, 7.0, 0.6268768436275423, 0.779118362814188, 0.0, -0.7795108783935173, 0.6263886896058767, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_19" id="60" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-21.036646495806053, 9.320885836146772, 7.0, 0.6268768435111269, 0.779118362814188, 0.0, -0.7795108784503159, 0.6263886895351933, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_20" id="61" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-20.40976965217851, 10.10000419896096, 7.0, 0.6268768436275423, 0.779118362814188, 0.0, -0.7795108783935173, 0.6263886896058767, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_21" id="62" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-19.782892808667384, 10.879122561775148, 7.0, 0.6268768435111269, 0.779118362814188, 0.0, -0.7795108784503159, 0.6263886895351933, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_22" id="63" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-19.04524923756253, 10.614646648988128, 7.0, 0.7376435711048543, -0.2644759127870202, 0.0, 0.3363723800130174, 0.9417290597429699, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_23" id="64" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-18.268791143083945, 9.98447776120156, 7.0, 0.7764580944785848, -0.6301688877865672, 0.0, 0.6295654305567479, 0.776947468396607, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_24" id="65" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-17.492333048721775, 9.354308873414993, 7.0, 0.7764580943621695, -0.6301688877865672, 0.0, 0.629565430613727, 0.7769474683504364, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_25" id="66" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-16.715874954359606, 8.724139984697104, 7.0, 0.7764580943621695, -0.6301688887178898, 0.0, 0.6295654311762718, 0.7769474678946028, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_26" id="67" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-15.939416859881021, 8.093971096910536, 7.0, 0.7764580944785848, -0.6301688877865672, 0.0, 0.6295654305567479, 0.776947468396607, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_27" id="68" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-15.162958765518852, 7.4638022081926465, 7.0, 0.7764580943621695, -0.6301688887178898, 0.0, 0.6295654311762718, 0.7769474678946028, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_28" id="69" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-14.386500671040267, 6.833633320406079, 7.0, 0.7764580944785848, -0.6301688877865672, 0.0, 0.6295654305567479, 0.776947468396607, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_29" id="70" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-13.610042576678097, 6.203464432619512, 7.0, 0.7764580943621695, -0.6301688877865672, 0.0, 0.629565430613727, 0.7769474683504364, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_30" id="71" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-12.833584482199512, 5.573295543901622, 7.0, 0.7764580944785848, -0.6301688887178898, 0.0, 0.6295654311192926, 0.7769474679407734, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_31" id="72" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-13.245989246875979, 4.808317205868661, 7.0, -0.4124047646764666, -0.7649783380329609, 0.0, 0.8799745111337143, -0.4750209045452426, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_32" id="73" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-13.861633288790472, 4.020292831584811, 7.0, -0.6156440419144928, -0.7880243742838502, 0.0, 0.7876449079669164, -0.6161294498348443, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_33" id="74" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-14.47727733082138, 3.2322684582322836, 7.0, -0.6156440420309082, -0.7880243733525276, 0.0, 0.7876449075565533, -0.6161294503594424, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_34" id="75" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-15.092921372735873, 2.4442440839484334, 7.0, -0.6156440419144928, -0.7880243742838502, 0.0, 0.7876449079669164, -0.6161294498348443, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_35" id="76" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-14.594097958528437, 1.794305975548923, 7.0, 0.49882341420743614, -0.6499381083995104, 0.0, 0.7928363473295281, 0.6094345956320267, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_36" id="77" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-14.699798786779866, 1.0498922429978848, 7.0, -0.1057008282514289, -0.7444137325510383, 0.0, 0.9900427115891139, -0.14076728749704037, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_37" id="78" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-15.281036980566569, 0.23615877144038677, 7.0, -0.581238193786703, -0.813733471557498, 0.0, 0.8133952207001175, -0.5817114533359363, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_38" id="79" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-15.862275174353272, -0.5775747001171112, 7.0, -0.581238193786703, -0.813733471557498, 0.0, 0.8133952207001175, -0.5817114533359363, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_39" id="80" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-16.493994657997973, -1.097067498601973, 7.0, -0.6317194836447015, -0.5194927984848619, 0.0, 0.6344327781515628, -0.772978039796015, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_40" id="81" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-17.313226578524336, -0.5236051538959146, 7.0, -0.819231920526363, 0.5734623447060585, 0.0, -0.5741329084343993, -0.818762116522655, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_41" id="82" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-17.320225858711638, -0.5187056576833129, 7.0, -0.006999280187301338, 0.004899496212601662, 0.0, -0.6444786289373052, -0.7646223230086154, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_42" id="83" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-17.756041725864634, -1.0682126209139824, 7.0, -0.43581586715299636, -0.5495069632306695, 0.0, 0.7829462019226935, -0.622089418729196, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_43" id="84" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-18.377436436829157, -1.851710299961269, 7.0, -0.6213947109645233, -0.7834976790472865, 0.0, 0.7831110935052756, -0.6218818338148909, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_44" id="85" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-18.99883114779368, -2.6352079790085554, 7.0, -0.6213947109645233, -0.7834976790472865, 0.0, 0.7831110935052756, -0.6218818338148909, 0.0, 0.0, 0.0, 2.0]</zone>
+  <zone label="Probe_Star_building_2_45" id="86" initialization="off" head_losses="off" porosity="off" momentum_source_term="off" thermal_source_term="off" scalar_source_term="off" groundwater_law="off" physical_properties="off" solid="off" initial_value="off">box[-19.620225858758204, -3.418705658055842, 7.0, -0.6213947109645233, -0.7834976790472865, 0.0, 0.7831110935052756, -0.6218818338148909, 0.0, 0.0, 0.0, 2.0]</zone>
+</volumic_conditions>
+</solution_domain>
   <thermophysical_models>
-    <ale_method/>
+    <ale_method />
     <atmospheric_flows model="constant">
-      <activate_chemistry status="off"/>
+      <activate_chemistry status="off" />
       <domain_orientation>0</domain_orientation>
-      <large_scale_meteo status="on"/>
+      <large_scale_meteo status="on" />
       <latitude>4.39</latitude>
       <longitude>45.44</longitude>
       <meteo_data>meteo</meteo_data>
@@ -172,7 +256,7 @@
       <meteo_ustar>-1</meteo_ustar>
       <meteo_z0>0.1</meteo_z0>
       <meteo_zref>10</meteo_zref>
-      <read_meteo_data status="off"/>
+      <read_meteo_data status="off" />
       <start_day>189</start_day>
       <start_hour>12</start_hour>
       <start_min>37</start_min>
@@ -180,46 +264,46 @@
       <start_year>2021</start_year>
       <wind_direction>0</wind_direction>
     </atmospheric_flows>
-    <compressible_model model="off"/>
+    <compressible_model model="off" />
     <conjugate_heat_transfer>
       <external_coupling>
-        <syrthes_instances/>
+        <syrthes_instances />
       </external_coupling>
     </conjugate_heat_transfer>
     <gas_combustion model="off">
-      <thermodynamical_pressure status="off"/>
+      <thermodynamical_pressure status="off" />
     </gas_combustion>
-    <groundwater_model model="off"/>
-    <hgn_model model="off"/>
-    <immersed_boundaries/>
+    <groundwater_model model="off" />
+    <hgn_model model="off" />
+    <immersed_boundaries />
     <internal_coupling>
-      <coupled_scalars/>
-      <solid_zones/>
+      <coupled_scalars />
+      <solid_zones />
     </internal_coupling>
-    <joule_effect model="off"/>
-    <porosities/>
-    <radiative_transfer model="off"/>
+    <joule_effect model="off" />
+    <porosities />
+    <radiative_transfer model="off" />
     <reference_values>
-      <length/>
+      <length />
     </reference_values>
-    <solid_fuels model="off"/>
-    <source_terms/>
-    <thermal_scalar model="off"/>
+    <solid_fuels model="off" />
+    <source_terms />
+    <thermal_scalar model="off" />
     <turbomachinery model="off">
-      <joining/>
+      <joining />
     </turbomachinery>
     <turbulence model="k-epsilon-PL">
-      <initialization choice="reference_value" zone_id="1"/>
-      <property label="TurbVisc" name="turbulent_viscosity"/>
+      <initialization choice="reference_value" zone_id="1" />
+      <property label="TurbVisc" name="turbulent_viscosity" />
       <reference_velocity>1</reference_velocity>
       <variable label="epsilon" name="epsilon">
         <blending_factor>0</blending_factor>
-        <order_scheme choice="upwind"/>
+        <order_scheme choice="upwind" />
         <rhs_reconstruction>1</rhs_reconstruction>
       </variable>
       <variable label="k" name="k">
         <blending_factor>0</blending_factor>
-        <order_scheme choice="upwind"/>
+        <order_scheme choice="upwind" />
         <rhs_reconstruction>1</rhs_reconstruction>
       </variable>
       <wall_function>3</wall_function>
@@ -230,22 +314,22 @@
 velocity[1] = 0.;
 velocity[2] = 0.;</formula>
       </initialization>
-      <property label="Stress" name="stress" support="boundary"/>
+      <property label="Stress" name="stress" support="boundary" />
       <property label="Stress, normal" name="stress_normal" support="boundary">
-        <postprocessing_recording status="off"/>
+        <postprocessing_recording status="off" />
       </property>
       <property label="Stress, tangential" name="stress_tangential" support="boundary">
-        <postprocessing_recording status="off"/>
+        <postprocessing_recording status="off" />
       </property>
-      <property label="total_pressure" name="total_pressure"/>
-      <property label="Yplus" name="yplus" support="boundary"/>
+      <property label="total_pressure" name="total_pressure" />
+      <property label="Yplus" name="yplus" support="boundary" />
       <variable label="Pressure" name="pressure">
         <rhs_reconstruction>2</rhs_reconstruction>
         <solver_precision>1e-05</solver_precision>
       </variable>
       <variable dimension="3" label="Velocity" name="velocity">
         <blending_factor>0</blending_factor>
-        <order_scheme choice="upwind"/>
+        <order_scheme choice="upwind" />
         <rhs_reconstruction>1</rhs_reconstruction>
       </variable>
     </velocity_pressure>

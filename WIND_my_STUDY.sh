@@ -28,6 +28,11 @@ echo "> $dash_line Conversion of GMF format into MED format $dash_line"
 $salome mesh_to_med.py
 echo "> $dash_line End of conversion of GMF format into MED format $dash_line ${NEWLINE}"
 
+echo "> $dash_line Pre-simulation calculations: positioning of the probes $dash_line"
+cd ../simulate || exit
+python3 probe.py
+echo "> $dash_line End of pre-simulations calculations $dash_line ${NEWLINE}"
+
 echo "> $dash_line Simulation of atmospheric flows $dash_line"
 cd ../../ || exit
 ls

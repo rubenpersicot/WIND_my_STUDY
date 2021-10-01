@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<WIND_my_SETUP  name="test" computation_mode="study">
+<WIND_my_SETUP  name="test" computation_mode="standard">
     <extract>
         <parameters
                     country = "France"
                     departement = "93"
-                    coordinates="48.66727588245374, 2.373376830410658; 48.66708026393607, 2.3715723714743833"
+                    coordinates="48.67114992361579, 2.3673194101344426; 48.671045150199824, 2.367808943913713"
                     extra_buffer_length="40"/>
     </extract>
     <create>

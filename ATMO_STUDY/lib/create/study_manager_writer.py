@@ -4,7 +4,6 @@
 """
 Module allowing to write all options relative to a computation in the file study_manager_config.xml
 """
-
 from create_parameters import *
 
 # Authorship information
@@ -51,11 +50,19 @@ def add_case(compute_state, case_label, post_state, run_id, status_state, mesh_n
     indent(root)
     study = root.find('study')
     case = ET.SubElement(study, 'case',
-                         {'compute': compute_state, 'label': case_label, 'post': post_state, 'run_id': run_id, 'status': status_state})
-    ET.SubElement(case, 'prepro', {'args': '--mesh ' + mesh_name + ' --param setup.xml   --iter-num 10   --Lmo '
-                                                                   '+0.000e00 --z0 0.1 --teta 000 --uref 1. --zref '
-                                                                   '10. --T0 20.',
+                         {'compute': compute_state, 'label': case_label, 'post': post_state, 'run_id': run_id,
+                          'status': status_state})
+    ET.SubElement(case, 'prepro', {'args': '--mesh ' + mesh_name +
+                                           ' --param setup.xml' +
+                                           ' --iter-num 10   --Lmo '
+                                           '+0.000e00 --z0 0.1 --teta 000 --uref 1. --zref '
+                                           '10. --T0 20.',
                                    'label': 'prepro.py', 'status': 'on'})
-    indent(root)
+    # ET.SubElement(case, 'prepro', {'args': '--mesh ' + mesh_name +
+    #                                        ' --param ' + study_name + '_setup.xml' +
+    #                                        ' --iter-num 10   --Lmo '
+    #                                        '+0.000e00 --z0 0.1 --teta 000 --uref 1. --zref '
+    #                                        '10. --T0 20.',
+    #                                'label': 'prepro.py', 'status': 'on'})
+    # indent(root)
     tree.write(study_manager_path)
-

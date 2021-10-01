@@ -8,6 +8,7 @@ Script used to delete and modify files after the computation of a case
 import os
 from os import listdir
 import xml.etree.ElementTree as ET
+import shutil
 
 # Authorship information
 __author__ = "Ruben Persicot"
@@ -21,6 +22,7 @@ __status__ = "Production"
 # Paths
 lib_path = os.getcwd()
 ATMO_STUDY_path = os.path.dirname(lib_path)
+POST_path = os.path.join(ATMO_STUDY_path, "POST")
 MESH_path = os.path.join(ATMO_STUDY_path, "MESH")
 mesh_hexa_path = os.path.join(MESH_path, "mesh_hexa/")
 mesh_tetra_path = os.path.join(MESH_path, "mesh_tetra/")
@@ -52,10 +54,16 @@ def clean_directories(paths):
     Delete all files contained in the requested directories
     :param paths: List containing paths to directories
     """
+    # clean directories containing files
     for path in paths:
         files = listdir(path)
         for file in files:
             os.remove(path + "/" + file)
+
+    # clean directories containing subdirectories
+    subfolders = [f.path for f in os.scandir(POST_path) if f.is_dir()]
+    for subfolder in subfolders:
+        shutil.rmtree(subfolder)
 
 
 def clean_study_manager():
