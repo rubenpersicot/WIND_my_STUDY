@@ -4,8 +4,8 @@
         <parameters
                     country = "France"
                     departement = "93"
-                    coordinates="48.67114992361579, 2.3673194101344426; 48.671045150199824, 2.367808943913713"
-                    extra_buffer_length="40"/>
+                    coordinates="48.66337391555877, 2.360388604421334; 48.66319358926631, 2.36105011073327"
+                    extra_buffer_length="50" />
     </extract>
     <create>
         <parameters min_height="1"
@@ -14,7 +14,7 @@
                     tetra_fineness="10"/>
     </create>
     <convert>
-        <parameters IO_tolerance="10"
+        <parameters IO_tolerance="20"
                     TOP_tolerance="0.5"
                     GROUND_tolerance="0.5"
                     ROOF_tolerance="0.5"
@@ -28,3 +28,10 @@
         <parameters/>
     </simulate>
 </WIND_my_SETUP>
+
+<!--TEST 1: One building -->
+<!--coordinates="48.66452122890879, 2.366916211251244"-->
+<!--TEST 2: Two buildings -->
+<!--coordinates="48.66337391555877, 2.360388604421334; 48.66319358926631, 2.36105011073327"-->
+<!--TEST 3: Three buildings and holes-->
+<!--coordinates="48.66719744923143, 2.373171414698957; 48.66707765159873, 2.3715380185097876; 48.66684823982754, 2.3737102511950865"-->

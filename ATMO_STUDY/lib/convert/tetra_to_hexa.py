@@ -25,11 +25,11 @@ def tetra_to_hexa_standard():
         if mesh_name == study_name + ".mesh":
             mesh = Mesh(mesh_name)
             key = mesh.get_key()
-            print(mesh.tags_dict())
             tags = mesh.tags_dict()
+            print(tags)
             subprocess.call(str.split(
                 "./mg-hexa.exe" +
-                # " --verbose 0"
+                " --verbose 0"
                 " --min_level " + package_parameters["hexa_min_level"] +
                 " --in " + str(Path(mesh_tetra_path, mesh_name)) +
                 " --out " + str(Path(mesh_hexa_path, mesh_name)) +
@@ -39,8 +39,8 @@ def tetra_to_hexa_standard():
                 # " --height_of_the_first_layer 0.05" +
                 # " --boundary_layers_subdomain_direction 1" +
                 # " --boundary_layers_geometric_progression 1.5" +
-                # " --boundary_layers_surface_ids " + tags['star_tags'] + tags['ground_tags'] +
-                # " --imprinted_surface_ids " + tags['ground_tags'] +
+                # " --boundary_layers_surface_ids " + tags['ground_tags'] +
+                # " --imprinted_surface_ids " + tags['IO_tag'] + "," + tags['buildings_tags'] +
                 " --key " + key),
                 cwd=current_path)
 
