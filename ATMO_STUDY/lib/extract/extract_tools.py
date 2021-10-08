@@ -32,6 +32,7 @@ sys.path.append(qgis_plugins_path)
 QgsApplication.setPrefixPath(qgis_prefix_path, True)
 QgsApplication.processingRegistry().addProvider(QgsNativeAlgorithms())
 
+
 def load_vector_layer(path, provider_name="ogr"):
     """
     Load in QGIS the vector layer stored in path. Check if the layer is properly loaded.
