@@ -39,8 +39,8 @@ def tetra_to_hexa_standard():
                 # " --height_of_the_first_layer 0.05" +
                 # " --boundary_layers_subdomain_direction 1" +
                 # " --boundary_layers_geometric_progression 1.5" +
-                # " --boundary_layers_surface_ids " + tags['ground_tags'] +
-                # " --imprinted_surface_ids " + tags['IO_tag'] + "," + tags['buildings_tags'] +
+                # " --boundary_layers_surface_ids " + tags['star_tags'] +
+                # " --imprinted_surface_ids " + tags['ground_tags'] +
                 " --key " + key),
                 cwd=current_path)
 

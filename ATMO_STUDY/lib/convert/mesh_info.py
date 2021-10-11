@@ -114,21 +114,6 @@ class Mesh:
         centroid_and_tag[3] = triangle_array[0][3]  # tag
         return centroid_and_tag
 
-    # Useless
-    # def polygon_and_tag(self, triangle_array):
-    #     points_array = []
-    #     vertices_start_index = self.geometry_index[0]
-    #     for index in triangle_array[0, :-1]:
-    #         vertex_line = self.lines[int(index) + vertices_start_index]
-    #         temp_data = [float(elem) for elem in str.split(vertex_line)]
-    #         vertex = np.array([temp_data[:-1]])
-    #         # points_array.append(Point(vertex[0]))
-    #         points_array.append(vertex[0])
-    #     u = points_array[0] - points_array[1]
-    #     v = points_array[1] - points_array[2]
-    #     normal = np.cross(u, v)
-    #     return [normal, triangle_array[0][3]]
-
     def representative_centroids(self):
         """
         Browse the lines of the mesh file
@@ -153,7 +138,7 @@ class Mesh:
         """
         Return a string containing the tags of star faces
         """
-        tags_dictionary = {'star_tags': '', 'ground_tags': ''}
+        tags_dictionary = {'IO_tag': '', 'TOP_tag': '', 'star_tags': '', 'ground_tags': '', 'buildings_tags': ''}
         # Create a representative point for each face of the mesh
         centroids_and_tags = self.representative_centroids()
         tags = centroids_and_tags[:, 3]
@@ -163,25 +148,30 @@ class Mesh:
         x0 = centroid_XY_coordinates()[0]
         y0 = centroid_XY_coordinates()[1]
         points = [affinity.translate(point, x0, y0) for point in points]
+        # TOP TAG
+        TOP_index = np.argmax(centroids_and_tags[:, 2])
+        TOP_tag = centroids_and_tags[TOP_index, 3]
+        tags_dictionary['TOP_tag'] = str(TOP_tag)
+        # IO TAG
+        distances = np.square(centroids_and_tags[:, 0]) + np.square(centroids_and_tags[:, 1])
+        IO_index = np.argmax(distances)
+        IO_tag = centroids_and_tags[IO_index, 3]
+        tags_dictionary['IO_tag'] = str(IO_tag)
         # GROUND TAG
         # Tags recovery
         ground_tag_index = np.where(centroids_and_tags[:, 2] == 0)
         ground_tag = centroids_and_tags[ground_tag_index, 3]
-        # # Faces recovery
-        # total_triangles = self.geometry[2]
-        # triangles_index = self.geometry_index[2]
-        # potential_ground_elements = np.zeros((len(ground_tag[0]), 4))
-        # for i, tag in enumerate(ground_tag[0]):
-        #     for index, line in enumerate(self.lines[triangles_index + 2 + 1: triangles_index + total_triangles]):
-        #         triangle_temp = np.array([[int(elem) for elem in str.split(line)]])
-        #         if triangle_temp[:,3] == tag:
-        #             potential_ground_elements[i, :] = triangle_temp
-        #             pass
-        # for element in potential_ground_elements:
-        #     self.polygon_and_tag(np.array([element]))
         for tag in ground_tag[0]:
             tags_dictionary['ground_tags'] += str(int(tag)) + ','
         tags_dictionary['ground_tags'] = tags_dictionary['ground_tags'][:-1]  # remove comma
+        # NON BUILDING TAGS
+        temp = [int(tag) for tag in ground_tag[0]]
+        non_building_tag = [TOP_tag, IO_tag] + temp
+        # BUILDINGS TAGS
+        for tag in centroids_and_tags[:, 3]:
+            if tag not in non_building_tag:
+                tags_dictionary['buildings_tags'] += str(tag) + ","
+        tags_dictionary['buildings_tags'] = tags_dictionary['buildings_tags'][:-1]  # remove comma
         # STAR TAGS
         # Loop: For each 2D polygon representing the base of a building, for each point constructed in the first part
         # of the code, check if the point belongs to the polygon
@@ -192,7 +182,13 @@ class Mesh:
             shp_geom = shape(building)
             for i, point in enumerate(points):
                 if shp_geom.intersects(point):
-                    tags_dictionary['star_tags'] += str(int(tags[i])) + ","
-                    # tags_dictionary.append(tags[i])
+                    if tags[i] != TOP_tag:
+                        tags_dictionary['star_tags'] += str(int(tags[i])) + ","
+                        # tags_dictionary.append(tags[i])
         tags_dictionary['star_tags'] = tags_dictionary['star_tags'][:-1]  # remove comma
         return tags_dictionary
+
+#
+# mesh_test = Mesh("test.mesh")
+# dico = mesh_test.tags_dict()
+# print(dico)y

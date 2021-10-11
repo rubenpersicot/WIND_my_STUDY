@@ -58,11 +58,4 @@ def add_case(compute_state, case_label, post_state, run_id, status_state, mesh_n
                                            '+0.000e00 --z0 0.1 --teta 000 --uref 1. --zref '
                                            '10. --T0 20.',
                                    'label': 'prepro.py', 'status': 'on'})
-    # ET.SubElement(case, 'prepro', {'args': '--mesh ' + mesh_name +
-    #                                        ' --param ' + study_name + '_setup.xml' +
-    #                                        ' --iter-num 10   --Lmo '
-    #                                        '+0.000e00 --z0 0.1 --teta 000 --uref 1. --zref '
-    #                                        '10. --T0 20.',
-    #                                'label': 'prepro.py', 'status': 'on'})
-    # indent(root)
     tree.write(study_manager_path)

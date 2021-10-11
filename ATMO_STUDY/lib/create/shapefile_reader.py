@@ -90,6 +90,3 @@ def get_star_ids(file="star_buildings.shp"):
         star_ids.append(features[j].record[0])
     return star_ids
 
-
-# shapefile_origin = get_origin()
-# star_ids = get_star_ids()
