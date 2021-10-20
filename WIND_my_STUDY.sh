@@ -1,6 +1,6 @@
 #!/usr/bin/bash
-salome="/home/wind/Téléchargements/SALOME-9.6.0-UB20.04-SRC/salome"
-code_saturne="/home/wind/code_saturne/master/bin/code_saturne"
+alias salome="/home/wind/SALOME/SALOME-9.6.0-DB10-SRC/salome"
+alias code_saturne="/home/wind/Code_Saturne/7.0.2-catalyst/bin/code_saturne"
 
 NEWLINE=$'\n'
 equal_line="========================"

@@ -5,6 +5,10 @@
 This script enables to create a geometrical object described by a shepefile and mesh it.
 """
 
+import sys
+sys.path.append("/home/wind/.local/lib/python3.7/site-packages")
+print(sys.path)
+
 import salome
 from salome.geom import geomBuilder
 from building import Building

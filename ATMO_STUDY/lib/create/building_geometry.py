@@ -109,7 +109,7 @@ class Geometry:
         for building in self.buildings:
             all_x = np.concatenate((all_x, building.exterior_x))
             all_y = np.concatenate((all_y, building.exterior_y))
-        cylinder_radius = 15 * max_height + max([sqrt(xi ** 2 + yi ** 2) for xi, yi in zip(all_x, all_y)])
+        cylinder_radius = 10 * max_height + max([sqrt(xi ** 2 + yi ** 2) for xi, yi in zip(all_x, all_y)])
         return x_cyl, y_cyl, z_cyl, cylinder_height, cylinder_radius
 
     def _make_cylinder(self):
