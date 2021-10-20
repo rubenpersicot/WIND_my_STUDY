@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?><studymanager solver_version="7.0.2;7.0">
+<studymanager solver_version="7.0.2;7.0">
   <repository>/home/wind/code/WIND_my_STUDY</repository>
   <destination>/home/wind/code/WIND_my_STUDY/RUN_ATMO_STUDY/</destination>
   <study label="ATMO_STUDY" status="on">
-    <case compute="on" label="CASE_CONFIG" post="off" run_id="test_COMPLET" status="on"><prepro args="--mesh test_COMPLET.med --param setup.xml --iter-num 10000   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on"/></case></study>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="test_COMPLET" status="on"><prepro args="--mesh test_COMPLET.med --param setup.xml --iter-num 1000 --time-step 0.01 --Lmo  +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" /></case></study>
 </studymanager>
