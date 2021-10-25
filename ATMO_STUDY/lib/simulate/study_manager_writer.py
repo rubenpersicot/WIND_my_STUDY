@@ -54,12 +54,13 @@ def add_case(compute_state, case_label, post_state, run_id, status_state, mesh_n
                           'status': status_state})
     ET.SubElement(case, 'prepro', {'args': '--mesh ' + mesh_name +
                                            ' --param setup.xml' +
+                                           ' --uref ' + u_ref +
                                            ' --iter-num ' + iter_num +
-                                           ' --time-step ' + time_step +
+                                           ' --time-step ' + init_time_step +
+                                           ' --max-Courant ' + max_CFL +
                                            ' --Lmo  +0.000e00'
                                            ' --z0 0.1'
                                            ' --teta 000'
-                                           ' --uref ' + u_ref +
                                            ' --zref 10.'
                                            ' --T0 20.',
                                    'label': 'prepro.py', 'status': 'on'})

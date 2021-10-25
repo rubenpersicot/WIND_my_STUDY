@@ -7,7 +7,7 @@
                     country = "France"
                     departement = "93"
                     coordinates="48.66452122890879, 2.366916211251244"
-                    extra_buffer_length="100" />
+                    extra_buffer_length="500" />
     </extract>
     <create>
         <parameters min_height="1"
@@ -19,18 +19,18 @@
         <parameters IO_tolerance="10"
                     TOP_tolerance="0.5"
                     GROUND_tolerance="0.5"
-                    ROOF_tolerance="2"
-                    STAR_ROOF_tolerance="2"
-                    WALLS_tolerance="0.5"
-                    STAR_WALLS_tolerance="0.5"
+                    ROOF_tolerance="4"
+                    STAR_ROOF_tolerance="4"
+                    WALLS_tolerance="4"
+                    STAR_WALLS_tolerance="4"
                     hexa_min_level="2"
                     hexa_local_levels="10"/>
     </convert>
     <simulate>
-        <parameters iter_num="1000"
-                    time_step="0.01"
-                    u_ref="1."
-                    probes_activation = "on"/>
+        <parameters u_ref="1."
+                    init_time_step="5"
+                    iter_num="50000"
+                    max_CFL="5"/>
     </simulate>
 </WIND_my_SETUP>
 

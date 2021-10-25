@@ -1,6 +1,6 @@
 #!/usr/bin/bash
-alias salome="/home/wind/SALOME/SALOME-9.6.0-DB10-SRC/salome"
-alias code_saturne="/home/wind/Code_Saturne/7.0.2-catalyst/bin/code_saturne"
+salome="/home/wind/SALOME/SALOME-9.6.0-DB10-SRC/salome"
+code_saturne="/home/wind/Code_Saturne/7.0.2-catalyst/bin/code_saturne"
 
 NEWLINE=$'\n'
 equal_line="========================"
@@ -25,7 +25,16 @@ echo "> $dash_line End of conversion of tetrahedral mesh into hexaedral mesh $da
 
 
 echo "> $dash_line Conversion of GMF format into MED format $dash_line"
-$salome mesh_to_med.py
+while [ -z $answer_mesh_quality ] || [ $answer_mesh_quality != 'yes' ]
+do	
+	$salome mesh_to_med.py
+	echo ""
+	echo "> $dash_line ! Warning ! $dash_line "
+	echo "> Before proceeding you should make sure that the med mesh does not have holes. Otherwise the computation will fail. Are you sure the mesh is valid ?"	
+	echo ""
+        read -p 'Type "yes" to proceed: ' answer_mesh_quality
+	echo ""
+done
 echo "> $dash_line End of conversion of GMF format into MED format $dash_line ${NEWLINE}"
 
 echo "> $dash_line Pre-simulation process $dash_line"

@@ -17,7 +17,6 @@ from building_geometry import Geometry
 
 from create_parameters import *
 from shapefile_reader import read_shapefile, get_star_ids
-from study_manager_writer import add_case
 
 # Authorship information
 __author__ = "Ruben Persicot"
@@ -54,7 +53,6 @@ def create():
     geometry.exportXAO()
     geometry.meshing()
     salome.sg.updateObjBrowser()
-    # add_case("on", "CASE_CONFIG", "off", name, "on", name + ".med")
     exit()
 
 
