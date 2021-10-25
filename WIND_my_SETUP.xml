@@ -7,7 +7,7 @@
                     country = "France"
                     departement = "93"
                     coordinates="48.66452122890879, 2.366916211251244"
-                    extra_buffer_length="500" />
+                    extra_buffer_length="50" />
     </extract>
     <create>
         <parameters min_height="1"
@@ -29,7 +29,7 @@
     <simulate>
         <parameters u_ref="1."
                     init_time_step="5"
-                    iter_num="50000"
+                    iter_num="2000"
                     max_CFL="5"/>
     </simulate>
 </WIND_my_SETUP>

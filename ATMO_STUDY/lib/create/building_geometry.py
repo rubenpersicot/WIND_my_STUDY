@@ -101,6 +101,9 @@ class Geometry:
         # Height computed according to the BPG i.e. the height of the fluid domain is six times bigger than the tallest
         # building modeled
         max_height = max([building.height for building in self.buildings])
+        file = open("max_height.txt", "w")
+        file.write(str(max_height))
+        file.close()
         cylinder_height = 6 * max_height
         # Radius computed according to the BPG i.e. the minimum distance between the modeled district and the boarder of
         # the fluid domain is fifteen times bigger than the height of the tallest building modeled.

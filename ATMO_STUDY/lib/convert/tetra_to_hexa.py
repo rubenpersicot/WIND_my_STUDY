@@ -35,13 +35,6 @@ def tetra_to_hexa_standard():
                 " --out " + str(Path(mesh_hexa_path, mesh_name)) +
                 " --local_level_tags " + tags['star_tags'] + ":" + package_parameters["hexa_local_levels"] +
                 " --max_number_of_threads 28" +
-                # " --boundary_layer_size_mode global" +
-                # " --number_of_boundary_layers 5" +
-                # " --height_of_the_first_layer 0.05" +
-                # " --boundary_layers_subdomain_direction 1" +
-                # " --boundary_layers_geometric_progression 1.5" +
-                # " --boundary_layers_surface_ids " + tags['star_tags'] +
-                # " --imprinted_surface_ids " + tags['ground_tags'] +
                 " --key " + key),
                 cwd=current_path)
 

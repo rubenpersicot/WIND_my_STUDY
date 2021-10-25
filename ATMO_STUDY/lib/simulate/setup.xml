@@ -31,8 +31,8 @@
     <scalar_balances/>
     <time_averages/>
     <time_parameters>
-      <iterations>2</iterations>
-      <max_courant_num>1</max_courant_num>
+      <iterations>2000</iterations>
+      <max_courant_num>5</max_courant_num>
       <max_fourier_num>10</max_fourier_num>
       <property label="CourantNb" name="courant_number"/>
       <property label="FourierNb" name="fourier_number"/>
