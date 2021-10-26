@@ -2,5 +2,17 @@
   <repository>/home/wind/Ruben/WIND_my_STUDY</repository>
   <destination>/home/wind/Ruben/WIND_my_STUDY/RUN_ATMO_STUDY/</destination>
   <study label="ATMO_STUDY" status="on">
-    <case compute="on" label="CASE_CONFIG" post="off" run_id="test" status="on"><prepro args="--mesh test.med --param setup.xml --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" /></case></study>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="test" status="on">
+      <prepro args="--mesh test.med --param setup.xml --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="test_2" status="on">
+      <prepro args="--mesh test_2.med --param setup.xml --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="test_roof_tol_2" status="on">
+      <prepro args="--mesh test_roof_tol_2.med --param setup.xml --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+    <case compute="on" label="CASE_CONFIG" post="off" run_id="test_roof_tol_2_wall_tol_1" status="on">
+      <prepro args="--mesh test_roof_tol_2_wall_tol_1.med --param setup.xml --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" />
+    </case>
+  <case compute="on" label="CASE_CONFIG" post="off" run_id="test_roof_tol_2_hexamin5" status="on"><prepro args="--mesh test_roof_tol_2_hexamin5.med --param setup.xml --iter-num 10   --Lmo +0.000e00 --z0 0.1 --teta 000 --uref 1. --zref 10. --T0 20." label="prepro.py" status="on" /></case></study>
 </studymanager>

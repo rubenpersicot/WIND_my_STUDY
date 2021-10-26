@@ -1,0 +1,59 @@
+\documentclass[12pt]{article}
+
+% Architecture 
+\usepackage{import}
+
+% Margins
+\setlength{\hoffset}{-35pt}   
+\setlength{\oddsidemargin}{0pt} % Marge gauche sur pages impaires
+\setlength{\textwidth}{550pt} % Largeur de la zone de texte (17cm)
+\setlength{\voffset}{-18pt} % Bon pour DOS
+\setlength{\marginparsep}{7pt} % Séparation de la marge
+\setlength{\topmargin}{0pt} % Pas de marge en haut
+\setlength{\headheight}{13pt} % Haut de page
+\setlength{\headsep}{10pt} % Entre le haut de page et le texte
+\setlength{\footskip}{27pt} % Bas de page + séparation
+\setlength{\textheight}{670pt} % Hauteur de la zone de texte (25cm)
+
+% colors
+\usepackage{xcolor}
+\definecolor{WMR_blue}{rgb}{0.27,0.68,0.88}
+\definecolor{WMR_grey}{rgb}{0.5,0.51,0.61}
+
+% Website links
+\usepackage{hyperref}
+
+
+
+% tikz
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows}
+\tikzstyle{startstop} = [rectangle, minimum width=2.5cm, minimum height=1cm,text centered, draw=black, fill=WMR_blue!50]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=blue!30]
+\tikzstyle{comment} = [rectangle, minimum width=3cm, minimum height=1cm, left,  fill=white!30]
+\tikzstyle{tool} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm, left, draw=black, fill=WMR_grey!50]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+
+
+% scriptings
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily,
+  showstringspaces=false,
+  commentstyle=\color{red},
+  keywordstyle=\color{blue}
+}
+
+
+
+\begin{document}
+%\maketitle
+\input{./chapters/cover.tex}
+\tableofcontents
+\newpage
+\input{./chapters/presentation.tex}
+\input{./chapters/architecture.tex}
+\input{./chapters/fonctionnement.tex}
+\input{./chapters/installation.tex}
+\input{./chapters/utilisation.tex}
+
+\end{document}

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<WIND_my_SETUP  name="test" computation_mode="standard">
+<WIND_my_SETUP  name="test_roof_tol_2_hexamin5" computation_mode="standard">
     <extract>
         <parameters
                     country = "France"
                     departement = "93"
                     coordinates="48.66337391555877, 2.360388604421334; 48.66319358926631, 2.36105011073327"
-                    extra_buffer_length="50" />
+                    extra_buffer_length="200" />
     </extract>
     <create>
         <parameters min_height="1"
@@ -17,11 +17,11 @@
         <parameters IO_tolerance="20"
                     TOP_tolerance="0.5"
                     GROUND_tolerance="0.5"
-                    ROOF_tolerance="0.5"
-                    STAR_ROOF_tolerance="0.5"
-                    WALLS_tolerance="0.5"
-                    STAR_WALLS_tolerance="0.5"
-                    hexa_min_level="1"
+                    ROOF_tolerance="2"
+                    STAR_ROOF_tolerance="2"
+                    WALLS_tolerance="1"
+                    STAR_WALLS_tolerance="1"
+                    hexa_min_level="5"
                     hexa_local_levels="10"/>
     </convert>
     <simulate>
