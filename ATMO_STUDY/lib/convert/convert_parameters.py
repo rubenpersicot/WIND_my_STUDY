@@ -29,7 +29,7 @@ geometry_path = Path(MESH_path, "geometry")
 shapefile_path = Path(MESH_path, "shapefile")
 setup_path = Path(WIND_STUDY_path, "WIND_my_SETUP.xml")
 
-# Recovery of the parameters for the extract package
+# Recovery of the parameters for the convert package
 tree = ET.parse(str(setup_path))
 root = tree.getroot()
 study_name = root.attrib["name"]

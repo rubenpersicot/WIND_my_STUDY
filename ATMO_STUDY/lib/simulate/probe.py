@@ -16,7 +16,7 @@ def create_cs_setup():
 
 
 def create_post_directory():
-    post_study_path = Path(POST_path, study_name + "_{:%Y_%m_%d_%H_%M_%S}".format(datetime.now()))
+    post_study_path = Path(POST_path, name + "_{:%Y_%m_%d_%H_%M_%S}".format(datetime.now()))
     os.mkdir(str(post_study_path))
     return post_study_path
 
@@ -127,7 +127,7 @@ def probes_to_setup(star_building_number, cs_boxes, starting_id):
         cs_tree.write(str(new_cs_setup_path))
 
 
-def main():
+def probe():
     # Create a new setup file
     create_cs_setup()
 
@@ -202,4 +202,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    probe()

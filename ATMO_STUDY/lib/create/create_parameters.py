@@ -28,7 +28,14 @@ geometry_path = Path(MESH_path, "geometry")
 shapefile_path = Path(MESH_path, "shapefile")
 setup_path = Path(WIND_STUDY_path, "WIND_my_SETUP.xml")
 
-# Recovery of the parameters for the extract package
+# Collect parameters
+# Global parameters
+tree = ET.parse(str(setup_path))
+root = tree.getroot()
+study_name = root.attrib["name"]
+computation_mode = root.attrib["computation_mode"]
+
+# Parameters for the create package
 tree = ET.parse(str(setup_path))
 root = tree.getroot()
 name = root.attrib["name"]
@@ -44,8 +51,4 @@ tetra_min_size = float(package_parameters["tetra_min_size"])
 tetra_fineness = int(package_parameters["tetra_fineness"])
 
 
-# Recovery of the parameters for the convert package
-tree = ET.parse(str(setup_path))
-root = tree.getroot()
-study_name = root.attrib["name"]
-computation_mode = root.attrib["computation_mode"]
+
