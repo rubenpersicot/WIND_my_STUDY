@@ -1,24 +1,26 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-int main()
+void main()
 {
-    char *filename = "../../lib/create/max_height.txt";
-    FILE *fp = fopen(filename, "r");
+    double Data[3];    // I'm interested in this information
+    char junk1, junk2; // junk variables to avoid first two characters
 
-    if (fp == NULL)
+    FILE * file = fopen("../../lib/create/cylinder.txt", "r"); // open file
+
+    for(int i = 0; i < 2; i++) // each loop will read new line of file; i<3 for 3 lines in file
     {
-        printf("Error: could not open file %s", filename);
-        return 1;
+        fscanf(file, "%*s %*s %lf\n", &Data[i]);; //store info in Data array
     }
+    fclose(file);
 
-    // read one character at a time and
-    // display it to the output
-    char ch;
-    while ((ch = fgetc(fp)) != EOF)
-        putchar(ch);
+    float max_height; // store data in respective variables
+    float district_radius;
 
-    // close the file
-    fclose(fp);
+    max_height = Data[0];
+    district_radius = Data[1];
 
-    return 0;
+    printf("Value of max_height is %f\n", max_height); // Print values to check
+    printf("Value of distric_radius is %f\n", district_radius);
 }

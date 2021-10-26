@@ -49,7 +49,7 @@ def add_case(compute_state, case_label, post_state, run_id, status_state, mesh_n
     root = tree.getroot()
     indent(root)
     study = root.find('study')
-    c                       ase = ET.SubElement(study, 'case',
+    case = ET.SubElement(study, 'case',
                          {'compute': compute_state, 'label': case_label, 'post': post_state, 'run_id': run_id,
                           'status': status_state})
     ET.SubElement(case, 'prepro', {'args': '--mesh ' + mesh_name +
