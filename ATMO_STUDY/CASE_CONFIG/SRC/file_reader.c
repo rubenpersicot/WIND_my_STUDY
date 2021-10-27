@@ -5,7 +5,6 @@
 void main()
 {
     double Data[3];    // I'm interested in this information
-    char junk1, junk2; // junk variables to avoid first two characters
 
     FILE * file = fopen("../../lib/create/cylinder.txt", "r"); // open file
 

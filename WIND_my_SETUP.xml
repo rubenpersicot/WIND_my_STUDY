@@ -18,7 +18,7 @@
     <convert>
         <parameters IO_tolerance="10"
                     TOP_tolerance="0.5"
-                    GROUND_tolerance="0.5"
+                    GROUND_tolerance="0.1"
                     ROOF_tolerance="4"
                     STAR_ROOF_tolerance="4"
                     WALLS_tolerance="4"
