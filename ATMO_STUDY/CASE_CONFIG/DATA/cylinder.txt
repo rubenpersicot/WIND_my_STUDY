@@ -1,0 +1,2 @@
+max_height = 10.8
+distric_radius = 106.53212912013463

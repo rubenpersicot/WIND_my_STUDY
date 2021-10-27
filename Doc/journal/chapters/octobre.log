@@ -1,11 +1,10 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2021.10.18)  26 OCT 2021 15:00
+This is pdfTeX, Version 3.14159265-2.6-1.40.19 (TeX Live 2019/dev/Debian) (preloaded format=pdflatex 2021.10.27)  27 OCT 2021 17:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **octobre.tex
 (./octobre.tex
-LaTeX2e <2020-02-02> patch level 2
-L3 programming layer <2020-02-14>
+LaTeX2e <2018-12-01>
 ! Undefined control sequence.
 l.1 \section
             *{\color{WMR_grey}Octobre}
@@ -140,7 +139,7 @@ deleted material, e.g., by typing `I$}'.
 LaTeX Warning: Command \' invalid in math mode on input line 4.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.4 Pré
         paration de l'OMNI, rédaction du rapport.\\
@@ -148,7 +147,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.4 Pré
         paration de l'OMNI, rédaction du rapport.\\
@@ -161,7 +160,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 4.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.4 Préparation de l'OMNI, ré
                                daction du rapport.\\
@@ -169,7 +168,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.4 Préparation de l'OMNI, ré
                                daction du rapport.\\
@@ -182,7 +181,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 5.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.5 L'aprè
            s midi est dédiée à la configuration d'une machine virtuelle s...
@@ -190,7 +189,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.5 L'aprè
            s midi est dédiée à la configuration d'une machine virtuelle s...
@@ -203,7 +202,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 5.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.5 L'après midi est dé
                          diée à la configuration d'une machine virtuelle s...
@@ -211,7 +210,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.5 L'après midi est dé
                          diée à la configuration d'une machine virtuelle s...
@@ -224,7 +223,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 5.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.5 L'après midi est dédié
                              e à la configuration d'une machine virtuelle s...
@@ -232,7 +231,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.5 L'après midi est dédié
                              e à la configuration d'une machine virtuelle s...
@@ -245,7 +244,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 5.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.5 L'après midi est dédiée à
                                   la configuration d'une machine virtuelle s...
@@ -253,7 +252,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.5 L'après midi est dédiée à
                                   la configuration d'une machine virtuelle s...
@@ -350,7 +349,7 @@ deleted material, e.g., by typing `I$}'.
 LaTeX Warning: Command \` invalid in math mode on input line 8.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.8 RDV avec Martin, problè
                             me lié à l'installation des fichiers sources r...
@@ -358,7 +357,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.8 RDV avec Martin, problè
                             me lié à l'installation des fichiers sources r...
@@ -371,7 +370,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 8.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.8 RDV avec Martin, problème lié
                                     à l'installation des fichiers sources r...
@@ -379,7 +378,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.8 RDV avec Martin, problème lié
                                     à l'installation des fichiers sources r...
@@ -392,7 +391,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 8.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.8 RDV avec Martin, problème lié à
                                        l'installation des fichiers sources r...
@@ -400,7 +399,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.8 RDV avec Martin, problème lié à
                                        l'installation des fichiers sources r...
@@ -413,7 +412,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 8.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.8 ... à l'installation des fichiers sources ré
                                                   solu.\\
@@ -421,7 +420,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.8 ... à l'installation des fichiers sources ré
                                                   solu.\\
@@ -434,7 +433,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 9.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.9 Ré
        ponse de MeshGems: il y a un problème dans l'identification des faĉ...
@@ -442,7 +441,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.9 Ré
        ponse de MeshGems: il y a un problème dans l'identification des faĉ...
@@ -455,7 +454,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 9.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.9 Réponse de MeshGems: il y a un problè
                                            me dans l'identification des faĉ...
@@ -463,7 +462,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.9 Réponse de MeshGems: il y a un problè
                                            me dans l'identification des faĉ...
@@ -476,7 +475,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \^ invalid in math mode on input line 9.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.9 ...un problème dans l'identification des faĉ
                                                   es à mailler.\\
@@ -484,7 +483,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.9 ...un problème dans l'identification des faĉ
                                                   es à mailler.\\
@@ -497,7 +496,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 9.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.9 ...oblème dans l'identification des faĉes à
                                                    mailler.\\
@@ -505,7 +504,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.9 ...oblème dans l'identification des faĉes à
                                                    mailler.\\
@@ -518,7 +517,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 10.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.10 Dé
         but du transfert du logiciel sur Machine Virtuelle.\\
@@ -526,7 +525,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.10 Dé
         but du transfert du logiciel sur Machine Virtuelle.\\
@@ -641,7 +640,7 @@ deleted material, e.g., by typing `I$}'.
 LaTeX Warning: Command \' invalid in math mode on input line 14.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.14 La sé
            lection de face est désormais plus robuste.\\
@@ -649,7 +648,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.14 La sé
            lection de face est désormais plus robuste.\\
@@ -662,7 +661,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 14.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.14 La sélection de face est dé
                                   sormais plus robuste.\\
@@ -670,7 +669,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.14 La sélection de face est dé
                                   sormais plus robuste.\\
@@ -683,7 +682,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 Ré
         ponse au support MeshGems sur le problème de sélection de faces. L...
@@ -691,7 +690,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 Ré
         ponse au support MeshGems sur le problème de sélection de faces. L...
@@ -704,7 +703,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 Réponse au support MeshGems sur le problè
                                                 me de sélection de faces. L...
@@ -712,7 +711,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 Réponse au support MeshGems sur le problè
                                                 me de sélection de faces. L...
@@ -725,7 +724,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...u support MeshGems sur le problème de sé
                                                   lection de faces. Le probl...
@@ -733,7 +732,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...u support MeshGems sur le problème de sé
                                                   lection de faces. Le probl...
@@ -746,7 +745,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...oblème de sélection de faces. Le problè
                                                   me ne vient pas de notre c...
@@ -754,7 +753,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...oblème de sélection de faces. Le problè
                                                   me ne vient pas de notre c...
@@ -767,7 +766,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \^ invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...ode, il s'agit simplement de plusieurs bâ
                                                   timents partageant des fâ...
@@ -775,7 +774,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...ode, il s'agit simplement de plusieurs bâ
                                                   timents partageant des fâ...
@@ -788,7 +787,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \^ invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...de plusieurs bâtiments partageant des fâ
                                                   ces voisines. Lorsque ces ...
@@ -796,7 +795,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...de plusieurs bâtiments partageant des fâ
                                                   ces voisines. Lorsque ces ...
@@ -809,7 +808,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \^ invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...geant des fâces voisines. Lorsque ces bâ
                                                   timents sont des bâtiment...
@@ -817,7 +816,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...geant des fâces voisines. Lorsque ces bâ
                                                   timents sont des bâtiment...
@@ -830,7 +829,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \^ invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...sines. Lorsque ces bâtiments sont des bâ
                                                   timents d'intérêt, il pe...
@@ -838,7 +837,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...sines. Lorsque ces bâtiments sont des bâ
                                                   timents d'intérêt, il pe...
@@ -851,7 +850,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...ces bâtiments sont des bâtiments d'inté
                                                   rêt, il peut arriver que ...
@@ -859,7 +858,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...ces bâtiments sont des bâtiments d'inté
                                                   rêt, il peut arriver que ...
@@ -872,7 +871,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \^ invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ... bâtiments sont des bâtiments d'intérê
                                                   t, il peut arriver que cer...
@@ -880,7 +879,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ... bâtiments sont des bâtiments d'intérê
                                                   t, il peut arriver que cer...
@@ -893,7 +892,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...s de leurs murs ne soient pas selectionné
                                                   s pour être raffiner car ...
@@ -901,7 +900,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...s de leurs murs ne soient pas selectionné
                                                   s pour être raffiner car ...
@@ -914,7 +913,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \^ invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...s murs ne soient pas selectionnés pour ê
                                                   tre raffiner car ils appar...
@@ -922,7 +921,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...s murs ne soient pas selectionnés pour ê
                                                   tre raffiner car ils appar...
@@ -935,7 +934,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...our être raffiner car ils appartiennet à
                                                    un bâtiment voisin. Cela...
@@ -943,7 +942,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...our être raffiner car ils appartiennet à
                                                    un bâtiment voisin. Cela...
@@ -956,7 +955,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \^ invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...re raffiner car ils appartiennet à un bâ
                                                   timent voisin. Cela pose a...
@@ -964,7 +963,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...re raffiner car ils appartiennet à un bâ
                                                   timent voisin. Cela pose a...
@@ -977,7 +976,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...timent voisin. Cela pose alors des problè
                                                   mes de connectivité dans ...
@@ -985,7 +984,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...timent voisin. Cela pose alors des problè
                                                   mes de connectivité dans ...
@@ -998,7 +997,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...pose alors des problèmes de connectivité
                                                    dans \textit{Code}$\_$\te...
@@ -1006,7 +1005,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...pose alors des problèmes de connectivité
                                                    dans \textit{Code}$\_$\te...
@@ -1037,7 +1036,7 @@ Missing character: There is no � in font cmex10!
 LaTeX Warning: Command \` invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...extit{Code}$\_$\textit{Saturne}. Parler à
                                                    Antoine de la stratégie ...
@@ -1045,7 +1044,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...extit{Code}$\_$\textit{Saturne}. Parler à
                                                    Antoine de la stratégie ...
@@ -1058,7 +1057,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...{Saturne}. Parler à Antoine de la straté
                                                   gie à adopter pour la sui...
@@ -1066,7 +1065,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...{Saturne}. Parler à Antoine de la straté
                                                   gie à adopter pour la sui...
@@ -1079,7 +1078,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...ne}. Parler à Antoine de la stratégie à
                                                    adopter pour la suite. Se...
@@ -1087,7 +1086,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...ne}. Parler à Antoine de la stratégie à
                                                    adopter pour la suite. Se...
@@ -1100,7 +1099,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 15.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.15 ...il faut se passer de cette fonctionnalité
                                                   . \\
@@ -1108,7 +1107,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.15 ...il faut se passer de cette fonctionnalité
                                                   . \\
@@ -1121,7 +1120,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 16.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.16 Cré
          ation d'un protocole de test pour vérifier le code (Configuration ...
@@ -1129,7 +1128,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.16 Cré
          ation d'un protocole de test pour vérifier le code (Configuration ...
@@ -1142,7 +1141,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 16.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.16 Création d'un protocole de test pour vé
                                               rifier le code (Configuration ...
@@ -1150,7 +1149,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.16 Création d'un protocole de test pour vé
                                               rifier le code (Configuration ...
@@ -1163,7 +1162,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 16.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.16 ...t pour vérifier le code (Configuration à
                                                    un bâtiment, deux bâtim...
@@ -1171,7 +1170,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.16 ...t pour vérifier le code (Configuration à
                                                    un bâtiment, deux bâtim...
@@ -1184,7 +1183,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \^ invalid in math mode on input line 16.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.16 ...vérifier le code (Configuration à un bâ
                                                   timent, deux bâtiments pu...
@@ -1192,7 +1191,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.16 ...vérifier le code (Configuration à un bâ
                                                   timent, deux bâtiments pu...
@@ -1205,7 +1204,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \^ invalid in math mode on input line 16.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.16 ...e (Configuration à un bâtiment, deux bâ
                                                   timents puis trois bâtime...
@@ -1213,7 +1212,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.16 ...e (Configuration à un bâtiment, deux bâ
                                                   timents puis trois bâtime...
@@ -1226,7 +1225,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \^ invalid in math mode on input line 16.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.16 ... bâtiment, deux bâtiments puis trois bâ
                                                   timents avec des trous).\\
@@ -1234,7 +1233,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.16 ... bâtiment, deux bâtiments puis trois bâ
                                                   timents avec des trous).\\
@@ -1257,7 +1256,7 @@ Missing character: There is no � in font cmex10!
 LaTeX Warning: Command \" invalid in math mode on input line 17.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.17 ...semble pas fonctionner, contact de Raphaë
                                                   l.\\
@@ -1265,7 +1264,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.17 ...semble pas fonctionner, contact de Raphaë
                                                   l.\\
@@ -1278,7 +1277,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 18.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.18 Tuto pour apprendre à
                             utiliser VIM.\\
@@ -1286,7 +1285,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.18 Tuto pour apprendre à
                             utiliser VIM.\\
@@ -1402,7 +1401,7 @@ deleted material, e.g., by typing `I$}'.
 LaTeX Warning: Command \' invalid in math mode on input line 23.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.23 Mise en oeuvre d'une nouvelle straté
                                           gie afin d'ajouter des couches lim...
@@ -1410,7 +1409,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.23 Mise en oeuvre d'une nouvelle straté
                                           gie afin d'ajouter des couches lim...
@@ -1423,7 +1422,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \^ invalid in math mode on input line 23.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.23 ... d'ajouter des couches limites sur les bâ
                                                   timents. \\
@@ -1431,7 +1430,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.23 ... d'ajouter des couches limites sur les bâ
                                                   timents. \\
@@ -1557,8 +1556,8 @@ the way to recover is to insert both the forgotten and the
 deleted material, e.g., by typing `I$}'.
 
 ! Extra }, or forgotten $.
-\mbox  #1->\leavevmode \hbox {#1}
-                                 
+\mbox #1->\leavevmode \hbox {#1}
+                                
 l.25 ...021} - \textbf{\color{WMR_blue}14/10/2021}
                                                   \\
 I've deleted a group-closing symbol because it seems to be
@@ -1631,7 +1630,7 @@ deleted material, e.g., by typing `I$}'.
 LaTeX Warning: Command \' invalid in math mode on input line 30.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.30 Ré
         daction d'un article sur l'expertise de WmR en tant que bureau d'ét...
@@ -1639,7 +1638,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.30 Ré
         daction d'un article sur l'expertise de WmR en tant que bureau d'ét...
@@ -1652,7 +1651,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 30.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.30 ...l'expertise de WmR en tant que bureau d'é
                                                   tudes
@@ -1660,7 +1659,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.30 ...l'expertise de WmR en tant que bureau d'é
                                                   tudes
@@ -1724,7 +1723,7 @@ deleted material, e.g., by typing `I$}'.
 LaTeX Warning: Command \' invalid in math mode on input line 34.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.34 Ré
         daction d'un manuel utilisateur\\
@@ -1732,7 +1731,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.34 Ré
         daction d'un manuel utilisateur\\
@@ -1745,7 +1744,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 35.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.35 Transfert du code sur une machine Dé
                                           bian 32 coeurs \\
@@ -1753,7 +1752,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.35 Transfert du code sur une machine Dé
                                           bian 32 coeurs \\
@@ -1817,7 +1816,7 @@ deleted material, e.g., by typing `I$}'.
 LaTeX Warning: Command \' invalid in math mode on input line 38.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.38 Pré
          paraton de l'OMNI puis présentation.\\
@@ -1825,7 +1824,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.38 Pré
          paraton de l'OMNI puis présentation.\\
@@ -1838,7 +1837,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 38.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.38 Préparaton de l'OMNI puis pré
                                     sentation.\\
@@ -1846,7 +1845,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.38 Préparaton de l'OMNI puis pré
                                     sentation.\\
@@ -1910,7 +1909,7 @@ deleted material, e.g., by typing `I$}'.
 LaTeX Warning: Command \' invalid in math mode on input line 42.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.42 Ré
         alisation de simulations sur de plus gros maillages: problèmes de c...
@@ -1918,7 +1917,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.42 Ré
         alisation de simulations sur de plus gros maillages: problèmes de c...
@@ -1931,7 +1930,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 42.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.42 ...ations sur de plus gros maillages: problè
                                                   mes de convergence.\\
@@ -1939,7 +1938,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.42 ...ations sur de plus gros maillages: problè
                                                   mes de convergence.\\
@@ -1952,7 +1951,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 44.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.44 ...t SALOME pour savoir si le calcul parallè
                                                   le est possible.\\
@@ -1960,7 +1959,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.44 ...t SALOME pour savoir si le calcul parallè
                                                   le est possible.\\
@@ -1973,7 +1972,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 45.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.45 ...s l'architecture du code, ajout de paramè
                                                   tres utilisateurs. \\
@@ -1981,7 +1980,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.45 ...s l'architecture du code, ajout de paramè
                                                   tres utilisateurs. \\
@@ -2047,7 +2046,7 @@ deleted material, e.g., by typing `I$}'.
 LaTeX Warning: Command \" invalid in math mode on input line 48.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.48 Appel Raphaë
                   l\\
@@ -2055,7 +2054,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.48 Appel Raphaë
                   l\\
@@ -2167,7 +2166,7 @@ deleted material, e.g., by typing `I$}'.
 LaTeX Warning: Command \' invalid in math mode on input line 57.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.57 Analyse des ré
                     sultats de la simulation lancée vendredi soir. Les rés...
@@ -2175,7 +2174,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.57 Analyse des ré
                     sultats de la simulation lancée vendredi soir. Les rés...
@@ -2188,7 +2187,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 57.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.57 ...yse des résultats de la simulation lancé
                                                   e vendredi soir. Les rési...
@@ -2196,7 +2195,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.57 ...yse des résultats de la simulation lancé
                                                   e vendredi soir. Les rési...
@@ -2209,7 +2208,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 57.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.57 ... simulation lancée vendredi soir. Les ré
                                                   sidus sont élevés. Envoi...
@@ -2217,7 +2216,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.57 ... simulation lancée vendredi soir. Les ré
                                                   sidus sont élevés. Envoi...
@@ -2230,7 +2229,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 57.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.57 ...ancée vendredi soir. Les résidus sont é
                                                   levés. Envoi d'un mail à...
@@ -2238,7 +2237,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.57 ...ancée vendredi soir. Les résidus sont é
                                                   levés. Envoi d'un mail à...
@@ -2251,7 +2250,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 57.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.57 ...e vendredi soir. Les résidus sont élevé
                                                   s. Envoi d'un mail à Mart...
@@ -2259,7 +2258,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.57 ...e vendredi soir. Les résidus sont élevé
                                                   s. Envoi d'un mail à Mart...
@@ -2272,7 +2271,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 57.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.57 ...résidus sont élevés. Envoi d'un mail à
                                                    Martin et Raphaël afin d...
@@ -2280,7 +2279,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.57 ...résidus sont élevés. Envoi d'un mail à
                                                    Martin et Raphaël afin d...
@@ -2293,7 +2292,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \" invalid in math mode on input line 57.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.57 ...vés. Envoi d'un mail à Martin et Raphaë
                                                   l afin d'avoir un premier ...
@@ -2301,7 +2300,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.57 ...vés. Envoi d'un mail à Martin et Raphaë
                                                   l afin d'avoir un premier ...
@@ -2314,7 +2313,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 58.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.58 Ré
         alisation de plusieurs simulations afin d'identifier quels sont les ...
@@ -2322,7 +2321,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.58 Ré
         alisation de plusieurs simulations afin d'identifier quels sont les ...
@@ -2335,7 +2334,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \` invalid in math mode on input line 58.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.58 ...s afin d'identifier quels sont les paramè
                                                   tres responsables de l'osc...
@@ -2343,7 +2342,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.58 ...s afin d'identifier quels sont les paramè
                                                   tres responsables de l'osc...
@@ -2356,7 +2355,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 58.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.58 ...res responsables de l'oscillations des ré
                                                   sidus. \\
@@ -2364,7 +2363,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.58 ...res responsables de l'oscillations des ré
                                                   sidus. \\
@@ -2377,7 +2376,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 60.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.60 Pré
          paration Réunion Martin.\\
@@ -2385,7 +2384,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.60 Pré
          paration Réunion Martin.\\
@@ -2398,7 +2397,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 60.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.60 Préparation Ré
                      union Martin.\\
@@ -2406,7 +2405,7 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.60 Préparation Ré
                      union Martin.\\
@@ -2480,18 +2479,18 @@ deleted material, e.g., by typing `I$}'.
 LaTeX Warning: Command \' invalid in math mode on input line 63.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.63 Poursuite ré
-                  daction article N3 + journal sur latex. \\
+                  daction article N3. \\
 I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.63 Poursuite ré
-                  daction article N3 + journal sur latex. \\
+                  daction article N3. \\
 Sorry, but I'm not programmed to handle this case;
 I'll just pretend that you didn't ask for it.
 If you're in the wrong mode, you might be able to
@@ -2501,7 +2500,7 @@ return to the right one by typing `I}' or `I$' or `I\par'.
 LaTeX Warning: Command \' invalid in math mode on input line 64.
 
 ! Please use \mathaccent for accents in math mode.
-\add@accent ... \let \ignorespaces \relax \accent 
+\add@accent ...@spacefactor \spacefactor }\accent 
                                                   #1 #2\egroup \spacefactor ...
 l.64 Je dé
            jeune avec Martin le midi, voici un rapport succin des éléments...
@@ -2509,18 +2508,18 @@ I'm changing \accent to \mathaccent here; wish me luck.
 (Accents are not the same in formulas as they are in text.)
 
 ! You can't use `\spacefactor' in math mode.
-\add@accent ... \accent #1 #2\egroup \spacefactor 
+\add@accent ...}\accent #1 #2\egroup \spacefactor 
                                                   \accent@spacefactor 
 l.64 Je dé
            jeune avec Martin le midi, voici un rapport succin des éléments...
 (That makes 100 errors; please try again.) 
 Here is how much of TeX's memory you used:
- 32 strings out of 483113
- 552 string characters out of 5964007
- 238848 words of memory out of 5000000
- 15163 multiletter control sequences out of 15000+600000
- 533005 words of font info for 26 fonts, out of 8000000 for 9000
- 36 hyphenation exceptions out of 8191
- 18i,6n,15p,618b,572s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 21 strings out of 492615
+ 298 string characters out of 6131389
+ 66871 words of memory out of 5000000
+ 4032 multiletter control sequences out of 15000+600000
+ 4307 words of font info for 16 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 18i,6n,12p,618b,418s stack positions out of 5000i,500n,10000p,200000b,80000s
 
 !  ==> Fatal error occurred, no output PDF file produced!

@@ -60,7 +60,7 @@ Recherche, lire un fichier texte avec du c.
 Préparation Réunion Martin.\\
 
 \textbf{\color{WMR_blue}26/10/2021}\\
-Poursuite rédaction article N3 + journal sur latex. \\
+Poursuite rédaction article N3. \\
 Je déjeune avec Martin le midi, voici un rapport succin des éléments abordés:
 \begin{itemize}
 \item La vitesse $u_{ref}$ est une vitesse de référence pour la turbulence et n'est pas prise en compte dans les calculs atmosphériques. Il faut donc retirer $u_{ref}$ des paramètres utilisateur. 
@@ -68,3 +68,13 @@ Je déjeune avec Martin le midi, voici un rapport succin des éléments abordés
 \item Se référer à la loi de Monin-Obukhov pour vérifier la cohérence des résultats, en particulier $z_{ref}$ est l'altitude à la quelle on obtient $u_ref$, $u(z_{ref})=u_{ref}$.
 \item Le comportement observé par les résidus de la pression n'est pas incohérent. Il est normal que ces résidus soit élevés car ils ne sont pas normalisés par la pression de référence $p_0 = 10^5$Pa. Martin conseille d'ajouter un fichier source permettant d'arrêter le calcul une fois que les résidus atteignent une valeur stationnaire. 
 \end{itemize}
+
+\textbf{\color{WMR_blue}27/10/2021}\\
+Insertion de couche limite résolue, il faut veiller à ce que la face GROUND ne contienne que des faces de normale verticale. \\
+Appel de Raphaël afin d'avoir de l'aide concernant l'utilisation des fichiers sources.\\
+Session de brainstorming concernant les livrables des études N2 (ex N3).\\
+Travail sur le fichier source permettant de fixer le rayon de l'étude de manière appropriée.\\
+Travail sur le fichier source permettant de stopper le calcul selon un critère rentré par l'utilisateur. \\
+
+\textbf{\color{WMR_blue}27/10/2021}
+\textbf{\color{WMR_blue}28/10/2021}\\
