@@ -1,0 +1,43 @@
+\documentclass[12pt]{article}
+
+% Architecture 
+\usepackage{import}
+
+% Margins
+\setlength{\hoffset}{-35pt}   
+\setlength{\oddsidemargin}{0pt} % Marge gauche sur pages impaires
+\setlength{\textwidth}{550pt} % Largeur de la zone de texte (17cm)
+\setlength{\voffset}{-18pt} % Bon pour DOS
+\setlength{\marginparsep}{7pt} % Séparation de la marge
+\setlength{\topmargin}{0pt} % Pas de marge en haut
+\setlength{\headheight}{13pt} % Haut de page
+\setlength{\headsep}{10pt} % Entre le haut de page et le texte
+\setlength{\footskip}{27pt} % Bas de page + séparation
+\setlength{\textheight}{670pt} % Hauteur de la zone de texte (25cm)
+
+% colors
+\usepackage{xcolor}
+\definecolor{WMR_blue}{rgb}{0.27,0.68,0.88}
+\definecolor{WMR_grey}{rgb}{0.5,0.51,0.61}
+
+% Website links
+\usepackage{hyperref}
+
+% tikz
+\usepackage{tikz}
+
+
+\begin{document}
+%\maketitle
+\input{./chapters/cover.tex}
+\newpage
+\input{./chapters/juillet.tex}
+\newpage
+\input{./chapters/aout.tex}
+\newpage
+\input{./chapters/septembre.tex}
+\newpage
+\input{./chapters/octobre.tex}
+%\input{./chapters/novembre.tex}
+%\input{./chapters/decembre.tex}
+\end{document}

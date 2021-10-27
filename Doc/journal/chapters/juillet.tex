@@ -1,0 +1,136 @@
+\section*{\color{WMR_grey} Juillet}
+\textbf{\color{WMR_blue}28/06/2021}\\
+Premier jour de stage. J'ai été très bien accueilli par l'équipe d'Antoine et Yannis. Le matin, ces derniers m'ont présenté l'entreprise en détail ainsi que l'objectif de la première partie de mon stage. Dans un premier temps, je devrai completer le travail de Benoît Cuilhé, un ancien stagiaire de chez \textit{WIND my ROOF}. Cette mission consiste à automatiser une chaîne de simulation de calculs atmosphériques. Durant l'après midi j'ai repris en main le logiciel \textit{Code}$\_$\textit{Saturne} que je connaissais déjà et j'ai appris à me servir du logiciel \textit{SALOME}.\\
+
+\textbf{\color{WMR_blue}29/06/2021}\\
+Avant de commencer à automatiser la chaîne logiciel Antoine me propose d'étudier l'influence de différentes configurations sur l'écoulement d'air autour d'un immeuble. Je choisis donc de réaliser plusieurs configurations différentes à l'aide de \textit{SALOME}. Néanmoins, je me rends compte que le faire à la main prend un temps considérable. Si les fichiers réalisés lors de cette journées ne seront d'aucune utilité, prendre en main le logiciel m'a permis de comprendre son architecture. Je décide de faire des recherches afin de d'automatiser l'utilisation de SALOME. J'utilise pour cela les notes de Benoît ainsi que la documentation du logiciel consultable à l'aide du lien suivant : \url{https://docs.salome-platform.org/7/gui/GEOM/tui_basic_geom_objs_page.html}\\
+
+
+\textbf{\color{WMR_blue}30/06/2021}\\
+En vue d'automatiser \textit{SALOME}, je décide d'installer l'éditeur \textit{Pycharm} sur Ubuntu. Je lis ensuite les scripts permettant d'automatiser \textit{SALOME} écrits par Benoît. Ces derniers, quoique très instructifs, sont relativement redondants et n'exploitent pas entièrement les avantages du langage \textit{Python}. L'après midi, j'appelle Benoît afin qu'il me parle de son stage chez \textit{WIND my ROOF} en détail. Il me fournie des informations supplémentaires sur l'utilisation de \textit{SALOME} et me propose de le recontacter si j'ai besoin d'aide. En fin de journée, je commence la rédaction d'un script \textit{Python}. Ce dernier permet de générer des bâtiments de positions et de dimensions données à l'intérieur d'un cylindre. Le domaine fluide compris dans le cylindre peut être maillé. \\
+
+
+\textbf{\color{WMR_blue}01/07/2021}\\
+Poursuite du travail en vue d'automatiser \textit{SALOME}. Utilisation de la programmation orientée objet sous \textit{Python}. Refonte complète de la syntaxe et de la complexité. Le code permet de générer un maillage d'un domaine fluide s'écoulant autour de bâtiments situés dans un cylindre. Des améliorations sont encore possible (paramétrer les dimensions du cylindre en fonction de la position et des dimensions des bâtiments). Export des maillages sous format MED. \\
+
+
+\textbf{\color{WMR_blue}02/07/2021}\\
+Mail à Martin Ferrand, mon tuteur école, afin de lui donner des nouvelles du stage. A la lecture des notes de Benoît je m'aperçoit que les maillages tétrahédriques de \textit{SALOME} ne sont pas viables dans \textit{Code}$\_$\textit{Saturne}. Je me renseingne donc sur l'utilisation de maillages hexahédriques. D'après la documentation web il est nécessaire d'acheter une licence. Avec l'accord d'Antoine, je contacte donc la \textit{Spatial}, une filière de Dassault fournissant des solutions pour ce type de problèmes.
+Modification du script \textit{Python} afin d'importer correctement les "boundary zones" dans \textit{Code}$\_$\textit{Saturne}. \\
+
+ 
+
+\textbf{\color{WMR_blue}05/07/2021}\\
+Mail Martin Ferrand concernant l'utilisation des éléments hexahédriques dans \textit{Code}$\_$\textit{Saturne}. Sont-ils vraiment nécessaires ? Faut-il obligatoirement acheter une licence afin de les utiliser avec \textit{SALOME}.
+Prises de note sur la bibliographie collectée par Benoît concernant les méthodes de CFD et les BPG (Best Practice Guidelines). Prévision d'un RDV avec \textit{Spatial} pour le 07/07/2021. \\
+
+
+\textbf{\color{WMR_blue}06/07/2021}\\
+Création d'une présentation pour la réunion avec \textit{Spatial}. Création du rapport et report des différentes notes prises lors de la première semaine. 
+Rédaction du BPG.\\
+
+\textbf{\color{WMR_blue}07/07/2021}\\
+Poursuite des recherches bibliographiques et finalisation du rapport BPG.
+Réunion avec \textit{Spatial} : obtention de la licence d'essai d'un mois permettant d'effectuer des maillages hexaédriques. \\
+
+
+\textbf{\color{WMR_blue}08/07/2021}\\
+Familiarisation avec l'architecture des fichiers/dossiers
+\textit{Code}$\_$\textit{Saturne}. Automatisation de \textit{Code}$\_$\textit{Saturne}.
+\\
+
+\textbf{\color{WMR_blue}09/07/2021}\\
+Réalisation des configurations tests 
+Relance de \textit{Spatial}. 
+\\
+
+
+\textbf{\color{WMR_blue}12/07/2021}\\
+Deuxième relance de \textit{Spatial}
+Vérification des configurations test. 
+Création d'un script \textit{Python} permettant d'automatiser l'édition du fichier \textit{study}\_\textit{manager.xml}
+\\
+
+\textbf{\color{WMR_blue}13/07/2021}\\
+Reception de la doc spatial.
+Relance de Spatial afin d'avoir la documentation Python.
+Lecture de la documentation. 
+Première utilisation de \textit{MESHGEMS} à l'aide du terminal de commande.
+\\
+
+\textbf{\color{WMR_blue}15/07/2021}\\
+Visio conférence avec Martin Ferrand : 
+\begin{itemize}
+    \item Projet THEIA, documentation sur la rugosité. Liaison de \textit{Code}$\_$\textit{Saturne} à une librairie permettant de lire les images.
+    \item Script de maillage sur un \textit{Git}.
+    \item Ne plus passer par un fichier \textit{meteo.py} mais par l'onglet \textit{idealized large scale meteorological data}.
+    \item Documentation Hanna, Briggs and Hosker Jr sur les ordres de grandeur des tailles de recirculation. 
+    \item La configuration (d) est intéressante, il serait intéressant de la creuser afin de retrouver des profils académiques de plaque plane. 
+    \item Martin va voir si l'on peut obtenir les scripts de maillage de chez \textit{EDF}, il est plutôt confiant. En attendant sa réponse, Antoine et moi concluons qu'il faut continue à explorer la documentation de chez \textit{Spatial}
+\end{itemize}
+Relance de \textit{Spatial} afin de prolonger la licence. 
+\\
+
+\textbf{\color{WMR_blue}16/07/2021}\\
+Prolongation de la licence spatial. 
+Utilisation de mg-hexa afin de transformer un maillage tetrahédrique en maillage volumique. 
+Définition de la stratégie en mettre en oeuvre afin d'automatiser le processus de conversion. 
+\\
+
+\textbf{\color{WMR_blue}20/07/2021}\\
+Recherches supplémentaire afin d'accéder directement à la clé du maillage sans passer par un fichier texte. 
+Abandon de cette piste, utilisation d'un fichier texte. 
+Problème lors du lancement de mg-hexa depuis le terminal, après un échange avec l'assistance le problème est résolu. Il faut utiliser le mot clé "export"  afin d'exporter le chemin vers le dossier de travail dans le fichier bashrc.
+\\
+
+\textbf{\color{WMR_blue}21/07/2021}\\
+Corrections des derniers bugs dans le fichier convert.py. Ce dernier permet maintenant de convertir un maillage tetrahédrique surfacique en un maillage hexahédrique volumique. Ajout d'une fonction supplémentaire permettant de de pousser l'automatisation encore plus loin, celle-ci converti l'ensemble des maillages d'entrée contenus dans un dossier. 
+\\
+
+\textbf{\color{WMR_blue}22/07/2021}\\
+Contact de Benoît afin de comprendre l'utilisation du studymanager.
+Définition des prochains objectifs du stage.
+Identification d'un problème, le format des maillages pose problème. Il faut ajouter une étape supplémentaire. Celle-ci consiste à transformer le fichier hexaédrique au format .mesh en fichier au format .MED
+\\
+
+\textbf{\color{WMR_blue}23/07/2021}\\
+Refonte complète de l'architecture des dossiers.
+Automatisation de la conversion mesh vers MED réussie. 
+Un nouveau problème se pose : les groupes géométriques ne sont pas importés. Peut-on les importer ? Faut-il les redéfinir après la conversion ?\\
+
+\textbf{\color{WMR_blue}26/07/2021}\\
+Création d'un script permettant de supprimer les maillages générés et de remettre à jour le studymanager. 
+Ajouts de plusieurs read\_me.
+Bilan de la réunion avec Antoine:
+\begin{itemize}
+    \item Présentation du travail fourni: Refonte de l'architecture, script d'automatisation
+    \item Debug des scripts, il est désormais possible de lancer une simulation depuis le studymanager 
+    \item Nouvel objectif: Pouvoir conserver les groupes géométriques lors du maillage. 
+\end{itemize}
+Le mailleur EDF sera certainement disponible en septembre, Antoine préfère toutefois que je continue à développer notre propre environnement de simulation à l'aide de la suite MESHGEMS. \\
+
+\textbf{\color{WMR_blue}27/07/2021}\\
+Réunion MeshGems afin de faire un bilan. Je n'ai pas eu le temps d'exploiter les possibilités de la licence en terme de raffinement de maillage. Nous planifions un autre rendez-vous fin août afin d'en rediscuter.
+Le matin je cherche comment créer des groupes sur un maillage à partir d'une géométrie, à l'aide de l'interface graphique de \textit{SALOME}. Pour y parvenir, il faut utiliser des filtres. 
+L'après midi est consacrée à la recherche des fonctions \textit{Python} nécessaire pour faire ces opérations. Cela nécessite de modifier les scripts précédents. A la fin de la journée le code est quasiment opérationnel, les autres scripts rédigés jusqu'à présents ont par ailleurs été simplifiés.\\
+
+
+\textbf{\color{WMR_blue}28/07/2021}\\
+Résolution du problème de la veille, à présent tous les groupes géométriques sont présents dans le maillage héxaédrique au format .med.
+Liste des prochains objectifs :
+\begin{itemize}
+    \item Exécuter tous les cas d'un seul coup depuis le fichier .xml. Pour le moment, seul le premier cas est calculé. Contact de Benoît afin de connaître son avis.
+    \item Raffiner le maillage le long des arrêtes/faces. Contact du support MeshGems afin de connaître la syntaxe exacte à utiliser.
+    \item Revoir les imports/appels entre scripts python. 
+\end{itemize}
+
+\textbf{\color{WMR_blue}29/07/2021}\\
+Formation Git sur \textit{OpenClassrooms}.\\
+Intégration du projet Git sur \textit{Pycharm}.\\
+Réponse de Benoît : le problème venait d'une erreur dans le ligne de commande rentrée dans le terminal \\
+Réponse de \textit{MeshGems} concernant le raffinement au niveau des arrêtes et faces : proposition d'une alternative. 
+\\
+
+\textbf{\color{WMR_blue}30/07/2021}
+Refonte de l'architecture. Important : les fichiers \textit{prepro.py} et \textit{meteo.py} doivent être contenus dans le dossier \textit{MESH} \\
+Début de la subdivision des fichiers \textit{Python}. L'idée est de produire des fichiers lisibles et concis et effectuant une tâche bien précise. \\

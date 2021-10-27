@@ -1,0 +1,73 @@
+\section{Installation}
+\textit{WIND my STUDY} est conçu pour une utilisation sous environnement \textit{Unix}. L'expérience montre que cette étape peut être très laborieuse. Loin d'être exhaustive, cette section est toutefois conçue afin de faciliter l'installation de \textit{WIND my STUDY}.
+\subsection{Prérequis}
+\subsubsection{Installation de \textit{Python} et d'un éditeur}
+Il est recommandé d'installer la version 3.8 de Python. Pour une utilisation plus agréable, l'utilisateur est invité à installer l'éditeur de code de son choix.
+
+\subsubsection{Installation de \textit{Salome}}
+Ajouter le boût de code d'Antoine
+
+\subsubsection{Installation de \textit{Code Saturne}}
+La première étape de l'installation consiste à installer Code Saturne.\\
+Ne pas préciser le compilateur fortran.\\
+Copier les images du dossier A dans le dossier B.\\
+Préciser l'adresse d'installation des fichiers med et cie.
+\subsubsection{Installation de \textit{Paraview}}
+Ajouter le boût de code d'Antoine
+
+Pour une utilisation plus simple du logiciel, l'utilisateur est invité a créer des alias. Pour cela, il suffit d'ouvrir le fichier \textit{.bashrc} est de rentrer les raccourcis suivants ci dessous. On n'oubliera pas de "sourcer" le fichier après l'avoir modifié.
+\begin{lstlisting}
+alias salome="path_to_salome/SALOME-9.6.0-UB20.04-SRC/salome"
+alias code_saturne="path_to_code_saturne/bin/code_saturne"
+alias paraview="path_to_paraview/Paraview-v5.9.1/bin/paraview"
+\end{lstlisting}
+Lorsque les éléments précédents sont installés, il est possible d'installer \textit{WIND my STUDY}. L'utilisateur peut cloner le projet ou le télécharger depuis le dépôt \href{https://github.com/rubenpersicot/WIND_my_STUDY}{GitHub} de \textit{WIND my ROOF}.
+
+\subsection{Installation du paquet \textit{extract}}
+Le paquet \textit{extract} fait appel à un logiciel appelé \textit{Qgis} ainsi qu'a des librairies python adaptées au traitement de fichiers shapefile. Voici les étapes à suivre.\\
+
+
+\textbf{Installer} \href{https://www.qgis.org/fr/site/forusers/alldownloads.html#debian-ubuntu}{\textbf{Qgis}}
+\begin{lstlisting}
+sudo apt install gnupg software-properties-common
+wget -qO - https://qgis.org/downloads/qgis-2021.gpg.key | 
+sudo gpg --no-default-keyring --keyring 
+gnupg-ring:/etc/apt/trusted.gpg.d/qgis-archive.gpg 
+--import sudo chmod a+r /etc/apt/trusted.gpg.d/qgis-archive.gpg
+
+sudo add-apt-repository "deb https://qgis.org/ubuntu 
+$(lsb_release -c -s) main"
+
+sudo apt install qgis qgis-plugin-grass
+\end{lstlisting}
+
+\textbf{Installer \href{https://pypi.org/project/pyshp/}{PyShp}}
+\begin{lstlisting}
+pip install pyshp 
+\end{lstlisting}
+
+\textbf{Installer \href{https://pypi.org/project/Shapely/}{Shapely}}
+\begin{lstlisting}
+pip install shapely
+\end{lstlisting}
+
+\textbf{Modifier le \textit{.bashrc}} en ajoutant les chemins au \textit{PYTHONPATH}. Ces chemins indiquent l'emplacement de la librairie \textit{processing} de \textit{Qgis} ainsi que l'emplacement de la librairie \textit{shapely}.
+\begin{lstlisting}
+export PYTHONPATH="/usr/share/qgis/python/plugins"
+export PYTHONPATH="/usr/lib/python3/dist-packages"
+export PYTHONPATH="/usr/share/qgis/python"
+\end{lstlisting}
+
+
+\subsection{Installation du paquet \textit{create}}
+Afin de rendre le paquet \textit{create} opérationnel, il suffit d'ajouter un chemin au \textit{LIBRARY PATH} du \textit{.bashrc}.
+\begin{lstlisting}
+export LD_LIBRARY_PATH="path_to_SALOME/SALOME-version/BINARIES-UB20.04/
+KERNEL/bin/salome/"
+\end{lstlisting}
+\subsection{Installation du paquet \textit{convert}}
+Il en va de même pour le paquet \textit{convert}.
+\begin{lstlisting}
+export LD_LIBRARY_PATH="path_to_MESHGEMS/MeshGems-2.13/Products/lib/Linux_64"
+\end{lstlisting}
+\subsection{Installation du paquet \textit{simulate}}

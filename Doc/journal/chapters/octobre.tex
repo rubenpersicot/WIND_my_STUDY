@@ -1,0 +1,70 @@
+\section*{\color{WMR_grey}Octobre}
+
+\textbf{\color{WMR_blue}4/10/2021}\\
+Préparation de l'OMNI, rédaction du rapport.\\
+L'après midi est dédiée à la configuration d'une machine virtuelle sur Microsoft Azure.\\
+
+\textbf{\color{WMR_blue}05/10/2021}\\
+RDV avec Martin, problème lié à l'installation des fichiers sources résolu.\\
+Réponse de MeshGems: il y a un problème dans l'identification des faĉes à mailler.\\
+Début du transfert du logiciel sur Machine Virtuelle.\\
+OMNI\\
+
+\textbf{\color{WMR_blue}06/10/2021}\\
+La sélection de face est désormais plus robuste.\\
+Réponse au support MeshGems sur le problème de sélection de faces. Le problème ne vient pas de notre code, il s'agit simplement de plusieurs bâtiments partageant des fâces voisines. Lorsque ces bâtiments sont des bâtiments d'intérêt, il peut arriver que certains de leurs murs ne soient pas selectionnés pour être raffiner car ils appartiennet à un bâtiment voisin. Cela pose alors des problèmes de connectivité dans \textit{Code}$\_$\textit{Saturne}. Parler à Antoine de la stratégie à adopter pour la suite. Selon moi il faut se passer de cette fonctionnalité. \\
+Création d'un protocole de test pour vérifier le code (Configuration à un bâtiment, deux bâtiments puis trois bâtiments avec des trous).\\
+Travail sur \textit{Code}$\_$\textit{Saturne} afin d'ajouter des boundary layers au sol. Cela ne semble pas fonctionner, contact de Raphaël.\\
+Tuto pour apprendre à utiliser VIM.\\
+
+\textbf{\color{WMR_blue}07/10/2021}\\
+Ajout de couches limites aux sol.\\
+Extrusion sur la face circulaire du domaine fluide.\\
+Mise en oeuvre d'une nouvelle stratégie afin d'ajouter des couches limites sur les bâtiments. \\
+
+\textbf{\color{WMR_blue}11/10/2021} - \textbf{\color{WMR_blue}14/10/2021}\\
+Installation du logiciel sur une autre machine.
+\\
+
+\textbf{\color{WMR_blue}15/10/2021}\\
+Rédaction d'un article sur l'expertise de WmR en tant que bureau d'études
+\\
+
+\textbf{\color{WMR_blue}18/10/2021}\\
+Rédaction d'un manuel utilisateur\\
+Transfert du code sur une machine Débian 32 coeurs \\
+
+\textbf{\color{WMR_blue}19/10/2021}\\
+Préparaton de l'OMNI puis présentation.\\
+Mise en place du code sur une machine interne.\\
+
+\textbf{\color{WMR_blue}20/10/2021}\\
+Réalisation de simulations sur de plus gros maillages: problèmes de convergence.\\
+Contact EDF pour un premier diagnostic.\\
+Contact SALOME pour savoir si le calcul parallèle est possible.\\
+Changements mineurs dans l'architecture du code, ajout de paramètres utilisateurs. \\
+
+\textbf{\color{WMR_blue}21/10/2021}\\
+Appel Raphaël\\
+Installation Teamviewer + Vim  \\
+Simulations.\\
+
+\textbf{\color{WMR_blue}22/10/2021}\\
+Manuel utilisateur.\\
+Article N2.\\
+
+\textbf{\color{WMR_blue}25/10/2021}\\
+Analyse des résultats de la simulation lancée vendredi soir. Les résidus sont élevés. Envoi d'un mail à Martin et Raphaël afin d'avoir un premier diagnostic.\\
+Réalisation de plusieurs simulations afin d'identifier quels sont les paramètres responsables de l'oscillations des résidus. \\
+Recherche, lire un fichier texte avec du c. 
+Préparation Réunion Martin.\\
+
+\textbf{\color{WMR_blue}26/10/2021}\\
+Poursuite rédaction article N3 + journal sur latex. \\
+Je déjeune avec Martin le midi, voici un rapport succin des éléments abordés:
+\begin{itemize}
+\item La vitesse $u_{ref}$ est une vitesse de référence pour la turbulence et n'est pas prise en compte dans les calculs atmosphériques. Il faut donc retirer $u_{ref}$ des paramètres utilisateur. 
+\item La base du domaine cylindrique doit être partionnée en deux zones: l'une contient les bâtiments et l'autre non. Chacune d'entre elle est associée à une rugosité $z_0$. Dans la zone où les bâtiments sont modélisés $z_0$ est de l'ordre de la dizaine de centimètres, pour l'autre zone, se référer aux tables de rugosité. Il faut ainsi ajouter cette étape de partitionnement à l'aide d'un fichier source.
+\item Se référer à la loi de Monin-Obukhov pour vérifier la cohérence des résultats, en particulier $z_{ref}$ est l'altitude à la quelle on obtient $u_ref$, $u(z_{ref})=u_{ref}$.
+\item Le comportement observé par les résidus de la pression n'est pas incohérent. Il est normal que ces résidus soit élevés car ils ne sont pas normalisés par la pression de référence $p_0 = 10^5$Pa. Martin conseille d'ajouter un fichier source permettant d'arrêter le calcul une fois que les résidus atteignent une valeur stationnaire. 
+\end{itemize}

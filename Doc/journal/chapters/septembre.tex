@@ -1,0 +1,129 @@
+\section*{\color{WMR_grey}Septembre}
+\textbf{\color{WMR_blue}01/09/2021}
+Ajout de commentaires, nettoyage d'une partie du code. Lecture de documentation Python sur la programmation orientée objet. 
+\\
+
+\textbf{\color{WMR_blue}02/07/2021}
+Nettoyage et simplification du package permettant de reconstruire la géométrie sur \textit{Salome}.
+Le code qui permet de créer la géométrie salome à partir d'un shapefile est maintenant très robuste. Je suis plutôt confiant dans son utilisation. A présent on ne devrait plus avoir de bugs liés aux trous, au recouvrement des faces. J'ai modifié tous les codes que j'avais fait en début de stage sur les configurations artificielles. Maintenant on génère ces configurations à partir des mêmes classes/fonctions qu'on utilise pour créer la géométrie Salome à partir des shapefile. J'ai tout commenté, j'ai fait des modifications pour rendre le code plus lisible et j'ai optimisé le parcours des boucles.
+\\
+
+\textbf{\color{WMR_blue}03/07/2021}
+Travail sur l'extraction. \textit{Qgis} ne parvient pas à sauvegarder les composants sélectionnés.
+\\
+
+\textbf{\color{WMR_blue}06/07/2021}\\
+Idem O3/09.\\
+Préparation de l'OMNI du 07/09
+\\
+
+\textbf{\color{WMR_blue}07/09/2021}\\
+Résolution du problème concernant l'extraction. Il est dorénavant possible de lancer une étude complète étape après étape ! \\
+Présentation de la progression lors de l'OMNI.\\
+Ajout de commentaires dans le package dédié à l'extraction. 
+\\
+
+\textbf{\color{WMR_blue}08/09/2021}\\
+Nouvel objectif: identifier quelles sont les bonnes faces à mailler. Jusqu'à présent la méthode utilisée n'était qu'un artifice. En effet, on choisissait de raffiner toutes les faces du maillage tétrahédrique sauf les trois faces qui contenaient le moins d'éléments. Cette méthode ne s'est pas avérée robuste pour les configurations réelles de bâtiments.\\
+Cette journée a été consacré au développement d'une nouvelle fonctionnalité. L'objectif du lendemain est de la tester sur un cas réel.
+\\
+Note: La gestion de l'interdépendance entre chaque package commence à devenir une problématique importante.\\
+
+\textbf{\color{WMR_blue}09/09/2021}
+Résolution du problème d'identification ! Voici les étapes de la démarche entreprise :
+\begin{itemize}
+    \item Sélection d'un élément par face du maillage tétraédrique. Cette opération permet de récupérer les coordonnées de ses trois sommets ainsi que son tag.
+    \item Construction du barycentre du triangle.
+    \item Projection du barycentre de ce triangle sur un plan 2D (coordonnées z fixée à 0)
+    \item Translation du barycentre au centre de l'étude à partir du fichier shapefile contenant le centre de l'étude.
+    \item Pour chaque point représentatif d'une face, on teste s'il intersecte le polygone formant la base du bâtiment.
+\end{itemize}
+Appel vidéo avec Antoine pour partager ma progression. \\
+Commentaire des fonctions implémentées.\\
+
+
+\textbf{\color{WMR_blue}10/09/2021}\\
+Lecture de documentation Meshgems concernant la mise en place de couche limite. \\
+Intégration de cette nouvelle fonctionnalité dans le code. Les bâtiments d'interêts présentent bien une couche limite. Néanmoins l'ajout d'une couche limite sur la face qui constitue le sol semble ne pas fonctionner. \\
+La semaine prochaine je prévois de lire la documentation plus en profondeur, voire de contacter l'assistance pour avoir plus de détails.
+\\
+\textbf{\color{WMR_blue}13/09/2021}\\
+Lecture de la documentation MeshGems en profondeur. Contact de l'assistance, nous fixons un rendez vous pour le lendemain. 
+\\
+\textbf{\color{WMR_blue}14/09/2021}\\
+Recherches afin de transformer le code en un seul executable.
+\\
+
+\textbf{\color{WMR_blue}15/09/2021}\\
+Recherches afin de transformer le code en un seul executable.
+Préparation de la présentation pour le rdv du lendemain avec Martin. \\
+
+\textbf{\color{WMR_blue}16/09/2021}\\
+Création d'un fichier .sh\\
+Préparation de la démonstration pour le rdv avec Martin. \\
+
+\textbf{\color{WMR_blue}17/09/2021}\\
+Réponse Martin.\\
+Fichier utilisateur opérationnel.\\
+Fichier .sh automatisant le processus complet opérationnel.\\
+Réunion avec Antoine, le logiciel doit être opérationnel le 15 octobre. Les prochains objectifs par ordre de priorité sont les suivants :
+\begin{enumerate}
+    \item Accepter le recouvrement des faces voisines dans \textit{Code}$\_$\textit{Saturne} ou utiliser une méthode plus rigoureuse en identifiant chaque face. 
+    \item Ajout de la couche limite sur le sol depuis le fichier source de  \textit{Code}$\_$\textit{Saturne}.
+    \item Positionner les sondes sur les bâtiments d'intérêts.
+    \item Gérer l'exploitation des données de sortie.
+\end{enumerate}
+
+\textbf{\color{WMR_blue}20/09/2021}
+Création de messages à destination de l'utilisateur afin de donner des informations sur le déroulement du processus. \\
+Réglage de quelques problèmes liés à l'automatisation compète du processus. \\
+Préparation de l'OMNI du 21/09/2021\\
+Etude du problème de recouvrement des faces, contact d'EDF. 
+\\
+\textbf{\color{WMR_blue}21/09/2021}\\
+Etude du problème de recouvrement des faces, contact de Raphael Guine à plusieurs reprises. A la fin de la journée nous convenons qu'un appel de vive voix nous permettrait d'avancer de manière plus significative. \\
+En parallèle, recherches de méthodes alternatives permettant d'éviter ce problème de recouvrement. 
+\\ 
+Présentation de ma progression depuis deux semaine lors de l'OMNI. J'explique nottament que plusieurs études N3 ont été vendues et qu'Antoine a fixé la date limite d'opérabilité du logiciel au 15 octobre.\\
+
+\textbf{\color{WMR_blue}22/09/2021}\\
+Réunion avec Raphael Guine le matin. Il va travailler avec moi afin de résoudre le problème du recouvrement des faces.\\
+Raphaël m'explique qu'il ne parvient pas à trouver de solution. Le calcul tourne chez lui mais pas chez moi. Il pense que cela provient de ma version de \textit{Code}$\_$\textit{Saturne}. \\
+Je fixe un rendez vous avec Martin pour le mardi 29 septembre aux Ponts. \\
+
+\textbf{\color{WMR_blue}23/09/2021}
+Raphaël a réussi à résoudre le problème de recouvrement. Néanmoins sa solution ne permet pas de différencier le mur des toits. \\
+Mon contact chez MeshGems m'a transmis ses résultats concernant l'ajout des couches limites.\\
+Un bilan avec Antoine s'impose afin de parler de ces deux points et des objectifs à venir. 
+\\
+
+\textbf{\color{WMR_blue}24/09/2021}
+Réunion avec Antoine, prochains objectifs:
+\begin{itemize}
+    \item Positionner les sondes.
+    \item Mettre en place les couches limites (attente des codes \textit{MeshGems}. 
+    \item Transfert sur Azure.
+\end{itemize}
+Révision du code pour qu'il prenne en compte deux types de calculs, standard et étude. Le cas étude correspond à des calculs atmosphériques dans des configurations artificielles. \\
+Création d'un nouveau package afin de gérer les opérations de post-traitement. Création d'un fichier permettant de déterminer les positions des sondes de mesure dans \textit{Code}$\_$\textit{Saturne}.\\
+
+\textbf{\color{WMR_blue}27/09/2021}\\
+Package relatif aux sondes opérationnel, intégration complète au processus.
+\\
+
+\textbf{\color{WMR_blue}28/09/2021}\\
+Contact de Raphaël au sujet d'un problème de compilation. \textit{Code}$\_$\textit{Saturne} ne parvient pas à achever les calculs avec l'ajout de la fonctionnalité d'hier. En fin de journée, le problème est résolu, il s'agissait d'attribuer des labels et des identifiants propres à chaque sonde. 
+\\
+
+\textbf{\color{WMR_blue}28/09/2021}
+Echange avec Raphaël sur le positionnement des sondes. Identification d'un problème: les fichiers sources sont vus mais non lus. Contact de Martin pour connaître son avis. Installation d'une autre version de \textit{Code}$\_$\textit{Saturne} afin d'identifier la source du problème.
+\\
+
+\textbf{\color{WMR_blue}29/09/2021}\\
+Echanges avec Raphaël sur l'installation de \textit{Code}$\_$\textit{Saturne}, il ne parvient pas à voir d'où provient le problème. Je fixe un RDV avec Martin pour le mardi prochain. Relance de \textit{MeshGems}, reception de leur code. 
+\\
+
+\textbf{\color{WMR_blue}30/09/2021}\\
+Report Réunion MeshGems.\\
+Intégration des couches limites mais problème de connectivité.\\
+Réunion avec Antoine pour parler des prochains objectifs: Passage sous machine virtuelle, rédactions d'articles. 

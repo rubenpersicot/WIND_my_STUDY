@@ -1,0 +1,86 @@
+\section*{\color{WMR_grey}Août}
+
+\textbf{\color{WMR_blue}09/08/2021}
+Refactorisation du package visant à automatiser la création de configurations.
+\\
+
+\textbf{\color{WMR_blue}10/08/2021}
+Recherches sur le raffinement local du maillage.
+Raffiner le maillage à partir d'une liste de points semble laborieux, je décide d'explorer la piste proposée par \textit{MeshGems}. 
+\\
+
+\textbf{\color{WMR_blue}11/08/2021}
+Refactorisation du package visant à convertir le maillage tetra en maillage hexa.
+Recherches sur le raffinement local du maillage.
+Ajout de docstrings et de commentaires
+
+\textbf{\color{WMR_blue}12/08/2021}
+Mise en oeuvre d'une alternative permettant de raffiner le maillage localement. Cette méthode n'exploite pas les fonctions de \textit{SALOME} ni de \textit{MeshGems}. Néanmoins, elle s'avère robuste sur les différentes configurations test étudiées.
+\\
+
+\textbf{\color{WMR_blue}13/08/2021}
+Nettoyage du pc afin de supprimer les fichiers inutiles mais bug dans le prépro.
+Lecture du rapport de Benoît sur l'utilisation de \textit{QGIS}.
+Installation, création de l'environnement de travail et des modules Python selon le travail de Benoit. L'utilisation sur Linux semble assez différente de celle de Windows. Il faut régler les problèmes de chemins avant d'aller plus loin.
+\\
+
+\textbf{\color{WMR_blue}16/09/2021}
+Problèmes d'importation d'une librairie \textit{qgis}.
+\\
+
+\textbf{\color{WMR_blue}17/09/2021}
+Même problème qu'hier, j'essaie de contacter Benoît et Martin sans succès.
+\\
+
+\textbf{\color{WMR_blue}18/09/2021}
+Réunion avec Antoine, résolution des problèmes liés à l'import de la librairie \textit{qgis} et au studymanager. Identification d'un nouveau problème : certaines faces se recouvrent, l'une d'entre elle n'est d'ailleurs pas visible.
+\\
+
+\textbf{\color{WMR_blue}19/09/2021}
+Résolution des problèmes liés à la définition des faces. A présent l'automatisation de la géométrie jusqu'aux simulations est complète. 
+Il faut à présent travailler sur deux étapes : l'export de la géomtrie à l'aide de \textit{qgis} puis la conversion de cette géométrie en un fichier lisible par \textit{Salome}.
+Les codes de Benoît s'avèrent opérationnels, à l'aide de quelques changements je termine la première étape. 
+\\
+
+\textbf{\color{WMR_blue}20/09/2021}
+Modification du code de Benoît afin de créer une géométrie à partir des fichiers \textit{qgis}. La chaîne logicielle est quasiment complète ! La dernière étape est d'identifier les faces (murs et toits) afin de définir les conditions aux limites dans \textit{Code}$\_$\textit{Saturne}
+\\
+
+\textbf{\color{WMR_blue}23/08/2021}
+Création de modules pythons permettant d'identifier les différentes faces. Je m'inspire largement des modules qui me permettaient de faire la même chose sur des bâtiments créés artificiellement. 
+Discussion avec Antoine sur la progression, important pour la suite : le centre de l'étude qgis doit être le centre du cylindre et doit être à l'origine du repère. 
+\\
+
+\textbf{\color{WMR_blue}24/08/2021}
+Bonne journée, je parviens à identifier quasiment toute les faces. Certaines erreurs d'identifications persistent tout de même. Lorsque des bâtiments sont proches et de même hauteur, le toit de certains bâtiment n'est pas reconnu/selectionné par \textit{Salome}. L'utilisation d'un module de nettoyage semble nécessaire à ce stade. 
+\\
+
+\textbf{\color{WMR_blue}25/08/2021}
+Problème identifié hier résolu. Pour sélectionner un mur on commence par construire un point. Pour chaque segment du polygone initial on selectionne le milieu (coordonées en x et en y) puis on monte d'une hauteur égale à 99/100 fois la hauteur du bâtiment. 
+\\
+Prochains objectifs : non chevauchement des murs et des toits, création de groupes pour le toit et les murs du bâtiment central.
+\\
+\textbf{\color{WMR_blue}26/08/2021}
+Ajout d'un test de normalité: Les murs et les toits ne se chevauchent plus. En essayant d'étendre le domaine extrait par \textit{Qgis} je me rends compte que les bâtiments présentant des trous posent problème. Antoine me fourni un module en fin de journée. 
+\\
+
+\textbf{\color{WMR_blue}27/08/2021}
+Problème des trous réglés !
+\\
+Objectifs pour la semaine prochaine : 
+\begin{itemize}
+    \item Identifier l'origine du repère pour tout recentrer automatiquement.
+    \item Créer des groupes pour le toit et les murs du/des bâtiment(s) d'intérêt(s).
+    \item Nettoyer le code, commenter, simplifier.
+    \item Créer une couche limite dans \textit{MeshGems}.
+\end{itemize}
+
+
+\textbf{\color{WMR_blue}30/08/2021}
+Identification de l'origine du repère permettant de recentrer l'étude automatiquement.
+Création de groupes pour le toit et les murs du/des bâtiment(s) d'intérêt(s).
+\\
+
+\textbf{\color{WMR_blue}31/08/2021}
+Ajout d'une méthode permettant de mailler la géométrie extraite depuis \textit{Qgis} avec des tétraèdres.\\
+Problème d'identification des toits résolu.\\

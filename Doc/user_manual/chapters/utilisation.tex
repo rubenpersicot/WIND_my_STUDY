@@ -1,0 +1,70 @@
+\section{Utilisation}
+L'objet de cette section est de présenter un exemple d'utilisation de \textit{WIND my STUDY}.
+\subsection{Utilisation du fichier utilisateur.}
+\subsubsection{Paramètres généraux.}
+\begin{itemize}
+\item \textbf{name}: Nom de l'étude. \\
+{\color{WMR_blue} SDEL }
+\item \textbf{computation$\_$mode}: Mode de calcul \\
+{\color{WMR_blue} standard} 
+\end{itemize}
+\subsubsection{Paramètres du paquet \textit{extract}}
+\begin{itemize}
+\item \textbf{country}: Pays de l'étude \\
+{\color{WMR_blue} France} 
+\item \textbf{department}: Département concerné \\
+{\color{WMR_blue} 93 }
+
+\item \textbf{coordinates}: Coordonnées du (des) bâtiment(s) d'intérêt(s). Si plusieurs bâtiments sont étudiés, leurs coordonnées doivent être séparées par un point-virgule. \\ {\color{WMR_blue} 48.66337391555877, 2.360388604421334; 48.66319358926631, 2.36105011073327}
+\item \textbf{extra$\_$buffer$\_$length}: Si un seul bâtiment est étudié, cette valeur est égale à la distance entre le barycentre du bâtiment et l'extrémité du cercle de l'étude. Si plusieurs bâtiments sont étudiés, cette valeur est égale à la distance le cercle contenant les tous les bâtiments de l'étude et le cercle de l'étude. Cette grandeur s'exprime en mètres. \\
+{\color{WMR_blue} 100}
+\end{itemize}
+\subsubsection{Paramètres du paquet \textit{create}}
+\begin{itemize}
+\item \textbf{min$\_$height}: Le logiciel ignore les bâtiments dont la hauteur est inférieure à cette valeur, celle-ci s'exprime en mètres. \\
+{\color{WMR_blue} 1} 
+\item \textbf{walls$\_$trick$\_$ratio}: 
+\item \textbf{tetra$\_$min$\_$size}: Paramètre de raffinement du maillage tétraédrique.
+\item \textbf{tetra$\_$fineness}: Paramètre de raffinement du maillage tétraédrique.
+\end{itemize}
+\subsubsection{Paramètres du paquet \textit{convert}}
+\begin{itemize}
+\item \textbf{IO$\_$tolerance }:
+\item \textbf{"group"$\_$tolerance}:
+\item \textbf{hexa$\_$min$\_$level}: Paramètre de raffinement du maillage hexaédrique. \\
+{\color{WMR_blue} 1}
+\item \textbf{hexa$\_$local$\_$levels}: Paramètre de raffinement du maillage hexaédrique sur les bâtiments d'intérêt.
+\end{itemize}
+\subsubsection{Paramètres du paquet \textit{simulate}}
+\subsection{Exécution du logiciel.}
+\subsubsection{Exécution complète}
+Il est possible de réaliser l'ensemble des étapes présentées en \ref{flow} à l'aide d'une seule commande. Il suffit de se placer dans le dossier WIND$\_$my$\_$STUDY et de lancer la commande suivante:
+
+\begin{lstlisting}[language=bash,caption={Commande pour l'exécution complète du logiciel WIND my STUDY}]
+./WIND_my_STUDY.sh
+\end{lstlisting}
+
+\subsubsection{Exécution étape par étape}
+\begin{lstlisting}[language=bash,caption={Commandes pour l'exécution pas à pas du logiciel WIND my STUDY}]
+cd extract
+python3 extract.py
+...
+cd ../create
+salome shp_to_geometry.py
+...
+cd ../convert
+python3 tetra_to_hexa.py
+...
+salome mesh_to_med.py
+...
+cd ../simulate
+python3 probe.py
+...
+cd ../../../
+./WIND_my_STUDY.sh
+\end{lstlisting}
+\subsection{Gestion d'erreur}
+L'objet de cette sous-section est de présenter les erreurs qui sont les plus susceptibles de se produire lors de l'utilisation de \textit{WIND my STUDY} ainsi que les démarches à mettre en oeuvre afin de résoudre ces problèmes.
+\subsubsection{MeshGems ne parvient pas à réaliser la conversion}
+\subsubsection{Code Saturne ne parvient pas à lancer de simulation}
+\subsubsection{L'étape de préprocess dans Code Saturne est anormalement longue}
