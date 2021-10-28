@@ -1,2 +1,3 @@
-max_height = 10.8
-distric_radius = 106.53212912013463
+max_height = 12.0
+district_radius = 111.19905206083179
+salome_radius = 231.19905206083178
