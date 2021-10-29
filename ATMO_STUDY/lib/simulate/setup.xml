@@ -51,8 +51,9 @@
   <boundary_conditions>
     <boundary label="IO" name="1" nature="inlet">IO</boundary>
     <boundary label="TOP" name="2" nature="inlet">TOP</boundary>
-    <boundary label="Reste" name="3" nature="wall">not (IO or TOP or GROUND)</boundary>
-    <boundary label="GROUND" name="4" nature="wall">GROUND</boundary>
+    <boundary label="GROUND_DISTRICT" name="3" nature="wall">GROUND_DISTRICT</boundary>
+    <boundary label="GROUND" name="4" nature="wall">GROUND and not GROUND_DISTRICT</boundary>
+    <boundary label="Reste" name="5" nature="wall">not (IO or TOP or GROUND)</boundary>
     <inlet field_id="none" label="IO">
       <turbulence choice="hydraulic_diameter">
         <hydraulic_diameter>1</hydraulic_diameter>
@@ -73,10 +74,13 @@
         <norm>1</norm>
       </velocity_pressure>
     </inlet>
-    <wall field_id="none" label="Reste">
+    <wall field_id="none" label="GROUND_DISTRICT">
       <velocity_pressure choice="off"/>
     </wall>
     <wall field_id="none" label="GROUND">
+      <velocity_pressure choice="off"/>
+    </wall>
+    <wall field_id="none" label="Reste">
       <velocity_pressure choice="off"/>
     </wall>
   </boundary_conditions>

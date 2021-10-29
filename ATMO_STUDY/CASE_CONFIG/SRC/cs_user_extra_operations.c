@@ -162,40 +162,10 @@ BEGIN_C_DECLS
 
 BEGIN_C_DECLS
 
-/*=============================================================================
- * Local Macro definitions and structure definitions
- *============================================================================*/
 
-
-/*----------------------------------------------------------------------------*/
-/*!
- * \file cs_user_extra_operations-scalar_balance.c
- *
- * \brief This function is called at the end of each time step, and has a very
- * general purpose (i.e. anything that does not have another dedicated
- * user function).
- *
- * \param[in, out]  domain   pointer to a cs_domain_t structure
- */
-/*----------------------------------------------------------------------------*/
-
-/*============================================================================
- * User function definitions
- *============================================================================*/
-/*----------------------------------------------------------------------------*/
-/*!
- * \brief Initialize variables.
- *
- * This function is called at beginning of the computation
- * (restart or not) before the time step loop.
- *
- * This is intended to initialize or modify (when restarted)
- * variable and time step values.
-
- * \param[in, out]  domain   pointer to a cs_domain_t structure
- */
-/*----------------------------------------------------------------------------*/
-
+/*----------------------------------------------------------------------------
+ * Creation of dat files containing the velocity measured for each windbox located around the star building
+ *----------------------------------------------------------------------------*/
 void
 cs_user_extra_operations_initialize(cs_domain_t     *domain)
 {
@@ -233,7 +203,7 @@ cs_user_extra_operations_initialize(cs_domain_t     *domain)
  *----------------------------------------------------------------------------*/
 
 void
-cs_user_extra_operations(cs_domain_t     *domain)
+cs_user_extra_operations(cs_domain_t     *domain){
 {
 
   /* Local variables */
@@ -307,6 +277,70 @@ cs_user_extra_operations(cs_domain_t     *domain)
 
 }
 
+{
+  /* get total number of fields */
+  int n_fields = cs_field_n_fields();
+
+  /* get time step structure */
+  cs_time_step_t *ts = cs_get_glob_time_step();
+
+  /* declare a C structure holding solving information values */
+  cs_solving_info_t sinfo;
+
+  bool cved = true;
+
+  /* criterion is set here to 1e-3 */
+  cs_real_t epsres_velocity = 1e-4;
+  cs_real_t epsres_k =1e-1;
+  cs_real_t epsres_epsi = 1e-1;
+  /* loop over all fields */
+  for (int f_id = 0; f_id < n_fields; f_id++) {
+    cs_field_t *f = cs_field_by_id(f_id);
+
+    /* filter fields of type variable (i.e. the solved ones) */
+    if (f->type & CS_FIELD_VARIABLE) {
+
+      if (f->id==CS_F_(k)->id){
+        /* get solving info structure for current field */
+        cs_field_get_key_struct(f, cs_field_key_id("solving_info"), &sinfo);
+
+        /* has the value of the L2 time residual decreased below criterion ? */
+        cved = cved && (sinfo.l2residual  <= epsres_k);
+      }
+      else if (f->id==CS_F_(eps)->id){
+        /* get solving info structure for current field */
+        cs_field_get_key_struct(f, cs_field_key_id("solving_info"), &sinfo);
+
+        /* has the value of the L2 time residual decreased below criterion ? */
+        cved = cved && (sinfo.l2residual  <= epsres_epsi);
+      }
+      else {
+        /* get solving info structure for current field */
+        cs_field_get_key_struct(f, cs_field_key_id("solving_info"), &sinfo);
+
+        /* has the value of the L2 time residual decreased below criterion ? */
+        cved = cved && (sinfo.l2residual  <= epsres_velocity);
+      }
+    }
+ }
+
+  /* if current iteration is the second to last one, nothing to do */
+  cved = cved && (ts->nt_cur < ts->nt_max) && ((ts->nt_cur-ts->nt_prev)>2);
+
+  /* otherwise if converged */
+  if (cved) {
+    /* set maximum number of iteration to the next one */
+    ts->nt_max = ts->nt_cur+1;
+
+    /* Warning: L2 time residual is computed after extra operations */
+    bft_printf("Converged at %d\n",ts->nt_max);
+  }
+
+  int nt_cur = domain->time_step->nt_cur;
+  int nt_max = domain->time_step->nt_max;
+
+}
+}
 /*----------------------------------------------------------------------------*/
 
 END_C_DECLS

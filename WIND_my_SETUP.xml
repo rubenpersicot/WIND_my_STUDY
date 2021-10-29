@@ -7,7 +7,7 @@
                     country = "France"
                     departement = "93"
                     coordinates="48.66452122890879, 2.366916211251244"
-                    extra_buffer_length="50" />
+                    extra_buffer_length="100" />
     </extract>
     <create>
         <parameters min_height="1"
@@ -18,7 +18,7 @@
     <convert>
         <parameters IO_tolerance="10"
                     TOP_tolerance="0.5"
-                    GROUND_tolerance="0.1"
+                    GROUND_tolerance="0.05"
                     ROOF_tolerance="4"
                     STAR_ROOF_tolerance="4"
                     WALLS_tolerance="4"
