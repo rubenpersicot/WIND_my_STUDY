@@ -53,7 +53,7 @@
     <boundary label="TOP" name="2" nature="inlet">TOP</boundary>
     <boundary label="GROUND_DISTRICT" name="3" nature="wall">GROUND_DISTRICT</boundary>
     <boundary label="GROUND" name="4" nature="wall">GROUND and not GROUND_DISTRICT</boundary>
-    <boundary label="Reste" name="5" nature="wall">not (IO or TOP or GROUND)</boundary>
+    <boundary label="Reste" name="5" nature="wall">not (IO or TOP or GROUND_DISTRICT or GROUND)</boundary>
     <inlet field_id="none" label="IO">
       <turbulence choice="hydraulic_diameter">
         <hydraulic_diameter>1</hydraulic_diameter>
@@ -75,13 +75,27 @@
       </velocity_pressure>
     </inlet>
     <wall field_id="none" label="GROUND_DISTRICT">
-      <velocity_pressure choice="off"/>
+      <velocity_pressure choice="off">
+        <dirichlet component="0" name="velocity">0</dirichlet>
+        <dirichlet component="1" name="velocity">0</dirichlet>
+        <dirichlet component="2" name="velocity">0</dirichlet>
+        <roughness>0.1</roughness>
+      </velocity_pressure>
     </wall>
     <wall field_id="none" label="GROUND">
-      <velocity_pressure choice="off"/>
+      <velocity_pressure choice="off">
+        <dirichlet component="0" name="velocity">0</dirichlet>
+        <dirichlet component="1" name="velocity">0</dirichlet>
+        <dirichlet component="2" name="velocity">0</dirichlet>
+        <roughness>1</roughness>
+      </velocity_pressure>
     </wall>
     <wall field_id="none" label="Reste">
-      <velocity_pressure choice="off"/>
+      <velocity_pressure choice="off">
+        <dirichlet component="0" name="velocity">0</dirichlet>
+        <dirichlet component="1" name="velocity">0</dirichlet>
+        <dirichlet component="2" name="velocity">0</dirichlet>
+      </velocity_pressure>
     </wall>
   </boundary_conditions>
   <calculation_management>

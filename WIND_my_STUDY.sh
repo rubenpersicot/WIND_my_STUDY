@@ -25,19 +25,21 @@ echo "> $dash_line End of conversion of tetrahedral mesh into hexaedral mesh $da
 
 
 echo "> $dash_line Conversion of GMF format into MED format $dash_line"
-while [ -z $answer_mesh_quality ] || [ $answer_mesh_quality != 'y' ]
-do
-	$salome mesh_to_med.py
-	echo ""
-	echo "> $dash_line ! Warning ! $dash_line "
-	echo "> Before proceeding you should make sure that the med mesh does not have holes, otherwise the computation will fail. "
-	echo "> 1. Some elements may be missing from the face IO. In this case you should increase IO_tolerance"
-	echo "> 2. Some elements may not belong to the face IO. In this case you should decrease IO_tolerance"
-	echo "> 3. Some elements may not belong to the face GROUND. In this case you should decrease GROUND_tolerance"
-	echo "> 4. Buildings may contain holes. In this case you should increase WALLS_tolerance"
-  	echo "> Are you sure the mesh is valid ? (y/n)"
-        read -p '(Type y/n) ' answer_mesh_quality
-done
+$salome mesh_to_med.py
+
+#while [ -z $answer_mesh_quality ] || [ $answer_mesh_quality != 'y' ]
+#do
+#	$salome mesh_to_med.py
+#	echo ""
+#	echo "> $dash_line ! Warning ! $dash_line "
+#	echo "> Before proceeding you should make sure that the med mesh does not have holes, otherwise the computation will fail. "
+#	echo "> 1. Some elements may be missing from the face IO. In this case you should increase IO_tolerance"
+#	echo "> 2. Some elements may not belong to the face IO. In this case you should decrease IO_tolerance"
+#	echo "> 3. Some elements may not belong to the face GROUND. In this case you should decrease GROUND_tolerance"
+#	echo "> 4. Buildings may contain holes. In this case you should increase WALLS_tolerance"
+#  	echo "> Are you sure the mesh is valid ? (y/n)"
+#        read -p '(Type y/n) ' answer_mesh_quality
+#done
 echo "> $dash_line End of conversion of GMF format into MED format $dash_line ${NEWLINE}"
 
 echo "> $dash_line Pre-simulation process $dash_line"

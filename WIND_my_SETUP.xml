@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
 
-<WIND_my_SETUP  name="test_COMPLET" computation_mode="standard">
+<WIND_my_SETUP  name="ultimate_test" computation_mode="standard">
     <extract>
         <parameters
                     country = "France"
-                    departement = "93"
+                    departement = "91"
                     coordinates="48.66452122890879, 2.366916211251244"
                     extra_buffer_length="100" />
     </extract>
@@ -29,7 +29,7 @@
     <simulate>
         <parameters u_ref="1."
                     init_time_step="5"
-                    iter_num="2000"
+                    iter_num="1000"
                     max_CFL="5"/>
     </simulate>
 </WIND_my_SETUP>

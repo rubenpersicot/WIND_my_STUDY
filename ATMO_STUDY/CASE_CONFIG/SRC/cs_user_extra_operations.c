@@ -290,9 +290,9 @@ cs_user_extra_operations(cs_domain_t     *domain){
   bool cved = true;
 
   /* criterion is set here to 1e-3 */
-  cs_real_t epsres_velocity = 1e-4;
-  cs_real_t epsres_k =1e-1;
-  cs_real_t epsres_epsi = 1e-1;
+  cs_real_t epsres_velocity = 1e-5;
+  cs_real_t epsres_k =1e-2;
+  cs_real_t epsres_epsi = 1e-2;
   /* loop over all fields */
   for (int f_id = 0; f_id < n_fields; f_id++) {
     cs_field_t *f = cs_field_by_id(f_id);

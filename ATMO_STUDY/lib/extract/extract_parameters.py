@@ -27,7 +27,10 @@ MESH_path = Path(ATMO_STUDY_path, "MESH")
 # Setup path
 setup_path = Path(WIND_STUDY_path, "WIND_my_SETUP.xml")
 # QGIS input : topographic data
-path_data_topo = Path(MESH_path, "topography/topo93")
+# path_data_topo = Path(MESH_path, "topography/topo93")
+path_database = Path(MESH_path, "BDTOPO")
+path_temp_database = Path(path_database, "temp_database")
+path_data_topo = Path(path_database, "BDTOPO_3-0_TOUSTHEMES_SHP_LAMB93_D091_2021-03-15/BDTOPO/1_DONNEES_LIVRAISON_2021-03-00272/BDT_3-0_SHP_LAMB93_D091-ED2021-03-15")
 # QGIS output : shapefile files
 path_qgis_output = Path(MESH_path, "shapefile")
 # QGIS installation
@@ -40,6 +43,12 @@ tree = ET.parse(str(setup_path))
 root = tree.getroot()
 package = root.find('extract')
 package_parameters = package.find('parameters').attrib
+# Departement
+departement = package_parameters["departement"]
+if len(departement) == 1:
+    archive_path = Path(path_database, "BDTOPO_3-0_TOUSTHEMES_SHP_LAMB93_D00" + departement + "_2021-03-15.7z")
+else:
+    archive_path = Path(path_database, "BDTOPO_3-0_TOUSTHEMES_SHP_LAMB93_D0" + departement + "_2021-03-15.7z")
 # Name and coordinates of buildings (latitude then longitude)
 coordinates = package_parameters["coordinates"]
 number_of_star_buildings = len(coordinates.split(";"))
@@ -54,3 +63,4 @@ buildings_bool = True
 water_bool = True
 watercourse_bool = False
 vegetation_bool = True
+
