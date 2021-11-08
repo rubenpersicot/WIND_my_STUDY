@@ -15,6 +15,7 @@ sys.path.append(METEO_PATH)
 from Pre_Proc import prosat
 import trace_meteo
 
+
 def process_cmd_line():
     """Processes the passed command line arguments."""
     parser = argparse.ArgumentParser(prog='python prepro.py',
@@ -383,7 +384,7 @@ def main(args):
         METEO_PATH + "/" + "Pre_Proc/prosat/meteo_saturne.py --Lmo " + str(args['lmo']) + " --z0 " + str(
             args['z0']) + " --uref " + str(args['uref']) + " --zref " + str(args['zref']) + " --T0 " + str(
             args['T0']) + " --teta " + str(args['teta']) + " --corr False --typeprofil MO2 --write meteo"),
-                    env={"PYTHONPATH": METEO_PATH + "/"})
+        env={"PYTHONPATH": METEO_PATH + "/"})
 
     subprocess.call(str.split(METEO_PATH + "/" + "trace_meteo.py meteo"))
     # Back to original working directory

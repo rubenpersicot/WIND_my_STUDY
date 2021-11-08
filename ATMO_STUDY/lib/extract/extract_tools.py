@@ -17,6 +17,7 @@ __status__ = "Production"
 import csv
 import os
 import processing
+import subprocess
 import sys
 
 from qgis.analysis import QgsNativeAlgorithms
@@ -31,6 +32,15 @@ qgs.initQgis()
 sys.path.append(qgis_plugins_path)
 QgsApplication.setPrefixPath(qgis_prefix_path, True)
 QgsApplication.processingRegistry().addProvider(QgsNativeAlgorithms())
+
+
+def extract_data_base():
+    subprocess.call(str.split(
+        "7za x -y " +
+        str(archive_path) +
+        " -o" +
+        str(path_temp_database)
+    ))
 
 
 def load_vector_layer(path, provider_name="ogr"):

@@ -34,25 +34,41 @@ def indent(elem, level=0):
             elem.tail = i
 
 
-def add_case(compute_state, case_label, post_state, run_id, status_state, mesh_name):
-    """
-    Write a new case in the file study_manager_config.xml
-    :param compute_state:
-    :param case_label:
-    :param post_state:
-    :param run_id:
-    :param status_state:
-    param mesh_name:
-    """
+def add_prepro_case(mesh_name):
     study_manager_path = str(Path(ATMO_STUDY_path, "study_manager_config.xml"))
     tree = ET.parse(study_manager_path)
     root = tree.getroot()
     indent(root)
     study = root.find('study')
     case = ET.SubElement(study, 'case',
-                         {'compute': compute_state, 'label': case_label, 'post': post_state, 'run_id': run_id,
-                          'status': status_state})
+                         {'compute': "on", 'label': 'CASE_PREPRO', 'post': "off",
+                          'run_id': 'prepro',
+                          'status': "on"})
     ET.SubElement(case, 'prepro', {'args': '--mesh ' + mesh_name +
+                                           ' --param setup.xml' +
+                                           " --run-type 'mesh preprocess'" +
+                                           ' --uref ' + u_ref +
+                                           ' --iter-num ' + iter_num +
+                                           ' --time-step ' + init_time_step +
+                                           ' --Lmo  +0.000e00'
+                                           ' --z0 0.1'
+                                           ' --teta 000' +
+                                           ' --zref 10.'
+                                           ' --T0 20.',
+                                   'label': 'prepro.py', 'status': 'on'})
+    tree.write(study_manager_path)
+
+
+def add_run_case(teta):
+    study_manager_path = str(Path(ATMO_STUDY_path, "study_manager_config.xml"))
+    tree = ET.parse(study_manager_path)
+    root = tree.getroot()
+    indent(root)
+    study = root.find('study')
+    case = ET.SubElement(study, 'case',
+                         {'compute': "on", 'label': 'CASE_RUN', 'post': "off", 'run_id': name + "_theta_" + str(teta),
+                          'status': "on"})
+    ET.SubElement(case, 'prepro', {'args': '--mesh mesh_output.csm' +
                                            ' --param setup.xml' +
                                            ' --uref ' + u_ref +
                                            ' --iter-num ' + iter_num +
@@ -60,7 +76,7 @@ def add_case(compute_state, case_label, post_state, run_id, status_state, mesh_n
                                            ' --max-Courant ' + max_CFL +
                                            ' --Lmo  +0.000e00'
                                            ' --z0 0.1'
-                                           ' --teta 000'
+                                           ' --teta ' + str(teta) +
                                            ' --zref 10.'
                                            ' --T0 20.',
                                    'label': 'prepro.py', 'status': 'on'})

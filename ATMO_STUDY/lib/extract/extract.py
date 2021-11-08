@@ -15,7 +15,7 @@ __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 
 from extract_tools import *
-from data_management import *
+# from data_management import *
 
 
 def extract():

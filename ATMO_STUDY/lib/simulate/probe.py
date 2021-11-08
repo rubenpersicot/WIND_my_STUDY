@@ -8,7 +8,7 @@ from simulate_parameters import *
 
 def create_cs_setup():
     f = open(str(cs_setup_path), "r")
-    copy = open(str(new_cs_setup_path), "wt")
+    copy = open(str(new_cs_run_setup_path), "wt")
     line = f.read()
     copy.write(str(line))
     f.close()
@@ -48,7 +48,7 @@ def probes_display(x_coordinates, y_coordinates, v_x, v_y, star_building_number,
     blue_WmR = [74 / 255, 174 / 255, 223 / 255]
     probes_id_full = np.arange(1, number_of_probes, 1)
     probes_id_10 = np.linspace(1, number_of_probes - 5, 10)
-    probes_id_20 = np.linspace(1, number_of_probes - 5, 20)
+    # probes_id_20 = np.linspace(1, number_of_probes - 5, 20)
     representations = {"full": probes_id_full, "sparse(10)": probes_id_10}#, "sparse(20)": probes_id_20}
 
     for display_mode in representations:
@@ -93,7 +93,7 @@ def indent(elem, level=0):
 
 
 def probes_to_setup(star_building_number, cs_boxes, starting_id):
-    cs_tree = ET.parse(str(new_cs_setup_path))
+    cs_tree = ET.parse(str(new_cs_run_setup_path))
     cs_root = cs_tree.getroot()
     solution_domain = cs_root.find("solution_domain")
     volumic_conditions = solution_domain.find("volumic_conditions")
@@ -124,7 +124,7 @@ def probes_to_setup(star_building_number, cs_boxes, starting_id):
                                                                                                cs_boxes[id][10],
                                                                                                cs_boxes[id][11])
         indent(volumic_conditions)
-        cs_tree.write(str(new_cs_setup_path))
+        cs_tree.write(str(new_cs_run_setup_path))
 
 
 def probe():

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
 
-<WIND_my_SETUP  name="ultimate_test" computation_mode="standard">
+<WIND_my_SETUP  name="ENPC" computation_mode="standard">
     <extract>
         <parameters
                     country = "France"
-                    departement = "91"
-                    coordinates="48.66452122890879, 2.366916211251244"
-                    extra_buffer_length="100" />
+                    departement = "77"
+                    coordinates = "48.84109579575531, 2.587617602505993"
+                    extra_buffer_length="80" />
     </extract>
     <create>
         <parameters min_height="1"
@@ -29,7 +29,7 @@
     <simulate>
         <parameters u_ref="1."
                     init_time_step="5"
-                    iter_num="1000"
+                    iter_num="10"
                     max_CFL="5"/>
     </simulate>
 </WIND_my_SETUP>

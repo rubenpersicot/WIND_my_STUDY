@@ -100,7 +100,7 @@ class Geometry:
         z_cyl = 0
         # Height computed according to the BPG i.e. the height of the fluid domain is six times bigger than the tallest
         # building modeled
-        file = open("../../CASE_CONFIG/DATA/cylinder.txt", "w")
+        file = open("../../CASE_PREPRO/DATA/cylinder.txt", "w")
         max_height = max([building.height for building in self.buildings])
         file.write("max_height = " + str(max_height) + "\n")
         cylinder_height = 6 * max_height

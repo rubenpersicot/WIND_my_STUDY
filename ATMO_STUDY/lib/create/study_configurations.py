@@ -71,7 +71,7 @@ class Salome_model:
         # Update object browser
         salome.sg.updateObjBrowser()
         # Update the study manager
-        smw.add_case("on", "CASE_CONFIG", "off", self.name, "on", self.name + ".med")
+        smw.add_case("on", "CASE_RUN", "off", self.name, "on", self.name + ".med")
 
 
 def box_to_building(centroid, lx, ly, height):

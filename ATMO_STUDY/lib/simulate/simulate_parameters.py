@@ -22,7 +22,8 @@ import xml.etree.ElementTree as ET
 # Working directories
 current_path = Path.cwd()
 ATMO_STUDY_path = Path(current_path).parents[1]
-DATA_path = Path(ATMO_STUDY_path, "CASE_CONFIG", "DATA")
+DATA_PREPRO_path = Path(ATMO_STUDY_path, "CASE_PREPRO", "DATA")
+DATA_RUN_path = Path(ATMO_STUDY_path, "CASE_RUN", "DATA")
 cs_setup_path = Path(current_path, "setup.xml")
 
 WIND_STUDY_path = Path(current_path).parents[2]
@@ -33,7 +34,8 @@ mesh_hexa_path = Path(MESH_path, "mesh_hexa")
 geometry_path = Path(MESH_path, "geometry")
 shapefile_path = Path(MESH_path, "shapefile")
 setup_path = Path(WIND_STUDY_path, "WIND_my_SETUP.xml")
-new_cs_setup_path = Path(DATA_path, "setup.xml")
+new_cs_prepro_setup_path = Path(DATA_PREPRO_path, "setup.xml")
+new_cs_run_setup_path = Path(DATA_RUN_path, "setup.xml")
 
 # Collect parameters
 # Global parameters

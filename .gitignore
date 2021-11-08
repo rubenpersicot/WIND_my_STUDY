@@ -1,6 +1,6 @@
 # Folders and file to ignore
 # ATMO STUDY
-ATMO_STUDY/CASE_CONFIG/RESU
+ATMO_STUDY/CASE_RUN/RESU
 ATMO_STUDY/MESH
 .idea/
 __pycache__/
@@ -14,3 +14,4 @@ profil_meteo/
 RESULTS/
 key.txt
 
+/ATMO_STUDY/POST/
