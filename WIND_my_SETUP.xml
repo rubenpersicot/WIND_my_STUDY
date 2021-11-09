@@ -7,7 +7,7 @@
                     country = "France"
                     departement = "77"
                     coordinates = "48.84109579575531, 2.587617602505993"
-                    extra_buffer_length="80" />
+                    extra_buffer_length="1000" />
     </extract>
     <create>
         <parameters min_height="1"
@@ -29,14 +29,8 @@
     <simulate>
         <parameters u_ref="1."
                     init_time_step="5"
-                    iter_num="10"
+                    iter_num="100"
                     max_CFL="5"/>
     </simulate>
 </WIND_my_SETUP>
 
-<!--TEST 1: One building -->
-<!--coordinates="48.66452122890879, 2.366916211251244"-->
-<!--TEST 2: Two buildings -->
-<!--coordinates="48.66337391555877, 2.360388604421334; 48.66319358926631, 2.36105011073327"-->
-<!--TEST 3: Three buildings and holes-->
-<!--coordinates="48.66719744923143, 2.373171414698957; 48.66707765159873, 2.3715380185097876; 48.66684823982754, 2.3737102511950865"-->

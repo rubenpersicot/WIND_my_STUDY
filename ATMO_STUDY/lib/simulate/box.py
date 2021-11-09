@@ -14,11 +14,11 @@ def create_cs_setup():
     f.close()
     copy.close()
 
-
-def create_post_directory():
-    post_study_path = Path(POST_path, name + "_{:%Y_%m_%d_%H_%M_%S}".format(datetime.now()))
-    os.mkdir(str(post_study_path))
-    return post_study_path
+#
+# def create_post_directory():
+#     post_study_path = Path(POST_path, name + "_{:%Y_%m_%d_%H_%M_%S}".format(datetime.now()))
+#     os.mkdir(str(post_study_path))
+#     return post_study_path
 
 
 def get_origin(file="centroid_coordinates.shp"):
@@ -42,21 +42,21 @@ def get_origin(file="centroid_coordinates.shp"):
                 return "Error: the shapefile describing the centroid of the domain is invalid"
 
 
-def probes_display(x_coordinates, y_coordinates, v_x, v_y, star_building_number, post_study_path):
-    number_of_probes = len(x_coordinates)
+def boxes_display(x_coordinates, y_coordinates, v_x, v_y, star_building_number, post_study_path):
+    number_of_boxes = len(x_coordinates)
     grey_WmR = [133 / 255, 136 / 255, 155 / 255]
     blue_WmR = [74 / 255, 174 / 255, 223 / 255]
-    probes_id_full = np.arange(1, number_of_probes, 1)
-    probes_id_10 = np.linspace(1, number_of_probes - 5, 10)
-    # probes_id_20 = np.linspace(1, number_of_probes - 5, 20)
-    representations = {"full": probes_id_full, "sparse(10)": probes_id_10}#, "sparse(20)": probes_id_20}
+    boxes_id_full = np.arange(1, number_of_boxes, 1)
+    boxes_id_10 = np.linspace(1, number_of_boxes - 5, 10)
+    boxes_id_20 = np.linspace(1, number_of_boxes - 5, 20)
+    representations = {"full": boxes_id_full, "sparse(10)": boxes_id_10, "sparse(20)": boxes_id_20}
 
     for display_mode in representations:
         fig = plt.figure(figsize=(10, 10))
         ax = fig.add_subplot(1, 1, 1)
         ax.plot(x_coordinates, y_coordinates, color=grey_WmR)
-        probes_id = representations[display_mode]
-        for i in probes_id:
+        boxes_id = representations[display_mode]
+        for i in boxes_id:
             i = int(i)
             ax.scatter(x_coordinates[i] + v_x[i],
                        y_coordinates[i] + v_y[i],
@@ -67,7 +67,7 @@ def probes_display(x_coordinates, y_coordinates, v_x, v_y, star_building_number,
                         (x_coordinates[i] + 2 * v_x[i], y_coordinates[i] + 2 * v_y[i]),
                         color=blue_WmR,
                         arrowprops={"arrowstyle": "->"})
-        plt.title("Probes location on star building " + str(star_building_number) +
+        plt.title("boxes location on star building " + str(star_building_number) +
                   " - " + display_mode + " representation")
         plt.axis("equal")
         plt.grid()
@@ -92,7 +92,7 @@ def indent(elem, level=0):
             elem.tail = i
 
 
-def probes_to_setup(star_building_number, cs_boxes, starting_id):
+def boxes_to_setup(star_building_number, cs_boxes, starting_id):
     cs_tree = ET.parse(str(new_cs_run_setup_path))
     cs_root = cs_tree.getroot()
     solution_domain = cs_root.find("solution_domain")
@@ -127,12 +127,12 @@ def probes_to_setup(star_building_number, cs_boxes, starting_id):
         cs_tree.write(str(new_cs_run_setup_path))
 
 
-def probe():
+def box():
     # Create a new setup file
     create_cs_setup()
 
     # Create a directory to save figure
-    post_study_path = create_post_directory()
+    # post_study_path = create_post_directory()
 
     # Recover the study's origin
     origin = get_origin()
@@ -164,16 +164,16 @@ def probe():
         # cs_boxes =  [[x1, y1, z1, u1_x, u1_y, u1_z, v1_x, v1_y, v1_z, w1_x, w1_y, w1_z],
         #               ...
         #               [xn, yn, zn, un_x, un_y, un_z, vn_x, vn_y, vn_z, wn_x, wn_y, wn_z]]
-        number_of_probes = len(all_points)
-        cs_boxes = np.zeros((number_of_probes, 12))
+        number_of_boxes = len(all_points)
+        cs_boxes = np.zeros((number_of_boxes, 12))
         x_coordinates = np.array([point.x for point in all_points])
         y_coordinates = np.array([point.y for point in all_points])
         u_x = x_coordinates - np.roll(x_coordinates, 1)
         u_y = y_coordinates - np.roll(y_coordinates, 1)
-        v_x = np.zeros(number_of_probes)
-        v_y = np.zeros(number_of_probes)
+        v_x = np.zeros(number_of_boxes)
+        v_y = np.zeros(number_of_boxes)
         # Loop required to place the probe outside of the building
-        for i in range(number_of_probes):
+        for i in range(number_of_boxes):
             v_x_i = np.sqrt(1 / (1 + (u_x[i] / (u_y[i] + 0.001)) ** 2))
             v_y_i = -u_x[i] * v_x_i / (u_y[i] + 0.001)
             outter_point = Point(x_coordinates[i] + v_x_i, y_coordinates[i] + v_y_i)
@@ -194,12 +194,12 @@ def probe():
         cs_boxes[:, -1] = 2
 
         # Generate and save figure
-        probes_display(x_coordinates, y_coordinates, v_x, v_y, star_building_number + 1, post_study_path)
+        boxes_display(x_coordinates, y_coordinates, v_x, v_y, star_building_number + 1, POST_boxes_path)
 
         #  Write in the new setup file, fill the information relative to each probe
-        probes_to_setup(star_building_number + 1, cs_boxes, starting_id)
-        starting_id += number_of_probes
+        boxes_to_setup(star_building_number + 1, cs_boxes, starting_id)
+        starting_id += number_of_boxes
 
 
 if __name__ == "__main__":
-    probe()
+    box()

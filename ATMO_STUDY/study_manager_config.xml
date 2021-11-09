@@ -1,16 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?><studymanager solver_version="7.0.2;7.0">
+<studymanager solver_version="7.0.2;7.0">
   <repository>/home/wind/code/WIND_my_STUDY</repository>
   <destination>/home/wind/code/WIND_my_STUDY/RUN_ATMO_STUDY/</destination>
   <study label="ATMO_STUDY" status="on">
-    <case compute="on" label="CASE_PREPRO" post="off" run_id="prepro" status="on">
-      <prepro args="--mesh ENPC.med --param setup.xml --run-type 'mesh preprocess' --uref 1. --iter-num 10 --time-step 5 --Lmo  +0.000e00 --z0 0.1 --teta 000 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    <case compute="on" label="CASE_PREPRO" post="on" run_id="prepro" status="on">
+      <prepro args="--mesh ENPC.med --param setup.xml --run-type 'mesh preprocess' --uref 1. --iter-num 100 --time-step 5 --Lmo  +0.000e00 --z0 0.1 --teta 000 --zref 10. --T0 20." label="prepro.py" status="on" />
     </case>
     <case compute="on" label="CASE_RUN" post="off" run_id="ENPC_theta_0" status="on">
-      <prepro args="--mesh mesh_output.csm --param setup.xml --uref 1. --iter-num 10 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 0 --zref 10. --T0 20." label="prepro.py" status="on"/>
+      <prepro args="--mesh mesh_output.csm --param setup.xml --uref 1. --iter-num 100 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 0 --zref 10. --T0 20." label="prepro.py" status="on" />
     </case>
-    <case compute="on" label="CASE_RUN" post="off" run_id="ENPC_theta_10" status="on">
-      <prepro args="--mesh mesh_output.csm --param setup.xml --uref 1. --iter-num 10 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 10 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    <case compute="on" label="CASE_PREPRO" post="on" run_id="prepro" status="on">
+      <prepro args="--mesh ENPC.med --param setup.xml --run-type 'mesh preprocess' --uref 1. --iter-num 100 --time-step 5 --Lmo  +0.000e00 --z0 0.1 --teta 000 --zref 10. --T0 20." label="prepro.py" status="on" />
     </case>
-  <case compute="on" label="CASE_RUN" post="off" run_id="ENPC_theta_20" status="on">
-    <prepro args="--mesh mesh_output.csm --param setup.xml --uref 1. --iter-num 10 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 20 --zref 10. --T0 20." label="prepro.py" status="on"/></case></study>
+  <case compute="on" label="CASE_RUN" post="off" run_id="ENPC_theta_0" status="on"><prepro args="--mesh mesh_output.csm --param setup.xml --uref 1. --iter-num 100 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 0 --zref 10. --T0 20." label="prepro.py" status="on" /></case></study>
 </studymanager>

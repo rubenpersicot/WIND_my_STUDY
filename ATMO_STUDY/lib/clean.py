@@ -6,7 +6,6 @@ Script used to delete and modify files after the computation of a case
 """
 
 import os
-from os import listdir
 import xml.etree.ElementTree as ET
 import shutil
 
@@ -34,6 +33,10 @@ temp_database_path = os.path.join(MESH_path, "BDTOPO/temp_database/")
 
 # Management of the indentation
 def indent(elem, level=0):
+    """
+    Indent the file study_manager_config.xml
+    Reference: https://stackoverflow.com/questions/749796/pretty-printing-xml-in-python
+    """
     i = "\n" + level * "  "
     if len(elem):
         if not elem.text or not elem.text.strip():
@@ -50,6 +53,13 @@ def indent(elem, level=0):
 
 
 def clean_directories(paths):
+    """
+    Delete the content of working folders
+
+    Parameters
+    ----------
+    paths: path leading to folders to get cleaned
+    """
     for folder in paths:
         for filename in os.listdir(folder):
             file_path = os.path.join(folder, filename)
@@ -60,24 +70,6 @@ def clean_directories(paths):
                     shutil.rmtree(file_path)
             except Exception as e:
                 print('Failed to delete %s. Reason: %s' % (file_path, e))
-
-
-# # Cleaning functions
-# def clean_directories(paths):
-#     """
-#     Delete all files contained in the requested directories
-#     :param paths: List containing paths to directories
-#     """
-#     # clean directories containing files
-#     for path in paths:
-#         files = listdir(path)
-#         for file in files:
-#             os.remove(path + "/" + file)
-#
-#     # clean directories containing subdirectories
-#     subfolders = [f.path for f in os.scandir(POST_path) if f.is_dir()]
-#     for subfolder in subfolders:
-#         shutil.rmtree(subfolder)
 
 
 def clean_study_manager():
@@ -95,7 +87,9 @@ def clean_study_manager():
 
 
 if __name__ == "__main__":
-    """Clean every working directory and update the study manager """
+    """
+    Clean every working directory and update the study manager
+    """
     clean_directories([mesh_hexa_path, mesh_tetra_path, geometry_path, shapefile_path, temp_database_path])
     clean_study_manager()
     clean_study_manager()

@@ -160,8 +160,8 @@
     </mesh_cartesian>
     <mesh_smoothing status="off"/>
     <meshes_list>
-      <mesh name="test_COMPLET.med"/>
-      <meshdir name="/home/wind/code/WIND_my_STUDY/ATMO_STUDY/MESH/mesh_hexa"/>
+      <mesh name="mesh_output.csm"/>
+      <meshdir name="/home/wind/code/WIND_my_STUDY/RUN_ATMO_STUDY/ATMO_STUDY/CASE_PREPRO/RESU/prepro"/>
     </meshes_list>
     <periodicity/>
     <preprocess_on_restart>yes</preprocess_on_restart>

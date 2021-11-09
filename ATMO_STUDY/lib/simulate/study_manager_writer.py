@@ -41,7 +41,7 @@ def add_prepro_case(mesh_name):
     indent(root)
     study = root.find('study')
     case = ET.SubElement(study, 'case',
-                         {'compute': "on", 'label': 'CASE_PREPRO', 'post': "off",
+                         {'compute': "on", 'label': 'CASE_PREPRO', 'post': "on",
                           'run_id': 'prepro',
                           'status': "on"})
     ET.SubElement(case, 'prepro', {'args': '--mesh ' + mesh_name +

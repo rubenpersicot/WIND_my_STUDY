@@ -26,7 +26,6 @@ def tetra_to_hexa_standard():
             mesh = Mesh(mesh_name)
             key = mesh.get_key()
             tags = mesh.tags_dict()
-            print(tags)
             subprocess.call(str.split(
                 "./mg-hexa.exe" +
                 " --verbose 0"
