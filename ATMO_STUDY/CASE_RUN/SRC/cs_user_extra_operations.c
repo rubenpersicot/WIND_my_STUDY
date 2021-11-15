@@ -322,7 +322,7 @@ cs_user_extra_operations(cs_domain_t     *domain){
   /* otherwise if converged */
   if (cved) {
     /* set maximum number of iteration to the next one */
-    ts->nt_max = ts->nt_cur+1;
+    ts->nt_max = ts->nt_cur+500;
 
     /* Warning: L2 time residual is computed after extra operations */
     bft_printf("Converged at %d\n",ts->nt_max);

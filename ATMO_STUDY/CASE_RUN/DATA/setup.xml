@@ -15,6 +15,51 @@
         <location>all[]</location>
         <writer id="-1" />
       </mesh>
+      <probe id="1" name="probe1" status="on">
+        <probe_x>-500</probe_x>
+        <probe_y>500</probe_y>
+        <probe_z>50</probe_z>
+      </probe>
+      <probe id="2" name="probe2" status="on">
+        <probe_x>0</probe_x>
+        <probe_y>500</probe_y>
+        <probe_z>50</probe_z>
+      </probe>
+      <probe id="3" name="probe3" status="on">
+        <probe_x>500</probe_x>
+        <probe_y>500</probe_y>
+        <probe_z>50</probe_z>
+      </probe>
+      <probe id="4" name="probe4" status="on">
+        <probe_x>-500</probe_x>
+        <probe_y>0</probe_y>
+        <probe_z>50</probe_z>
+      </probe>
+      <probe id="5" name="probe5" status="on">
+        <probe_x>0</probe_x>
+        <probe_y>0</probe_y>
+        <probe_z>50</probe_z>
+      </probe>
+      <probe id="6" name="probe6" status="on">
+        <probe_x>500</probe_x>
+        <probe_y>0</probe_y>
+        <probe_z>50</probe_z>
+      </probe>
+      <probe id="7" name="probe7" status="on">
+        <probe_x>-500</probe_x>
+        <probe_y>-500</probe_y>
+        <probe_z>50</probe_z>
+      </probe>
+      <probe id="8" name="probe8" status="on">
+        <probe_x>0</probe_x>
+        <probe_y>-500</probe_y>
+        <probe_z>50</probe_z>
+      </probe>
+      <probe id="9" name="probe9" status="on">
+        <probe_x>500</probe_x>
+        <probe_y>-500</probe_y>
+        <probe_z>50</probe_z>
+      </probe>
       <probe_format choice="CSV" />
       <probe_recording_frequency>1</probe_recording_frequency>
       <probes_interpolation choice="" />

@@ -6,7 +6,7 @@ def simulate():
     box()
     add_prepro_case(name + ".med")
     add_run_case(0)
-    # angles = [10 * k for k in range(3)]
+    # angles = [10 * k for k in range(19)]
     # for theta in angles:
     #     add_run_case(theta)
 
