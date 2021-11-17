@@ -7,7 +7,7 @@
                     country = "France"
                     departement = "77"
                     coordinates = "48.84109579575531, 2.587617602505993"
-                    extra_buffer_length="200" />
+                    extra_buffer_length="1000" />
     </extract>
     <create>
         <parameters min_height="1"
@@ -23,7 +23,7 @@
                     STAR_ROOF_tolerance="4"
                     WALLS_tolerance="4"
                     STAR_WALLS_tolerance="4"
-                    hexa_min_level="3"
+                    hexa_min_level="1"
                     hexa_local_levels="10"/>
     </convert>
     <simulate>

@@ -66,7 +66,7 @@ def add_run_case(teta):
     indent(root)
     study = root.find('study')
     case = ET.SubElement(study, 'case',
-                         {'compute': "on", 'label': 'CASE_RUN', 'post': "off", 'run_id': name + "_theta_" + str(teta),
+                         {'compute': "on", 'label': 'CASE_RUN', 'post': "off", 'run_id': name + "_theta_" + format(teta, "03d"),
                           'status': "on"})
     ET.SubElement(case, 'prepro', {'args': '--mesh mesh_output.csm' +
                                            ' --param setup.xml' +
@@ -76,7 +76,7 @@ def add_run_case(teta):
                                            ' --max-Courant ' + max_CFL +
                                            ' --Lmo  +0.000e00'
                                            ' --z0 0.1'
-                                           ' --teta ' + str(teta) +
+                                           ' --teta ' + format(teta, "03d") +
                                            ' --zref 10.'
                                            ' --T0 20.',
                                    'label': 'prepro.py', 'status': 'on'})
