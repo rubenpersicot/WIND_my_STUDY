@@ -23,13 +23,13 @@
                     STAR_ROOF_tolerance="4"
                     WALLS_tolerance="4"
                     STAR_WALLS_tolerance="4"
-                    hexa_min_level="1"
+                    hexa_min_level="8"
                     hexa_local_levels="10"/>
     </convert>
     <simulate>
         <parameters u_ref="1."
                     init_time_step="5"
-                    iter_num="1000"
+                    iter_num="5000"
                     max_CFL="5"/>
     </simulate>
 </WIND_my_SETUP>

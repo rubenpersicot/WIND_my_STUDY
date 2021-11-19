@@ -116,7 +116,7 @@ def display_3D_district():
     extractBlock1 = ExtractBlock(registrationName='ExtractBlock1', Input=bOUNDARY_GROUPScase)
 
     # Properties modified on extractBlock1
-    extractBlock1.BlockIndices = groups_to_index["GROUND"]
+    extractBlock1.BlockIndices = [groups_to_index["GROUND"], groups_to_index["no_groups"]]
 
     # show data in view
     extractBlock1Display = Show(extractBlock1, renderView1, 'UnstructuredGridRepresentation')
@@ -147,197 +147,12 @@ def display_3D_district():
         screenshot_path = Path(district_3D_path, "top_view_{}.png".format(str(camera_angle)))
         SaveScreenshot(str(screenshot_path))
 
-    # zoomed view
-    ResetCamera()
     # layout/tab size in pixels
-    camera_view_1()
-    SaveScreenshot(str(Path(district_3D_path, "zoom_1.png")))
-    camera_view_2()
-    SaveScreenshot(str(Path(district_3D_path, "zoom_2.png")))
-    camera_view_3()
-    SaveScreenshot(str(Path(district_3D_path, "zoom_3.png")))
-    camera_view_4()
-    SaveScreenshot(str(Path(district_3D_path, "zoom_4.png")))
+    paparazzi(district_3D_path, renderView1)
 
-    # create a new 'EnSight Reader'
-    rESULTS_FLUID_DOMAINcase = EnSightReader(registrationName='RESULTS_FLUID_DOMAIN.case',
-                                             CaseFileName='/home/wind/code/WIND_my_STUDY/RUN_ATMO_STUDY/ATMO_STUDY/CASE_RUN/RESU/ENPC_theta_000/postprocessing/RESULTS_FLUID_DOMAIN.case')
-    rESULTS_FLUID_DOMAINcase.CellArrays = ['mpi_rank_id', 'volume_zone_id', 'Velocity', 'Pressure', 'k', 'epsilon',
-                                           'Density', 'TurbVisc', 'CourantNb', 'FourierNb', 'total_pressure',
-                                           'Z_ground', 'Meteo_pressure', 'Meteo_density', 'Meteo_Temperature',
-                                           'Meteo_pot_Temperature', 'Meteo_velocity', 'Meteo_TKE', 'Meteo_epsilon']
-
-    # get animation scene
-    animationScene1 = GetAnimationScene()
-
-    # update animation scene based on data timesteps
-    animationScene1.UpdateAnimationUsingDataTimeSteps()
-
-    # show data in view
-    rESULTS_FLUID_DOMAINcaseDisplay = Show(rESULTS_FLUID_DOMAINcase, renderView1, 'UnstructuredGridRepresentation')
-
-    # get color transfer function/color map for 'mpi_rank_id'
-    mpi_rank_idLUT = GetColorTransferFunction('mpi_rank_id')
-    mpi_rank_idLUT.RGBPoints = [0.0, 0.231373, 0.298039, 0.752941, 15.0, 0.865003, 0.865003, 0.865003, 30.0, 0.705882,
-                                0.0156863, 0.14902]
-    mpi_rank_idLUT.ScalarRangeInitialized = 1.0
-
-    # get opacity transfer function/opacity map for 'mpi_rank_id'
-    mpi_rank_idPWF = GetOpacityTransferFunction('mpi_rank_id')
-    mpi_rank_idPWF.Points = [0.0, 0.0, 0.5, 0.0, 30.0, 1.0, 0.5, 0.0]
-    mpi_rank_idPWF.ScalarRangeInitialized = 1
-
-    # trace defaults for the display properties.
-    rESULTS_FLUID_DOMAINcaseDisplay.Representation = 'Surface'
-    rESULTS_FLUID_DOMAINcaseDisplay.ColorArrayName = ['CELLS', 'mpi_rank_id']
-    rESULTS_FLUID_DOMAINcaseDisplay.LookupTable = mpi_rank_idLUT
-    rESULTS_FLUID_DOMAINcaseDisplay.SelectTCoordArray = 'None'
-    rESULTS_FLUID_DOMAINcaseDisplay.SelectNormalArray = 'None'
-    rESULTS_FLUID_DOMAINcaseDisplay.SelectTangentArray = 'None'
-    rESULTS_FLUID_DOMAINcaseDisplay.OSPRayScaleFunction = 'PiecewiseFunction'
-    rESULTS_FLUID_DOMAINcaseDisplay.SelectOrientationVectors = 'Velocity'
-    rESULTS_FLUID_DOMAINcaseDisplay.ScaleFactor = 231.37037353515626
-    rESULTS_FLUID_DOMAINcaseDisplay.SelectScaleArray = 'mpi_rank_id'
-    rESULTS_FLUID_DOMAINcaseDisplay.GlyphType = 'Arrow'
-    rESULTS_FLUID_DOMAINcaseDisplay.GlyphTableIndexArray = 'mpi_rank_id'
-    rESULTS_FLUID_DOMAINcaseDisplay.GaussianRadius = 11.568518676757813
-    rESULTS_FLUID_DOMAINcaseDisplay.SetScaleArray = [None, '']
-    rESULTS_FLUID_DOMAINcaseDisplay.ScaleTransferFunction = 'PiecewiseFunction'
-    rESULTS_FLUID_DOMAINcaseDisplay.OpacityArray = [None, '']
-    rESULTS_FLUID_DOMAINcaseDisplay.OpacityTransferFunction = 'PiecewiseFunction'
-    rESULTS_FLUID_DOMAINcaseDisplay.DataAxesGrid = 'GridAxesRepresentation'
-    rESULTS_FLUID_DOMAINcaseDisplay.PolarAxes = 'PolarAxesRepresentation'
-    rESULTS_FLUID_DOMAINcaseDisplay.ScalarOpacityFunction = mpi_rank_idPWF
-    rESULTS_FLUID_DOMAINcaseDisplay.ScalarOpacityUnitDistance = 44.427275005735765
-    rESULTS_FLUID_DOMAINcaseDisplay.OpacityArrayName = ['CELLS', 'mpi_rank_id']
-    rESULTS_FLUID_DOMAINcaseDisplay.ExtractedBlockIndex = 1
-
-    # show color bar/color legend
-    rESULTS_FLUID_DOMAINcaseDisplay.SetScalarBarVisibility(renderView1, True)
-
-    # update the view to ensure updated data information
-    renderView1.Update()
-
-    # create a new 'Stream Tracer'
-    streamTracer1 = StreamTracer(registrationName='StreamTracer1', Input=rESULTS_FLUID_DOMAINcase,
-                                 SeedType='Point Cloud')
-    streamTracer1.Vectors = ['CELLS', 'Velocity']
-    streamTracer1.MaximumStreamlineLength = 2313.7037353515625
-
-    # # init the 'Line' selected for 'SeedType'
-    # streamTracer1.SeedType.Point1 = [-1156.3994140625, -1156.0382080078125, -0.04926089569926262]
-    # streamTracer1.SeedType.Point2 = [1157.3043212890625, 1156.6053466796875, 157.3000030517578]
-
-    # show data in view
-    streamTracer1Display = Show(streamTracer1, renderView1, 'GeometryRepresentation')
-
-    # trace defaults for the display properties.
-    streamTracer1Display.Representation = 'Surface'
-    streamTracer1Display.ColorArrayName = [None, '']
-    streamTracer1Display.SelectTCoordArray = 'None'
-    streamTracer1Display.SelectNormalArray = 'None'
-    streamTracer1Display.SelectTangentArray = 'None'
-    streamTracer1Display.OSPRayScaleArray = 'AngularVelocity'
-    streamTracer1Display.OSPRayScaleFunction = 'PiecewiseFunction'
-    streamTracer1Display.SelectOrientationVectors = 'Normals'
-    streamTracer1Display.ScaleFactor = 231.13876953125
-    streamTracer1Display.SelectScaleArray = 'AngularVelocity'
-    streamTracer1Display.GlyphType = 'Arrow'
-    streamTracer1Display.GlyphTableIndexArray = 'AngularVelocity'
-    streamTracer1Display.GaussianRadius = 11.5569384765625
-    streamTracer1Display.SetScaleArray = ['POINTS', 'AngularVelocity']
-    streamTracer1Display.ScaleTransferFunction = 'PiecewiseFunction'
-    streamTracer1Display.OpacityArray = ['POINTS', 'AngularVelocity']
-    streamTracer1Display.OpacityTransferFunction = 'PiecewiseFunction'
-    streamTracer1Display.DataAxesGrid = 'GridAxesRepresentation'
-    streamTracer1Display.PolarAxes = 'PolarAxesRepresentation'
-
-    # init the 'PiecewiseFunction' selected for 'ScaleTransferFunction'
-    streamTracer1Display.ScaleTransferFunction.Points = [0.0, 0.0, 0.5, 0.0, 1.1757813367477812e-38, 1.0, 0.5, 0.0]
-
-    # init the 'PiecewiseFunction' selected for 'OpacityTransferFunction'
-    streamTracer1Display.OpacityTransferFunction.Points = [0.0, 0.0, 0.5, 0.0, 1.1757813367477812e-38, 1.0, 0.5, 0.0]
-
-    # hide data in view
-    Hide(rESULTS_FLUID_DOMAINcase, renderView1)
-
-    # update the view to ensure updated data information
-    renderView1.Update()
-
-    # set scalar coloring
-    ColorBy(streamTracer1Display, ('POINTS', 'Velocity', 'Magnitude'))
-
-    # rescale color and/or opacity maps used to include current data range
-    streamTracer1Display.RescaleTransferFunctionToDataRange(True, False)
-
-    # show color bar/color legend
-    streamTracer1Display.SetScalarBarVisibility(renderView1, True)
-
-    # get color transfer function/color map for 'Velocity'
-    velocityLUT = GetColorTransferFunction('Velocity')
-    velocityLUT.RGBPoints = [5.831805116674645, 0.231373, 0.298039, 0.752941, 7.2959981620180585, 0.865003, 0.865003,
-                             0.865003, 8.760191207361473, 0.705882, 0.0156863, 0.14902]
-    velocityLUT.ScalarRangeInitialized = 1.0
-
-    # get opacity transfer function/opacity map for 'Velocity'
-    velocityPWF = GetOpacityTransferFunction('Velocity')
-    velocityPWF.Points = [5.831805116674645, 0.0, 0.5, 0.0, 8.760191207361473, 1.0, 0.5, 0.0]
-    velocityPWF.ScalarRangeInitialized = 1
-
-    # toggle 3D widget visibility (only when running from the GUI)
-    Show3DWidgets(proxy=streamTracer1.SeedType)
-
-    # Properties modified on streamTracer1
-    streamTracer1.SeedType = 'Point Cloud'
-    streamTracer1.SeedType.Center = [0, 0, 0]
-    streamTracer1.SeedType.Radius = 250
-    streamTracer1.SeedType.NumberOfPoints = 1000
-    # update the view to ensure updated data information
-    renderView1.Update()
-
-    # Rescale transfer function
-    velocityLUT.RescaleTransferFunction(0.03903792307354749, 8.973426229261388)
-
-    # Rescale transfer function
-    velocityPWF.RescaleTransferFunction(0.03903792307354749, 8.973426229261388)
-
-    # toggle 3D widget visibility (only when running from the GUI)
-    Hide3DWidgets(proxy=streamTracer1.SeedType)
-
-    # Properties modified on streamTracer1
-    streamTracer1.MaximumStreamlineLength = 2082.3333618164065
-
-    # Rescale transfer function
-    velocityLUT.RescaleTransferFunction(0.03903792307354749, 9.189043010466058)
-
-    # Rescale transfer function
-    velocityPWF.RescaleTransferFunction(0.03903792307354749, 9.189043010466058)
-
-    # Properties modified on streamTracer1Display
-    streamTracer1Display.Opacity = 0.5
-
-    # get layout
-    layout1 = GetLayout()
-
-    # layout/tab size in pixels
-    layout1.SetSize(1143, 751)
-
-    # current camera placement for renderView1
-    camera_view_1()
-    SaveScreenshot(str(Path(stream_path, "stream_view_1.png")), renderView1,
-                   ImageResolution=[1000, 1000])
-
-    camera_view_2()
-    SaveScreenshot(str(Path(stream_path, "stream_view_2.png")), renderView1,
-                   ImageResolution=[1000, 1000])
-
-    camera_view_3()
-    SaveScreenshot(str(Path(stream_path, "stream_view_3.png")), renderView1,
-                   ImageResolution=[1000, 1000])
-
-    camera_view_4()
-    SaveScreenshot(str(Path(stream_path, "stream_view_4.png")), renderView1,
-                   ImageResolution=[1000, 1000])
+    # add stream
+    add_stream(renderView1)
+    paparazzi(stream_path, renderView1)
 
     Delete(renderView1)
     ResetSession()
@@ -414,7 +229,8 @@ def display_mesh():
                                                                     groups_to_index["WALLS"],
                                                                     groups_to_index["ROOF"],
                                                                     groups_to_index["STAR_ROOF"],
-                                                                    groups_to_index["STAR_WALLS"]]
+                                                                    groups_to_index["STAR_WALLS"],
+                                                                    groups_to_index["no_groups"]]
 
     # show data in view
     extractBlock1Display = Show(extractBlock1, renderView_mesh, 'UnstructuredGridRepresentation')
@@ -448,6 +264,9 @@ def display_mesh():
     # update the view to ensure updated data information
     renderView_mesh.Update()
 
+    # set background color
+    set_background_color()
+
     # set scalar coloring
     ColorBy(extractBlock1Display, ('FIELD', 'vtkBlockColors'))
 
@@ -473,29 +292,25 @@ def display_mesh():
     # get layout
     layout1 = GetLayout()
 
+    # layout/tab size in pixels
+    layout1.SetSize(image_size, image_size)
+
     # current camera placement for renderView_mesh
     renderView_mesh.CameraPosition = [0.45257568359375, 0.2838134765625, 5307.563179926196]
-    renderView_mesh.CameraFocalPoint = [0.45257568359375, 0.2838134765625, 78.62537098675966]
+    renderView_mesh.CameraFocalPoint = focal_point
     renderView_mesh.CameraParallelScale = 1637.5519156383086
 
     # save screenshot
     camera = GetActiveCamera()
-    for zooming_factor in np.arange(0, 6, 0.5):
+    for zooming_factor in np.arange(1.5, 3, 0.5):
         camera.Dolly(zooming_factor)
-        SaveScreenshot(str(Path(mesh_Path, "mesh_zoom_{}.png".format(str(zooming_factor)))), renderView_mesh, ImageResolution=[image_size, image_size] )
+        SaveScreenshot(str(Path(mesh_path, "mesh_zoom_{}.png".format(str(zooming_factor)))), renderView_mesh, ImageResolution=[image_size, image_size])
 
-    camera_view_1()
-    SaveScreenshot(str(Path(mesh_Path, "mesh_view_1.png")), renderView_mesh,
-                   ImageResolution=[3000, 3000])
-    camera_view_2()
-    SaveScreenshot(str(Path(mesh_Path, "mesh_view_2.png")), renderView_mesh,
-                   ImageResolution=[3000, 3000])
-    camera_view_3()
-    SaveScreenshot(str(Path(mesh_Path, "mesh_view_3.png")), renderView_mesh,
-                   ImageResolution=[3000, 3000])
-    camera_view_4()
-    SaveScreenshot(str(Path(mesh_Path, "mesh_view_4.png")), renderView_mesh,
-                   ImageResolution=[3000, 3000])
+    paparazzi(mesh_path, renderView_mesh)
+
+    # add stream
+    add_stream(renderView_mesh)
+    paparazzi(mesh_stream_path, renderView_mesh)
 
     Delete(renderView_mesh)
     ResetSession()
@@ -615,6 +430,9 @@ def display_velocity_slice_x():
             # hide data in view
             Hide(rESULTS_FLUID_DOMAINcase, renderView_slice_x)
 
+            # set background color
+            set_background_color()
+
             # show color bar/color legend
             slice1Display.SetScalarBarVisibility(renderView_slice_x, True)
 
@@ -641,6 +459,7 @@ def display_velocity_slice_x():
             velocityLUT.RGBPoints = [0.00014068245945973327, 0.231373, 0.298039, 0.752941, 4.8721180662875465, 0.865003,
                                      0.865003, 0.865003, 9.744095450115633, 0.705882, 0.0156863, 0.14902]
             velocityLUT.ScalarRangeInitialized = 1.0
+            set_color_bar(velocityLUT, renderView_slice_x)
 
             # get opacity transfer function/opacity map for 'Velocity'
             velocityPWF = GetOpacityTransferFunction('Velocity')
@@ -653,6 +472,9 @@ def display_velocity_slice_x():
             # get layout
             layout1 = GetLayout()
 
+            # layout/tab size in pixels
+            layout1.SetSize(image_size, image_size)
+
             # current camera placement for renderView_slice_x
             renderView_slice_x.CameraPosition = [2000, 0, 0]
             renderView_slice_x.CameraFocalPoint = [0, 0, 0]
@@ -660,7 +482,7 @@ def display_velocity_slice_x():
             renderView_slice_x.CameraParallelScale = 1158.65246643873
 
             # save screenshot
-            SaveScreenshot(str(Path(velocity_x_Path, "velocity_slice_x_{}.png".format(theta_suffix))), renderView_slice_x, ImageResolution=[3000, 3000])
+            SaveScreenshot(str(Path(velocity_x_path, "velocity_slice_x_{}.png".format(theta_suffix))), renderView_slice_x, ImageResolution=[image_size, image_size])
 
             # set active source
             SetActiveSource(rESULTS_FLUID_DOMAINcase)
@@ -738,6 +560,7 @@ def display_velocity_slice_z(z_slice):
         # show color bar/color legend
         rESULTS_FLUID_DOMAINcaseDisplay.SetScalarBarVisibility(renderView1, True)
 
+
         # update the view to ensure updated data information
         renderView1.Update()
 
@@ -784,6 +607,9 @@ def display_velocity_slice_z(z_slice):
         # hide data in view
         Hide(rESULTS_FLUID_DOMAINcase, renderView1)
 
+        # set background color
+        set_background_color()
+
         # show color bar/color legend
         slice1Display.SetScalarBarVisibility(renderView1, True)
 
@@ -810,6 +636,7 @@ def display_velocity_slice_z(z_slice):
         velocityLUT.RGBPoints = [0.00022660721151630472, 0.231373, 0.298039, 0.752941, 4.872022804296156, 0.865003,
                                  0.865003, 0.865003, 9.743819001380796, 0.705882, 0.0156863, 0.14902]
         velocityLUT.ScalarRangeInitialized = 1.0
+        set_color_bar(velocityLUT, renderView1)
 
         # get opacity transfer function/opacity map for 'Velocity'
         velocityPWF = GetOpacityTransferFunction('Velocity')
@@ -820,16 +647,22 @@ def display_velocity_slice_z(z_slice):
         layout1 = GetLayout()
 
         # layout/tab size in pixels
-        layout1.SetSize(1143, 751)
+        layout1.SetSize(image_size, image_size)
 
         # current camera placement for renderView1
-        renderView1.CameraPosition = [0.45245361328125, 0.2835693359375, 6405.639786989577]
-        renderView1.CameraFocalPoint = [0.45245361328125, 0.2835693359375, 78.62537107802927]
+        renderView1.CameraPosition = [0, 0, 10000]
+        renderView1.CameraFocalPoint = focal_point
         renderView1.CameraParallelScale = 1637.5518294761098
 
         # save screenshot
-        SaveScreenshot(str(Path(velocity_z_Path, "velocity_slice_z_{}_z{}.png".format(theta_suffix, z_slice))), renderView1,
-                       ImageResolution=[3000, 3000])
+        SaveScreenshot(str(Path(velocity_z_path, "slice_z_{}_z{}.png".format(theta_suffix, z_slice))), renderView1,
+                       ImageResolution=[image_size, image_size])
+
+        camera = GetActiveCamera()
+        for zooming_factor in np.arange(1.5, 3, 0.5):
+            camera.Dolly(zooming_factor)
+            SaveScreenshot(str(Path(velocity_z_path, "slice_z_{}_z{}_zoom_{}.png".format(theta_suffix, z_slice, str(zooming_factor)))), renderView1,
+                           ImageResolution=[image_size, image_size])
 
         Delete(renderView1)
         ResetSession()
