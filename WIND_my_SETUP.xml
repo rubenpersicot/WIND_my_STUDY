@@ -6,7 +6,7 @@
         <parameters
                     country = "France"
                     departement = "77"
-                    coordinates = "48.84109579575531, 2.587617602505993"
+                    coordinates = "48.84101087611179, 2.5876894085134885"
                     extra_buffer_length="1000" />
     </extract>
     <create>
@@ -16,14 +16,16 @@
                     tetra_fineness="10"/>
     </create>
     <convert>
-        <parameters IO_tolerance="10"
+        <parameters IO_tolerance="7"
                     TOP_tolerance="0.5"
                     GROUND_tolerance="0.05"
                     ROOF_tolerance="4"
                     STAR_ROOF_tolerance="4"
                     WALLS_tolerance="4"
                     STAR_WALLS_tolerance="4"
-                    hexa_min_level="8"
+                    hexa_min_level="1"
+                    min_size="0.007"
+                    max_size="0.003"
                     hexa_local_levels="10"/>
     </convert>
     <simulate>

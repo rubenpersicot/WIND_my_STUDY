@@ -15,7 +15,6 @@ __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 
 from extract_tools import *
-# from data_management import *
 
 
 def extract():
@@ -41,9 +40,6 @@ def extract():
 
     # Recover star buildings
     extract_from_BATI(layer_dict, "star_coordinates", "star_buildings")
-
-    # Delete extracted database
-    # delete_data_base()
 
 
 if __name__ == "__main__":

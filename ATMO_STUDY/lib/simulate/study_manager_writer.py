@@ -4,6 +4,7 @@
 """
 Module allowing to write all options relative to a computation in the file study_manager_config.xml
 """
+
 from simulate_parameters import *
 
 # Authorship information
@@ -19,6 +20,10 @@ __all__ = "add_case"
 
 # Management of the indentation
 def indent(elem, level=0):
+    """
+    Indent the file study_manager_config.xml
+    Reference: https://stackoverflow.com/questions/749796/pretty-printing-xml-in-python
+    """
     i = "\n" + level * "  "
     if len(elem):
         if not elem.text or not elem.text.strip():
@@ -35,6 +40,13 @@ def indent(elem, level=0):
 
 
 def add_prepro_case(mesh_name):
+    """
+    Add a mesh pre-processing run to the process.
+
+    Parameters
+    ----------
+    mesh_name: name of the mesh
+    """
     study_manager_path = str(Path(ATMO_STUDY_path, "study_manager_config.xml"))
     tree = ET.parse(study_manager_path)
     root = tree.getroot()
@@ -60,6 +72,13 @@ def add_prepro_case(mesh_name):
 
 
 def add_run_case(teta):
+    """
+    Add a standard run to the process.
+
+    Parameters
+    ----------
+    teta: angle from which the wind enters the domain during the simulation.
+    """
     study_manager_path = str(Path(ATMO_STUDY_path, "study_manager_config.xml"))
     tree = ET.parse(study_manager_path)
     root = tree.getroot()

@@ -3,6 +3,7 @@
 
 """
 This module gathers the required parameters to perform the creation step.
+During this part of the process, the software creates a 3D District from the data extracted thanks to the extract package.
 """
 
 # Authorship information
@@ -38,6 +39,7 @@ computation_mode = root.attrib["computation_mode"]
 # Parameters for the create package
 tree = ET.parse(str(setup_path))
 root = tree.getroot()
+# Study name (usually the name of the client or the building)
 name = root.attrib["name"]
 package = root.find('create')
 package_parameters = package.find('parameters').attrib

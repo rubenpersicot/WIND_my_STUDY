@@ -45,7 +45,7 @@ def create():
         star_bool = attribute[0] in get_star_ids()
         # Create the building if its height i.e. attribute[18] is not None
         if attribute[18] is not None:
-            building = Building(shapefile_coords[j], centroids[j], attribute[18], star_bool)
+            building = Building(shapefile_coords[j], centroids[j], attribute[18]-1, star_bool)
             buildings.append(building)
 
     geometry = Geometry(buildings, name)

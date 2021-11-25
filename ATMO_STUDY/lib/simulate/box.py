@@ -1,24 +1,38 @@
-import os
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+"""
+This module enables to place virtual Wind Boxes on the roof of star buildings in order to later monitor wind speed at
+these specific points.
+"""
+
+# Authorship information
+__author__ = "Ruben Persicot"
+__credits__ = ["Antoine Brichot, Benoît Cuilhé, Ruben Persicot"]
+__license__ = "Not defined"
+__version__ = "1.0"
+__maintainer__ = "Ruben Persicot"
+__email__ = "antoine.brichot@windmyroof.com"
+__status__ = "Production"
+
 import numpy as np
 import matplotlib.pyplot as plt
 import shapefile
 from shapely.geometry import shape, LineString, Point
+
 from simulate_parameters import *
 
 
 def create_cs_setup():
+    """
+    Copy the file setup.xml located in the current directory and place it in the DATA folder of the case CASE_RUN
+    """
     f = open(str(cs_setup_path), "r")
     copy = open(str(new_cs_run_setup_path), "wt")
     line = f.read()
     copy.write(str(line))
     f.close()
     copy.close()
-
-#
-# def create_post_directory():
-#     post_study_path = Path(POST_path, name + "_{:%Y_%m_%d_%H_%M_%S}".format(datetime.now()))
-#     os.mkdir(str(post_study_path))
-#     return post_study_path
 
 
 def get_origin(file="centroid_coordinates.shp"):
@@ -42,7 +56,23 @@ def get_origin(file="centroid_coordinates.shp"):
                 return "Error: the shapefile describing the centroid of the domain is invalid"
 
 
-def boxes_display(x_coordinates, y_coordinates, v_x, v_y, star_building_number, post_study_path):
+def boxes_display(x_coordinates, y_coordinates, v_x, v_y, star_building_number):
+    """
+    Create figures showing the position of Wind Boxes on the roof of star buildings. Several representations, each
+    containing a different number of Wind Boxes are produced.
+
+    Parameters
+    ----------
+    x_coordinates: x-coordinate of Wind Boxes' center
+    y_coordinates: y-coordinate of Wind Boxes' center
+    v_x: distance between the Wind Boxes and the roof's border projected on the x axis.
+    v_y: distance between the Wind Boxes and the roof's border projected on the y axis.
+    star_building_number: number associated to the studied building
+
+    Returns
+    -------
+    png figures
+    """
     number_of_boxes = len(x_coordinates)
     grey_WmR = [133 / 255, 136 / 255, 155 / 255]
     blue_WmR = [74 / 255, 174 / 255, 223 / 255]
@@ -71,12 +101,16 @@ def boxes_display(x_coordinates, y_coordinates, v_x, v_y, star_building_number, 
                   " - " + display_mode + " representation")
         plt.axis("equal")
         plt.grid()
-        file_path = Path(post_study_path, "star_building_" + str(star_building_number) + "_" + display_mode + ".png")
+        file_path = Path(POST_boxes_path, "star_building_" + str(star_building_number) + "_" + display_mode + ".png")
         plt.savefig(str(file_path))
         # plt.show()
 
 
 def indent(elem, level=0):
+    """
+    Function to indent an xml file.
+    Reference : https://stackoverflow.com/questions/749796/pretty-printing-xml-in-python
+    """
     i = "\n" + level * "  "
     if len(elem):
         if not elem.text or not elem.text.strip():
@@ -93,6 +127,15 @@ def indent(elem, level=0):
 
 
 def boxes_to_setup(star_building_number, cs_boxes, starting_id):
+    """
+    Fill the setup.xml with volume zones representing Wind Boxes.
+
+    Parameters
+    ----------
+    star_building_number: number of the star building
+    cs_boxes: list of Wind Boxes
+    starting_id: not very elegant ...
+    """
     cs_tree = ET.parse(str(new_cs_run_setup_path))
     cs_root = cs_tree.getroot()
     solution_domain = cs_root.find("solution_domain")
@@ -128,11 +171,14 @@ def boxes_to_setup(star_building_number, cs_boxes, starting_id):
 
 
 def box():
+    """
+    Create a new setup.xml
+    Compute the position of wind boxes around the roof of star buidlings
+    Create fancy figures
+    Fill the setup.xml with the corresponding data
+    """
     # Create a new setup file
     create_cs_setup()
-
-    # Create a directory to save figure
-    # post_study_path = create_post_directory()
 
     # Recover the study's origin
     origin = get_origin()
@@ -194,7 +240,7 @@ def box():
         cs_boxes[:, -1] = 2
 
         # Generate and save figure
-        boxes_display(x_coordinates, y_coordinates, v_x, v_y, star_building_number + 1, POST_boxes_path)
+        boxes_display(x_coordinates, y_coordinates, v_x, v_y, star_building_number + 1)
 
         #  Write in the new setup file, fill the information relative to each probe
         boxes_to_setup(star_building_number + 1, cs_boxes, starting_id)

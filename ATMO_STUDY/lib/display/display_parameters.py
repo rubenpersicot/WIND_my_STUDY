@@ -217,7 +217,9 @@ def paparazzi(path, render_view, top_bool=True, flat_bool=True):
 def add_stream(render_view):
     # create a new 'EnSight Reader'
     rESULTS_FLUID_DOMAINcase = EnSightReader(registrationName='RESULTS_FLUID_DOMAIN.case',
-                                             CaseFileName='/home/wind/code/WIND_my_STUDY/RUN_ATMO_STUDY/ATMO_STUDY/CASE_RUN/RESU/ENPC_theta_000/postprocessing/RESULTS_FLUID_DOMAIN.case')
+                                             CaseFileName='/home/wind/code/WIND_my_STUDY/RUN_ATMO_STUDY/ATMO_STUDY'
+                                                          '/CASE_RUN/RESU/'+ study_name +
+                                                          '_theta_000/postprocessing/RESULTS_FLUID_DOMAIN.case')
     rESULTS_FLUID_DOMAINcase.CellArrays = ['mpi_rank_id', 'volume_zone_id', 'Velocity', 'Pressure', 'k', 'epsilon',
                                            'Density', 'TurbVisc', 'CourantNb', 'FourierNb', 'total_pressure',
                                            'Z_ground', 'Meteo_pressure', 'Meteo_density', 'Meteo_Temperature',

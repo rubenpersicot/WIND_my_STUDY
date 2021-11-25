@@ -154,7 +154,12 @@ def centroid_XY_coordinates():
 def compute_study_radius():
     """
     Compute and return the study radius
-    This value is computed so that every star building studied  gets selected by the function create_buffer().
+    This value is computed so that every star building studied gets selected by the function create_buffer().
+    If there is only one studied building (also called star building), extra_buffer_length represents the
+    radius of the circle within which buildings are extracted.
+    If there are several star buildings, the centroid of theses buildings is first computed.
+    Then a buffer containing all star buildings is created.
+    Eventually, extra_buffer_length is added to the radius of the buffer.
     @return: float
         study_radius
     """
@@ -178,7 +183,6 @@ def create_buffer():
     """
     Create a buffer shapefile which center corresponds to the study centroid. It's radius is computed by
     using the function compute_study_radius()
-    @return:
     """
     study_radius = compute_study_radius()
     path_buffer = os.path.join(path_qgis_output, "buffer.shp")
@@ -217,19 +221,19 @@ def extract_from_BATI(layer_dict, intersect_layer, output_layer):
                     'OUTPUT': os.path.join(path_qgis_output, output_layer + ".shp")})
 
 
-def get_star_ids(file="star_buildings.shp"):
-    """
-    Open a shapefile and return a list containing the ids of each building represented in the file.
-    In practice, this function is used to collect the ids of all star-buildings i.e. buildings of interest.
-    @param file: str
-        Name of the shapefile to analyse
-    @return: List of strings. Each string is the id of a building
-    Ex : 'BATIMENT0000000247331496'
-    """
-    shapes = shapefile.Reader(os.path.join(path_qgis_output, file))
-    features = shapes.shapeRecords()
-    number_of_star_buildings = len(features)
-    star_ids = []
-    for j in range(number_of_star_buildings):
-        star_ids.append(features[j].record[0])
-    return star_ids
+# def get_star_ids(file="star_buildings.shp"):
+#     """
+#     Open a shapefile and return a list containing the ids of each building represented in the file.
+#     In practice, this function is used to collect the ids of all star-buildings i.e. buildings of interest.
+#     @param file: str
+#         Name of the shapefile to analyse
+#     @return: List of strings. Each string is the id of a building
+#     Ex : 'BATIMENT0000000247331496'
+#     """
+#     shapes = shapefile.Reader(os.path.join(path_qgis_output, file))
+#     features = shapes.shapeRecords()
+#     number_of_star_buildings = len(features)
+#     star_ids = []
+#     for j in range(number_of_star_buildings):
+#         star_ids.append(features[j].record[0])
+#     return star_ids

@@ -89,7 +89,7 @@ class Geometry:
         self.name = name
         self.groups = []
 
-    def _cylinder_properties(self):
+    def cylinder_properties(self):
         """
         Compute and returns the cylinder position and dimensions. These values depend on the position and dimensions of
         the boxes and are computed according to the Best Practice Guidelines (BPG) for atmospheric studies.
@@ -104,8 +104,12 @@ class Geometry:
         max_height = max([building.height for building in self.buildings])
         file.write("max_height = " + str(max_height) + "\n")
         cylinder_height = 6 * max_height
-        # Radius computed according to the BPG i.e. the minimum distance between the modeled district and the boarder of
-        # the fluid domain is fifteen times bigger than the height of the tallest building modeled.
+        # Radius computed according to the BPG. The minimum distance between the modeled district and the boarder of
+        # the fluid domain should be fifteen times bigger than the height of the tallest building modeled. Yet,
+        # later in the process, a mesh extrusion is performed in order to get clean elements on the lateral side of
+        # the cylinder. That is why the cylinder radius is temporary set to be ten times bigger than the tallest
+        # building modeled. Eventually the final radius is fifteen times bigger than the height of the tallest building
+        # modeled.
         all_x = np.array([])
         all_y = np.array([])
         for building in self.buildings:
@@ -118,18 +122,18 @@ class Geometry:
         file.close()
         return x_cyl, y_cyl, z_cyl, cylinder_height, cylinder_radius
 
-    def _make_cylinder(self):
+    def make_cylinder(self):
         """
         Create and return a cylinder based on its position and dimensions. These values come from
-        the _cylinder_properties method
+        the cylinder_properties method
         """
-        x_cyl, y_cyl, z_cyl, cylinder_height, cylinder_radius = self._cylinder_properties()
+        x_cyl, y_cyl, z_cyl, cylinder_height, cylinder_radius = self.cylinder_properties()
         vertex_bot_center = geompy.MakeVertex(x_cyl, y_cyl, z_cyl)
         vertex_top_center = geompy.MakeVertex(x_cyl, y_cyl, z_cyl + 1)
         vector_cylinder = geompy.MakeVector(vertex_bot_center, vertex_top_center)
         return geompy.MakeCylinder(vertex_bot_center, vector_cylinder, cylinder_radius, cylinder_height)
 
-    def _make_compound(self):
+    def make_compound(self):
         """
         Create every building located in the buildings attribute and aggregate them into a list.
         Return the district
@@ -154,13 +158,13 @@ class Geometry:
             district.append(geompy.MakePrismVecH(bottom_face, OZ, building.height))
         return geompy.MakeCompound(district)
 
-    def _make_cut(self):
+    def make_cut(self):
         """
         Perform and return cut. This object represents the fluid domain surrounding the studied area.
         """
         # Create compound and cylinder
-        compound = self._make_compound()
-        cylinder = self._make_cylinder()
+        compound = self.make_compound()
+        cylinder = self.make_cylinder()
         # Cut
         cut = geompy.MakeCut(cylinder, compound)
         cut = geompy.MakeCompound(cut)
@@ -169,7 +173,7 @@ class Geometry:
         geompy.addToStudy(cut, "cut")
         self.cut = cut
 
-    def _create_group(self, group_name, group_face):
+    def create_group(self, group_name, group_face):
         """
         Create a geometrical group with a given set of faces and a name
         @param group_name: str
@@ -188,9 +192,9 @@ class Geometry:
         """
         Create every geometrical group making a complete geometry
         """
-        self._make_cut()
+        self.make_cut()
         max_height = max([building.height for building in self.buildings])
-        *_, cylinder_height, cylinder_radius = self._cylinder_properties()
+        *_, cylinder_height, cylinder_radius = self.cylinder_properties()
         # IO
         io_face = geompy.GetFaceNearPoint(self.cut,
                                           geompy.MakeVertex(cylinder_radius, cylinder_radius, cylinder_height / 2))
@@ -215,8 +219,6 @@ class Geometry:
                     wall_face = geompy.GetFaceNearPoint(self.cut, wall)
                     normal_vector = geompy.GetNormal(wall_face)
                     # Check if the normal vector of the wall is normal to 0Z
-                    # This prevents roofs from being added to the group "WALLS" i.e.
-                    # its prevents faces from overlapping which would cause code_saturne to crash.
                     if geompy.DotProduct(normal_vector, OZ) == 0:
                         wall_faces.append(wall_face)
             # STAR WALLS
@@ -226,15 +228,13 @@ class Geometry:
                     wall_face = geompy.GetFaceNearPoint(self.cut, wall)
                     normal_vector = geompy.GetNormal(wall_face)
                     # Check if the normal vector of the wall is normal to 0Z
-                    # This prevents roofs from being added to the group "WALLS" i.e.
-                    # its prevents faces from overlapping which would cause code_saturne to crash.
                     if geompy.DotProduct(normal_vector, OZ) == 0:
                         star_wall_faces.append(wall_face)
         group_faces = [io_face, top_face, ground_face, roof_faces, star_roof_faces, wall_faces, star_wall_faces]
 
         # Naming
         for group_name, group_face in zip(self.GROUP_NAMES, group_faces):
-            self._create_group(group_name, group_face)
+            self.create_group(group_name, group_face)
 
     def exportXAO(self):
         """
@@ -253,8 +253,6 @@ class Geometry:
         # Define 3D algorithm and hypothesis
         algo3d = tetra.Tetrahedron(smeshBuilder.FULL_NETGEN)
         params = algo3d.Parameters()
-        # params.SetMinSize(1)
-        # params.SetMaxSize(5)
         params.SetMinSize(tetra_min_size)
         algo3d.SetFineness(tetra_fineness)
         # Mesh the groups

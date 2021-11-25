@@ -9,6 +9,7 @@ import numpy as np
 
 import salome
 from salome.geom import geomBuilder
+
 import shapefile_reader
 from create_parameters import *
 
@@ -99,8 +100,8 @@ class Building:
         # the bottom of the wall.
         # The z coordinate of this point should be equal to self.height/2. However, by giving such value to SALOME, the
         # software fails to identify the wall faces properly. When to building are about the same height and are close
-        # from each other SALOME may select twice the same face. Using z = 9 * self.height / 100 enables to circumvent
-        # this issue.
+        # from each other SALOME may select twice the same face. Using z = 99 * self.height / 100 enables to circumvent
+        # this issue. The input parameter walls_trick_ratio allows the user to tune its selection.
         walls_centers = []
         # Exterior walls 
         number_of_exterior_points = len(self.exterior_x)

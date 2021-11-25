@@ -1,0 +1,3 @@
+max_height = 36.9
+district_radius = 1094.8009727635535
+salome_radius = 1463.8009727635535

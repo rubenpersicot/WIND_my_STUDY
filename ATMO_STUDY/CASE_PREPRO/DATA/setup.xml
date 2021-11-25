@@ -83,8 +83,17 @@
     <ale_method/>
     <atmospheric_flows model="off"/>
     <compressible_model model="off"/>
+    <conjugate_heat_transfer>
+      <external_coupling>
+        <syrthes_instances/>
+      </external_coupling>
+    </conjugate_heat_transfer>
     <gas_combustion model="off"/>
     <groundwater_model model="off"/>
+    <internal_coupling>
+      <coupled_scalars/>
+      <solid_zones/>
+    </internal_coupling>
     <joule_effect model="off"/>
     <reference_values>
       <length/>

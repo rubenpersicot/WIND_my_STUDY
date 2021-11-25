@@ -86,7 +86,7 @@ def convert_mesh_to_med_study():
             # Exportation of the mesh as a .med file
             mesh.ExportMED(str(Path(mesh_hexa_path, input_mesh_name[:-5] + ".med")))
             salome.sg.updateObjBrowser()
-    # exit()
+    exit()
 
 
 if __name__ == "__main__":

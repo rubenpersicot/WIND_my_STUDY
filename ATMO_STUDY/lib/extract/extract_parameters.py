@@ -3,6 +3,7 @@
 
 """
 This module gathers the required parameters to perform extraction.
+This first part of the algorithm is meant to extract buildings data from a database.
 """
 
 # Authorship information
@@ -27,7 +28,6 @@ MESH_path = Path(ATMO_STUDY_path, "MESH")
 # Setup path
 setup_path = Path(WIND_STUDY_path, "WIND_my_SETUP.xml")
 # QGIS input : topographic data
-# path_data_topo = Path(MESH_path, "topography/topo93")
 path_database = Path(MESH_path, "BDTOPO")
 path_temp_database = Path(path_database, "temp_database")
 # QGIS output : shapefile files
@@ -36,12 +36,16 @@ path_qgis_output = Path(MESH_path, "shapefile")
 qgis_prefix_path = "/usr"
 qgis_plugins_path = qgis_prefix_path + "/share/qgis/python/plugins/"
 
+
 # Collect parameters
-# Extract parameters
+# Global parameters
 tree = ET.parse(str(setup_path))
 root = tree.getroot()
+
+# Extract parameters
 package = root.find('extract')
 package_parameters = package.find('parameters').attrib
+
 # Departement
 departement = package_parameters["departement"]
 if len(departement) == 1:
@@ -65,9 +69,19 @@ buildings_coordinates = np.ones((number_of_star_buildings, 2))
 for i, coord in enumerate(coordinates.split(";")):
     buildings_coordinates[i, 0] = float(coord.split(",")[0])
     buildings_coordinates[i, 1] = float(coord.split(",")[1])
+
 # Extra buffer length
+# Note:
+# - if there is only one studied building (also called star building), extra_buffer_length represents the
+# radius of the circle within which buildings are extracted.
+# - if there are several star buildings, the centroid of theses buildings is first computed.
+# Then a buffer containing all star buildings is created.
+# Eventually, extra_buffer_length is added to the radius of the buffer.
 extra_buffer_length = float(package_parameters["extra_buffer_length"])
+
 # Choice of topographical data to model
+# These boolean are not used in the software but may be in future versions.
+# Currently, only building data is extracted from the database.
 buildings_bool = True
 water_bool = True
 watercourse_bool = False

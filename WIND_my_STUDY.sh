@@ -42,7 +42,7 @@ $salome mesh_to_med.py
 #done
 echo "> $dash_line End of conversion of GMF format into MED format $dash_line ${NEWLINE}"
 
-echo "> $dash_line Pre-simulation process $dash_line"
+echo "> $dash_line Pre processing operations $dash_line"
 cd ../simulate || exit
 python3 simulate.py
 echo "> $dash_line End of pre-simulation process $dash_line ${NEWLINE}"
@@ -54,7 +54,10 @@ $code_saturne studymanager -f study_manager_config.xml -r
 echo "> $dash_line End of simulations $dash_line ${NEWLINE} ${NEWLINE}"
 
 echo "> $dash_line Post processing operations $dash_line"
-cd ../ || exit
+cd lib/display
+python3 display.py
+
+cd ../../../ || exit
 echo "Do you want to save results ? (y/n) "
 read answer_results
 if [ "$answer_results" != "${answer_results#[Yy]}" ] ;then

@@ -29,10 +29,13 @@ geometry_path = Path(MESH_path, "geometry")
 shapefile_path = Path(MESH_path, "shapefile")
 setup_path = Path(WIND_STUDY_path, "WIND_my_SETUP.xml")
 
-# Recovery of the parameters for the convert package
+# Collect parameters
+# Global parameters
 tree = ET.parse(str(setup_path))
 root = tree.getroot()
 study_name = root.attrib["name"]
+computation_mode = root.attrib["computation_mode"]
+
+# Recovery of the parameters for the convert package
 package = root.find('convert')
 package_parameters = package.find('parameters').attrib
-computation_mode = root.attrib["computation_mode"]

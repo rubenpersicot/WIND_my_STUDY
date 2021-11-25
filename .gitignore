@@ -1,15 +1,38 @@
 # Folders and file to ignore
-# ATMO STUDY
-ATMO_STUDY/CASE_RUN/RESU
-ATMO_STUDY/MESH
+# MESHGEMS documentation
+MESHGEMS/
+
+# database
+*.7z
+/ATMO_STUDY/MESH/BDTOPO/temp_database/BDTOPO_3-0_TOUSTHEMES_SHP_LAMB93_D077_2021-03-15/
+
+# topography files
+*.csv
+*.dbf
+*.prj
+*.qpj
+*.shp
+*.shx
+
+# geometry files
+*.xao
+
+# mesh files
+*.mesh
+*.med
+key.txt
+
+# Results
+/ATMO_STUDY/CASE_PREPRO/RESU/*
+/ATMO_STUDY/CASE_RUN/RESU/*
+/RUN_ATMO_STUDY*
+/cv_study_0/
+/cv_study_1/
+/cv_study_2/
+/cv_study_3/
+
+# Other files and folders
 .idea/
 __pycache__/
-ATMO_STUDY/lib/create/box_deprecated/
-study_manager_config.xml
-# MESHGEMS
-MESHGEMS/
-# profil_meteo/
-profil_meteo/
-# RUN_ATMO_STUDY
-RESULTS/
-key.txt
+/probes/
+/mesh_cv.txt

@@ -25,7 +25,6 @@ ATMO_STUDY_path = Path(current_path).parents[1]
 DATA_PREPRO_path = Path(ATMO_STUDY_path, "CASE_PREPRO", "DATA")
 DATA_RUN_path = Path(ATMO_STUDY_path, "CASE_RUN", "DATA")
 cs_setup_path = Path(current_path, "setup.xml")
-
 WIND_STUDY_path = Path(current_path).parents[2]
 MESH_path = Path(ATMO_STUDY_path, "MESH")
 POST_path = Path(ATMO_STUDY_path, "POST")
