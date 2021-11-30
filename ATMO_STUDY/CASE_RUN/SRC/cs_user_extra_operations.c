@@ -216,7 +216,7 @@ cs_user_extra_operations(cs_domain_t     *domain){
 
     /* Get physical fields */
     const cs_real_3_t *vel = (cs_real_3_t *)CS_F_(vel)->val;
-  
+
     cs_real_t norm_vel = 0.;
     cs_real_t x_vel = 0.;
     cs_real_t y_vel = 0.;
@@ -229,7 +229,7 @@ cs_user_extra_operations(cs_domain_t     *domain){
       x_vel += vel[cell_id][0] * cell_vol[cell_id];
       y_vel += vel[cell_id][1] * cell_vol[cell_id];
       z_vel += vel[cell_id][2] * cell_vol[cell_id];
-  
+
     }
 
     /* Sum of values on all ranks (parallel calculations) */
@@ -246,7 +246,7 @@ cs_user_extra_operations(cs_domain_t     *domain){
 
     /*  Write
       ========*/
-  
+
     if (cs_glob_rank_id < 1) { /* Only the first rank write something */
       char file_name[256];
       FILE *f;

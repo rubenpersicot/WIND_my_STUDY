@@ -51,8 +51,228 @@ BEGIN_C_DECLS
 void
 cs_user_mesh_modify(cs_mesh_t  *mesh)
 {
+/*----------------------------------------------------------------------------
+  GROUND
+ *----------------------------------------------------------------------------*/
+{
+    cs_lnum_t   n_selected_faces = 0;
+    cs_lnum_t  *selected_faces = NULL;
 
+    const char criteria[] = "all[]";
 
+    BFT_MALLOC(selected_faces, mesh->n_b_faces, cs_lnum_t);
+    cs_selector_get_b_face_list(criteria,
+                                &n_selected_faces,
+                                selected_faces);
+
+    cs_lnum_t   n_selected_elts = 0;
+    cs_lnum_t  *selected_futuresol_temp = NULL;
+    cs_lnum_t  *selected_futuresol = NULL;
+    cs_lnum_t   n_selected_futuresol = 0;
+
+    BFT_MALLOC(selected_futuresol_temp, mesh->n_b_faces, cs_lnum_t);
+    for (cs_lnum_t face_id = 0; face_id < mesh->n_b_faces; face_id++){
+      selected_futuresol_temp[face_id]=0;
+    }
+
+    cs_mesh_quantities_t *mq = cs_mesh_quantities_create();
+    // First : compute temporary mesh_quantities
+    // Careful:  needs to be freed at the end of the file
+    cs_mesh_quantities_compute_preprocess(mesh,mq);
+
+    // Get meshquantities needed for the iterative process
+    const cs_real_3_t *restrict b_face_cog= (const cs_real_3_t *restrict)mq->b_face_cog;
+    const cs_real_3_t *restrict b_face_normal= (const cs_real_3_t *restrict)mq->b_face_normal;
+    for (cs_lnum_t face_id= 0; face_id < n_selected_faces; face_id++){
+      cs_lnum_t selected_face = selected_faces[face_id];
+      cs_real_3_t normale;
+      cs_math_3_normalize(b_face_normal[selected_face],normale);
+      if(fabs(normale[2])>0.5 && b_face_cog[selected_face][2]<0.1 ){
+        selected_futuresol_temp[selected_face] = 1;
+        n_selected_futuresol++;
+      }
+    }
+
+    BFT_MALLOC(selected_futuresol, n_selected_futuresol , cs_lnum_t);
+    n_selected_futuresol = 0;
+
+    for (cs_lnum_t face_id = 0; face_id < mesh->n_b_faces; face_id++){
+      if (selected_futuresol_temp[face_id]>0.5){
+        selected_futuresol[n_selected_futuresol]=face_id;
+        n_selected_futuresol++;
+      }
+    }
+    cs_mesh_group_b_faces_add(mesh,
+                              "GROUND",
+                              n_selected_futuresol,
+                              selected_futuresol);
+    BFT_FREE(selected_faces);
+    BFT_FREE(selected_futuresol_temp);
+    BFT_FREE(selected_futuresol);
+
+    /* Mark mesh as modified to save it */
+
+    mesh->modified |= CS_MESH_MODIFIED;
+  }
+/*----------------------------------------------------------------------------
+  TOP
+ *----------------------------------------------------------------------------*/
+{
+    /* Collect study domain data */
+    double Data[3];    // I'm interested in this information
+    FILE *file = fopen("cylinder.txt", "r"); // open file
+    for(int i = 0; i < 3; i++) // each loop will read new line of file; i<3 for 3 lines in file
+    {
+        fscanf(file, "%*s %*s %lf", &Data[i]); //store info in Data array
+    }
+    fclose(file);
+    float max_height; // store data in respective variables
+    float district_radius;
+    float salome_radius;
+    max_height = Data[0];
+    district_radius = Data[1];
+    salome_radius = Data[2];
+
+    cs_lnum_t   n_selected_faces = 0;
+    cs_lnum_t  *selected_faces = NULL;
+
+    const char criteria[] = "all[]";
+
+    BFT_MALLOC(selected_faces, mesh->n_b_faces, cs_lnum_t);
+    cs_selector_get_b_face_list(criteria,
+                                &n_selected_faces,
+                                selected_faces);
+
+    cs_lnum_t   n_selected_elts = 0;
+    cs_lnum_t  *selected_futuresol_temp = NULL;
+    cs_lnum_t  *selected_futuresol = NULL;
+    cs_lnum_t   n_selected_futuresol = 0;
+    cs_real_t rayon_cible = district_radius + max_height;
+
+    BFT_MALLOC(selected_futuresol_temp, mesh->n_b_faces, cs_lnum_t);
+    for (cs_lnum_t face_id = 0; face_id < mesh->n_b_faces; face_id++){
+      selected_futuresol_temp[face_id]=0;
+    }
+
+    cs_mesh_quantities_t *mq = cs_mesh_quantities_create();
+    // First : compute temporary mesh_quantities
+    // Careful:  needs to be freed at the end of the file
+    cs_mesh_quantities_compute_preprocess(mesh,mq);
+
+    // Get meshquantities needed for the iterative process
+    const cs_real_3_t *restrict b_face_cog= (const cs_real_3_t *restrict)mq->b_face_cog;
+    const cs_real_3_t *restrict b_face_normal= (const cs_real_3_t *restrict)mq->b_face_normal;
+    for (cs_lnum_t face_id= 0; face_id < n_selected_faces; face_id++){
+      cs_lnum_t selected_face = selected_faces[face_id];
+      cs_real_3_t normale;
+      cs_math_3_normalize(b_face_normal[selected_face],normale);
+      if(fabs(normale[2])>0.5 && b_face_cog[selected_face][2]>2*max_height ){
+        selected_futuresol_temp[selected_face] = 1;
+        n_selected_futuresol++;
+      }
+    }
+
+    BFT_MALLOC(selected_futuresol, n_selected_futuresol , cs_lnum_t);
+    n_selected_futuresol = 0;
+
+    for (cs_lnum_t face_id = 0; face_id < mesh->n_b_faces; face_id++){
+      if (selected_futuresol_temp[face_id]>0.5){
+        selected_futuresol[n_selected_futuresol]=face_id;
+        n_selected_futuresol++;
+      }
+    }
+    cs_mesh_group_b_faces_add(mesh,
+                              "TOP",
+                              n_selected_futuresol,
+                              selected_futuresol);
+    BFT_FREE(selected_faces);
+    BFT_FREE(selected_futuresol_temp);
+    BFT_FREE(selected_futuresol);
+
+    /* Mark mesh as modified to save it */
+
+    mesh->modified |= CS_MESH_MODIFIED;
+  }
+/*----------------------------------------------------------------------------
+  IO
+ *----------------------------------------------------------------------------*/
+  {
+    /* Collect study domain data */
+    double Data[3];    // I'm interested in this information
+    FILE *file = fopen("cylinder.txt", "r"); // open file
+    for(int i = 0; i < 3; i++) // each loop will read new line of file; i<3 for 3 lines in file
+    {
+        fscanf(file, "%*s %*s %lf", &Data[i]); //store info in Data array
+    }
+    fclose(file);
+    float max_height; // store data in respective variables
+    float district_radius;
+    float salome_radius;
+    max_height = Data[0];
+    district_radius = Data[1];
+    salome_radius = Data[2];
+
+    cs_lnum_t   n_selected_faces = 0;
+    cs_lnum_t  *selected_faces = NULL;
+
+    const char criteria[] = "all[]";
+
+    BFT_MALLOC(selected_faces, mesh->n_b_faces, cs_lnum_t);
+    cs_selector_get_b_face_list(criteria,
+                                &n_selected_faces,
+                                selected_faces);
+
+    cs_lnum_t   n_selected_elts = 0;
+    cs_lnum_t  *selected_futuresol_temp = NULL;
+    cs_lnum_t  *selected_futuresol = NULL;
+    cs_lnum_t   n_selected_futuresol = 0;
+    cs_real_t rayon_cible = district_radius + max_height;
+
+    BFT_MALLOC(selected_futuresol_temp, mesh->n_b_faces, cs_lnum_t);
+    for (cs_lnum_t face_id = 0; face_id < mesh->n_b_faces; face_id++){
+      selected_futuresol_temp[face_id]=0;
+    }
+
+    cs_mesh_quantities_t *mq = cs_mesh_quantities_create();
+    // First : compute temporary mesh_quantities
+    // Careful:  needs to be freed at the end of the file
+    cs_mesh_quantities_compute_preprocess(mesh,mq);
+
+    // Get meshquantities needed for the iterative process
+    const cs_real_3_t *restrict b_face_cog= (const cs_real_3_t *restrict)mq->b_face_cog;
+    const cs_real_3_t *restrict b_face_normal= (const cs_real_3_t *restrict)mq->b_face_normal;
+    for (cs_lnum_t face_id= 0; face_id < n_selected_faces; face_id++){
+      cs_lnum_t selected_face = selected_faces[face_id];
+      cs_real_3_t normale;
+      cs_math_3_normalize(b_face_normal[selected_face],normale);
+      if(fabs(normale[2])<0.5 && sqrt(cs_math_pow2(b_face_cog[selected_face][0])+cs_math_pow2(b_face_cog[selected_face][1]))<salome_radius+10
+      && sqrt(cs_math_pow2(b_face_cog[selected_face][0])+cs_math_pow2(b_face_cog[selected_face][1]))>salome_radius-10){
+        selected_futuresol_temp[selected_face] = 1;
+        n_selected_futuresol++;
+      }
+    }
+
+    BFT_MALLOC(selected_futuresol, n_selected_futuresol , cs_lnum_t);
+    n_selected_futuresol = 0;
+
+    for (cs_lnum_t face_id = 0; face_id < mesh->n_b_faces; face_id++){
+      if (selected_futuresol_temp[face_id]>0.5){
+        selected_futuresol[n_selected_futuresol]=face_id;
+        n_selected_futuresol++;
+      }
+    }
+    cs_mesh_group_b_faces_add(mesh,
+                              "IO",
+                              n_selected_futuresol,
+                              selected_futuresol);
+    BFT_FREE(selected_faces);
+    BFT_FREE(selected_futuresol_temp);
+    BFT_FREE(selected_futuresol);
+
+    /* Mark mesh as modified to save it */
+
+    mesh->modified |= CS_MESH_MODIFIED;
+  }
 /*----------------------------------------------------------------------------
  * Extrusion on the face IO
  *----------------------------------------------------------------------------*/
@@ -134,55 +354,9 @@ cs_user_mesh_modify(cs_mesh_t  *mesh)
     cs_mesh_extrude_vectors_destroy(&e);
 
   }
-
 /*----------------------------------------------------------------------------
- * Add boundary layers on the face GROUND
+ * Add boundary layers on GROUND 
  *----------------------------------------------------------------------------*/
-//{
-//    /* Define extrusion parameters for each face */
-//
-//    int n_zones = 1;
-//    const char *sel_criteria[] = {"GROUND"};
-//    const int zone_layers[] = {5};
-//    const double zone_thickness[] = {2.5};
-//    const float zone_expansion[] = {1};
-//
-//    cs_mesh_extrude_face_info_t *efi = cs_mesh_extrude_face_info_create(mesh);
-//
-//    cs_lnum_t n_faces;
-//    cs_lnum_t *face_list;
-//
-//    BFT_MALLOC(face_list, mesh->n_b_faces, cs_lnum_t);
-//
-//    for (int z_id = 0; z_id < n_zones; z_id++) {
-//
-//      cs_selector_get_b_face_list(sel_criteria[z_id], &n_faces, face_list);
-//
-//      cs_mesh_extrude_set_info_by_zone(efi,
-//                                       zone_layers[z_id],
-//                                       zone_thickness[z_id],
-//                                       zone_expansion[z_id],
-//                                       n_faces,
-//                                       face_list);
-//
-//    }
-//
-//    BFT_FREE(face_list);
-//
-//    /* Determine vertex values for extrusion */
-//
-//    cs_mesh_extrude_vectors_t *e = cs_mesh_extrude_vectors_create(efi);
-//
-//    /* Insert boundary layer */
-//
-//    cs_mesh_extrude_face_info_destroy(&efi);
-//
-//    cs_mesh_boundary_layer_insert(mesh, e, 0.2, false, 0, NULL);
-//
-//    cs_mesh_extrude_vectors_destroy(&e);
-//  }
-/* Advanced mesh extrusion: impose a direction */
-
   {
     /* Define extrusion parameters for each face */
 
@@ -242,10 +416,8 @@ cs_user_mesh_modify(cs_mesh_t  *mesh)
 
     cs_mesh_extrude_vectors_destroy(&e);
   }
-
-
 /*----------------------------------------------------------------------------
- * Add another mesh group
+ GROUND DISTRICT
  *----------------------------------------------------------------------------*/
 {
     /* Collect study domain data */
@@ -323,29 +495,6 @@ cs_user_mesh_modify(cs_mesh_t  *mesh)
 
     mesh->modified |= CS_MESH_MODIFIED;
   }
-//
-//   /* Refine a selected portion of a mesh */
-//
-//  {
-//    const char criteria[] = "box[-2000, -2000, -100, 2000, 2000, 1000]";
-//
-//    cs_lnum_t   n_selected_cells = 0;
-//    cs_lnum_t  *selected_cells = NULL;
-//
-//    BFT_MALLOC(selected_cells, mesh->n_cells, cs_lnum_t);
-//
-//    cs_selector_get_cell_list(criteria,
-//                              &n_selected_cells,
-//                              selected_cells);
-//
-//    cs_mesh_refine_simple_selected(mesh,
-//                                   true,              /* conforming or not */
-//                                   n_selected_cells,
-//                                   selected_cells);
-//
-//    BFT_FREE(selected_cells);
-//  }
-
 }
 
 /*----------------------------------------------------------------------------*/
