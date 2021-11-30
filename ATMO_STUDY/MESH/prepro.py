@@ -198,6 +198,7 @@ def main(args):
     from model.NumericalParamGlobalModel import NumericalParamGlobalModel
     from model.StartRestartModel import StartRestartModel
     from model.TurbulenceModel import TurbulenceModel
+    from model.AtmosphericFlowsModel import AtmosphericFlowsModel
 
     fp = os.path.join(args['case'], "DATA", args['param'])  # fp pour file pointer
     if os.path.isfile(fp):
@@ -368,6 +369,10 @@ def main(args):
         t = NumericalParamEquationModel(case)
         for key in dico.keys():
             t.setRhsReconstruction(key, dico[key])
+
+    if args['teta']:
+        t = AtmosphericFlowsModel(case)
+        t.setWindDir(args['teta'])
 
     # Ecriture du fichier meteo 
     # Save current working directory
