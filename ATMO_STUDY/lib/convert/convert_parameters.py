@@ -27,7 +27,7 @@ mesh_tetra_path = Path(MESH_path, "mesh_tetra")
 mesh_hexa_path = Path(MESH_path, "mesh_hexa")
 geometry_path = Path(MESH_path, "geometry")
 shapefile_path = Path(MESH_path, "shapefile")
-setup_path = Path(WIND_STUDY_path, "WIND_my_SETUP.xml")
+setup_path = Path(WIND_STUDY_path, "SETUP_my_ROOF.xml")
 
 # Collect parameters
 # Global parameters

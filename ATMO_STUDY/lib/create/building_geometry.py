@@ -48,7 +48,6 @@ class Geometry:
     ----------
     buildings: List of Buildings. For more information read the documentation of the building.py module
     name: str, name of the configuration
-    cut:
 
     Methods
     -------
@@ -56,23 +55,24 @@ class Geometry:
     on the position and dimensions of the boxes and are computed according to the Best Practice Guidelines (BPG) for
     atmospheric studies.
 
-    _make_cylinder: Create and return a cylinder based on its position and dimensions. These values come from
+    make_cylinder: Create and return a cylinder based on its position and dimensions. These values come from
     the _cylinder_properties method
 
-    _make_compound: Create every building located in the buildings attribute and aggregate them into a list.
+    make_compound: Create every building located in the buildings attribute and aggregate them into a list.
     Return the district
 
-    _make_cut: Perform and return cut. This object represents the fluid domain surrounding the studied area.
+    make_cut: Perform and return cut. This object represents the fluid domain surrounding the studied area.
 
 
-    _create_group: Create a geometrical group with a given set of faces and a name.
+    create_group (deprecated) : Create a geometrical group with a given set of faces and a name.
 
-    create_groups: Create every geometrical group making a complete geometry
+    create_groups (deprecated) : Create every geometrical group making a complete geometry
 
-    exportXAO: Export the geometry file to the xao format. The file is saved in WIND_MY_STUDY/ATMO_STUDY/MESH/geometry/
+    exportXAO (deprecated) : Export the geometry file to the xao format. The file is saved in WIND_MY_STUDY/ATMO_STUDY/MESH/geometry/
 
     meshing: Mesh the input geometry and export the mesh in the GMF format. The file is saved in
     WIND_MY_STUDY/ATMO_STUDY/MESH/mesh_tetra/
+
     """
     # IO : Group containing the lateral face of the fluid domain
     # TOP : Group containing the top of the fluid domain
@@ -116,7 +116,7 @@ class Geometry:
             all_x = np.concatenate((all_x, building.exterior_x))
             all_y = np.concatenate((all_y, building.exterior_y))
         district_radius = max([sqrt(xi ** 2 + yi ** 2) for xi, yi in zip(all_x, all_y)])
-        cylinder_radius = 10*max_height + district_radius
+        cylinder_radius = 10 * max_height + district_radius
         file.write("district_radius = " + str(district_radius) + "\n")
         file.write("salome_radius = " + str(cylinder_radius))
         file.close()
@@ -173,82 +173,86 @@ class Geometry:
         geompy.addToStudy(cut, "cut")
         self.cut = cut
 
-    def create_group(self, group_name, group_face):
-        """
-        Create a geometrical group with a given set of faces and a name
-        @param group_name: str
-            name of the group
-        @param group_face: set of faces describing the geometrical group
-        """
-        group = geompy.CreateGroup(self.cut, geompy.ShapeType["FACE"])
-        if type(group_face) != list:
-            geompy.UnionList(group, [group_face])
-        else:
-            geompy.UnionList(group, group_face)
-        geompy.addToStudyInFather(self.cut, group, group_name)
-        self.groups.append(group)
+    # Deprecated: Boundary groups are now identified by Code_Saturne during the preprocessing step.
+    # def create_group(self, group_name, group_face):
+    #     """
+    #     Create a geometrical group with a given set of faces and a name
+    #     @param group_name: str
+    #         name of the group
+    #     @param group_face: set of faces describing the geometrical group
+    #     """
+    #     group = geompy.CreateGroup(self.cut, geompy.ShapeType["FACE"])
+    #     if type(group_face) != list:
+    #         geompy.UnionList(group, [group_face])
+    #     else:
+    #         geompy.UnionList(group, group_face)
+    #     geompy.addToStudyInFather(self.cut, group, group_name)
+    #     self.groups.append(group)
 
-    def create_groups(self):
-        """
-        Create every geometrical group making a complete geometry
-        """
-        self.make_cut()
-        max_height = max([building.height for building in self.buildings])
-        *_, cylinder_height, cylinder_radius = self.cylinder_properties()
-        # IO
-        io_face = geompy.GetFaceNearPoint(self.cut,
-                                          geompy.MakeVertex(cylinder_radius, cylinder_radius, cylinder_height / 2))
-        # TOP
-        top_face = geompy.GetFaceNearPoint(self.cut, geompy.MakeVertex(0, 0, cylinder_height))
-        # GROUND
-        ground_face = geompy.GetFaceNearPoint(self.cut, geompy.MakeVertex(cylinder_radius - max_height, 0, 0))
-        # ROOF
-        building_roof_center = [building.roof_center for building in self.buildings if building.star_bool == False]
-        roof_faces = [geompy.GetFaceNearPoint(self.cut, roof_center) for roof_center in building_roof_center]
-        # STAR ROOF
-        star_building_roof_center = [building.roof_center for building in self.buildings if building.star_bool == True]
-        star_roof_faces = [geompy.GetFaceNearPoint(self.cut, roof_center) for roof_center in star_building_roof_center]
-        # WALLS
-        wall_faces = []
-        star_wall_faces = []
-        OZ = geompy.MakeVectorDXDYDZ(0, 0, 1)
-        for building in self.buildings:
-            if not building.star_bool:
-                list_of_walls_centers = building.walls_centers
-                for wall in list_of_walls_centers:
-                    wall_face = geompy.GetFaceNearPoint(self.cut, wall)
-                    normal_vector = geompy.GetNormal(wall_face)
-                    # Check if the normal vector of the wall is normal to 0Z
-                    if geompy.DotProduct(normal_vector, OZ) == 0:
-                        wall_faces.append(wall_face)
-            # STAR WALLS
-            else:
-                list_of_walls_centers = building.walls_centers
-                for wall in list_of_walls_centers:
-                    wall_face = geompy.GetFaceNearPoint(self.cut, wall)
-                    normal_vector = geompy.GetNormal(wall_face)
-                    # Check if the normal vector of the wall is normal to 0Z
-                    if geompy.DotProduct(normal_vector, OZ) == 0:
-                        star_wall_faces.append(wall_face)
-        group_faces = [io_face, top_face, ground_face, roof_faces, star_roof_faces, wall_faces, star_wall_faces]
+    # Deprecated: Boundary groups are now identified by Code_Saturne during the preprocessing step.
+    # def create_groups(self):
+    #     """
+    #     Create every geometrical group making a complete geometry
+    #     """
+    #     self.make_cut()
+    #     max_height = max([building.height for building in self.buildings])
+    #     *_, cylinder_height, cylinder_radius = self.cylinder_properties()
+    #     # IO
+    #     io_face = geompy.GetFaceNearPoint(self.cut,
+    #                                       geompy.MakeVertex(cylinder_radius, cylinder_radius, cylinder_height / 2))
+    #     # TOP
+    #     top_face = geompy.GetFaceNearPoint(self.cut, geompy.MakeVertex(0, 0, cylinder_height))
+    #     # GROUND
+    #     ground_face = geompy.GetFaceNearPoint(self.cut, geompy.MakeVertex(cylinder_radius - max_height, 0, 0))
+    #     # ROOF
+    #     building_roof_center = [building.roof_center for building in self.buildings if building.star_bool == False]
+    #     roof_faces = [geompy.GetFaceNearPoint(self.cut, roof_center) for roof_center in building_roof_center]
+    #     # STAR ROOF
+    #     star_building_roof_center = [building.roof_center for building in self.buildings if building.star_bool == True]
+    #     star_roof_faces = [geompy.GetFaceNearPoint(self.cut, roof_center) for roof_center in star_building_roof_center]
+    #     # WALLS
+    #     wall_faces = []
+    #     star_wall_faces = []
+    #     OZ = geompy.MakeVectorDXDYDZ(0, 0, 1)
+    #     for building in self.buildings:
+    #         if not building.star_bool:
+    #             list_of_walls_centers = building.walls_centers
+    #             for wall in list_of_walls_centers:
+    #                 wall_face = geompy.GetFaceNearPoint(self.cut, wall)
+    #                 normal_vector = geompy.GetNormal(wall_face)
+    #                 # Check if the normal vector of the wall is normal to 0Z
+    #                 if geompy.DotProduct(normal_vector, OZ) == 0:
+    #                     wall_faces.append(wall_face)
+    #         # STAR WALLS
+    #         else:
+    #             list_of_walls_centers = building.walls_centers
+    #             for wall in list_of_walls_centers:
+    #                 wall_face = geompy.GetFaceNearPoint(self.cut, wall)
+    #                 normal_vector = geompy.GetNormal(wall_face)
+    #                 # Check if the normal vector of the wall is normal to 0Z
+    #                 if geompy.DotProduct(normal_vector, OZ) == 0:
+    #                     star_wall_faces.append(wall_face)
+    #     group_faces = [io_face, top_face, ground_face, roof_faces, star_roof_faces, wall_faces, star_wall_faces]
+    #
+    #     # Naming
+    #     for group_name, group_face in zip(self.GROUP_NAMES, group_faces):
+    #         self.create_group(group_name, group_face)
 
-        # Naming
-        for group_name, group_face in zip(self.GROUP_NAMES, group_faces):
-            self.create_group(group_name, group_face)
-
-    def exportXAO(self):
-        """
-        Export the geometry file to the xao format
-        The file is saved in WIND_MY_STUDY/ATMO_STUDY/MESH/geometry/
-        """
-        xao_file_path = Path(geometry_path, self.name + ".xao")
-        geompy.ExportXAO(self.cut, self.groups, [], "author", str(xao_file_path))
+    # Deprecated: Boundary groups are now identified by Code_Saturne during the preprocessing step.
+    # def exportXAO(self):
+    #     """
+    #     Export the geometry file to the xao format
+    #     The file is saved in WIND_MY_STUDY/ATMO_STUDY/MESH/geometry/
+    #     """
+    #     xao_file_path = Path(geometry_path, self.name + ".xao")
+    #     geompy.ExportXAO(self.cut, self.groups, [], "author", str(xao_file_path))
 
     def meshing(self):
         """
         Mesh the input geometry and export the mesh in the GMF format.
         The file is saved in WIND_MY_STUDY/ATMO_STUDY/MESH/mesh_tetra/
         """
+        self.make_cut()
         tetra = smesh.Mesh(self.cut, "cut:tetra")
         # Define 3D algorithm and hypothesis
         algo3d = tetra.Tetrahedron(smeshBuilder.FULL_NETGEN)
@@ -256,8 +260,8 @@ class Geometry:
         params.SetMinSize(tetra_min_size)
         algo3d.SetFineness(tetra_fineness)
         # Mesh the groups
-        for group in self.groups:
-            tetra.Group(group)
+        # for group in self.groups:
+        #     tetra.Group(group)
         # Compute the mesh
         tetra.Compute()
         # Export the mesh as GMF file in the WIND_ATMO_STUDY/ATMO_STUDY/MESH/mesh_tetra/ folder

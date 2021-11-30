@@ -36,7 +36,7 @@ stream_path = Path(POST_path, "stream")
 mesh_stream_path = Path(POST_path, "mesh_stream")
 velocity_x_path = Path(POST_path, "x_velocity")
 velocity_z_path = Path(POST_path, "z_velocity")
-setup_path = Path(WIND_STUDY_path, "WIND_my_SETUP.xml")
+setup_path = Path(WIND_STUDY_path, "SETUP_my_ROOF.xml")
 
 # Collect parameters
 # Global parameters

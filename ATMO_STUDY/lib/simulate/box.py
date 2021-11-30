@@ -232,7 +232,7 @@ def box():
 
         cs_boxes[:, 0] = x_coordinates - origin[0]
         cs_boxes[:, 1] = y_coordinates - origin[1]
-        cs_boxes[:, 2] = feature.record[18]
+        cs_boxes[:, 2] = feature.record[18]-1 # boundary layers are added by extruding the GROUND towards the bottom
         cs_boxes[:, 3] = u_x
         cs_boxes[:, 4] = u_y
         cs_boxes[:, 6] = v_x

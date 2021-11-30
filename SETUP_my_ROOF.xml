@@ -11,27 +11,16 @@
     </extract>
     <create>
         <parameters min_height="1"
-                    walls_trick_ratio = "0.99"
                     tetra_min_size="1"
                     tetra_fineness="10"/>
     </create>
     <convert>
-        <parameters IO_tolerance="7"
-                    TOP_tolerance="0.5"
-                    GROUND_tolerance="0.05"
-                    ROOF_tolerance="4"
-                    STAR_ROOF_tolerance="4"
-                    WALLS_tolerance="4"
-                    STAR_WALLS_tolerance="4"
-                    hexa_min_level="1"
-                    min_size="0.007"
-                    max_size="0.003"
-                    hexa_local_levels="10"/>
+        <parameters max_size="0.005"
+                    hexa_local_levels="13"/>
     </convert>
     <simulate>
-        <parameters u_ref="1."
-                    init_time_step="5"
-                    iter_num="5000"
+        <parameters init_time_step="5"
+                    iter_num="2000"
                     max_CFL="5"/>
     </simulate>
 </WIND_my_SETUP>

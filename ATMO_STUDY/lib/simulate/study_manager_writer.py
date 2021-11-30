@@ -59,12 +59,10 @@ def add_prepro_case(mesh_name):
     ET.SubElement(case, 'prepro', {'args': '--mesh ' + mesh_name +
                                            ' --param setup.xml' +
                                            " --run-type 'mesh preprocess'" +
-                                           ' --uref ' + u_ref +
                                            ' --iter-num ' + iter_num +
                                            ' --time-step ' + init_time_step +
                                            ' --Lmo  +0.000e00'
                                            ' --z0 0.1'
-                                           ' --teta 000' +
                                            ' --zref 10.'
                                            ' --T0 20.',
                                    'label': 'prepro.py', 'status': 'on'})
@@ -89,7 +87,6 @@ def add_run_case(teta):
                           'status': "on"})
     ET.SubElement(case, 'prepro', {'args': '--mesh mesh_output.csm' +
                                            ' --param setup.xml' +
-                                           ' --uref ' + u_ref +
                                            ' --iter-num ' + iter_num +
                                            ' --time-step ' + init_time_step +
                                            ' --max-Courant ' + max_CFL +

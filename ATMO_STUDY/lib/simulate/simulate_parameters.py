@@ -33,7 +33,7 @@ mesh_tetra_path = Path(MESH_path, "mesh_tetra")
 mesh_hexa_path = Path(MESH_path, "mesh_hexa")
 geometry_path = Path(MESH_path, "geometry")
 shapefile_path = Path(MESH_path, "shapefile")
-setup_path = Path(WIND_STUDY_path, "WIND_my_SETUP.xml")
+setup_path = Path(WIND_STUDY_path, "SETUP_my_ROOF.xml")
 new_cs_prepro_setup_path = Path(DATA_PREPRO_path, "setup.xml")
 new_cs_run_setup_path = Path(DATA_RUN_path, "setup.xml")
 
@@ -47,8 +47,6 @@ computation_mode = root.attrib["computation_mode"]
 # Parameters for the simulate package
 package_simulate = root.find('simulate')
 package_simulate_parameters = package_simulate.find('parameters').attrib
-# Reference velocity
-u_ref = package_simulate_parameters["u_ref"]
 # Time step
 init_time_step = package_simulate_parameters["init_time_step"]
 # Number of iterations

@@ -26,7 +26,7 @@ ATMO_STUDY_path = Path(current_path).parents[1]
 WIND_STUDY_path = Path(current_path).parents[2]
 MESH_path = Path(ATMO_STUDY_path, "MESH")
 # Setup path
-setup_path = Path(WIND_STUDY_path, "WIND_my_SETUP.xml")
+setup_path = Path(WIND_STUDY_path, "SETUP_my_ROOF.xml")
 # QGIS input : topographic data
 path_database = Path(MESH_path, "BDTOPO")
 path_temp_database = Path(path_database, "temp_database")

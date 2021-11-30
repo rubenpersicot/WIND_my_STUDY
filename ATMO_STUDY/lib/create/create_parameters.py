@@ -27,7 +27,7 @@ MESH_path = Path(ATMO_STUDY_path, "MESH")
 mesh_tetra_path = Path(MESH_path, "mesh_tetra")
 geometry_path = Path(MESH_path, "geometry")
 shapefile_path = Path(MESH_path, "shapefile")
-setup_path = Path(WIND_STUDY_path, "WIND_my_SETUP.xml")
+setup_path = Path(WIND_STUDY_path, "SETUP_my_ROOF.xml")
 
 # Collect parameters
 # Global parameters
@@ -45,8 +45,6 @@ package = root.find('create')
 package_parameters = package.find('parameters').attrib
 # Minimum height, buildings whom height is under that threshold are not extracted.
 min_height = float(package_parameters["min_height"])
-# Walls_trick_ratio
-walls_trick_ratio = float(package_parameters["walls_trick_ratio"])
 # Tetra_min_size
 tetra_min_size = float(package_parameters["tetra_min_size"])
 # Tetra_fineness

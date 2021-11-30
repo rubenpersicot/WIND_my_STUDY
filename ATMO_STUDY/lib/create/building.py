@@ -54,9 +54,9 @@ class Building:
         Return an array containing the x-coordinates of exterior points.
     exterior_y:
         Return an array containing the y-coordinates of exterior points.
-    roof_center:
+    roof_center (deprecated) :
         Create and return the top face of the building
-    walls_centers:
+    walls_centers (deprecated) :
         Create and return the lateral faces of the building
    """
 
@@ -82,42 +82,44 @@ class Building:
         """
         return np.array([points[1] for points in self.exterior_points]) - self.origin[1]
 
-    @property
-    def roof_center(self):
-        """
-        Create and return the top face of the building
-        @return: GEOM._objref_GEOM_Object representing the building's roof center
-        """
-        return geompy.MakeVertex(self.centroid[0] - self.origin[0], self.centroid[1] - self.origin[1], self.height)
+    # Deprecated: Boundary groups are now identified by Code_Saturne during the preprocessing step.
+    # @property
+    # def roof_center(self):
+    #     """
+    #     Create and return the top face of the building
+    #     @return: GEOM._objref_GEOM_Object representing the building's roof center
+    #     """
+    #     return geompy.MakeVertex(self.centroid[0] - self.origin[0], self.centroid[1] - self.origin[1], self.height)
 
-    @property
-    def walls_centers(self):
-        """
-        Create and return the lateral faces of the building
-        @return: List of GEOM._objref_GEOM_Object, each element represents the center of one of the walls.
-        """
-        # The x and y coordinates of this point correspond to the coordinates of the middle of the segment lying at
-        # the bottom of the wall.
-        # The z coordinate of this point should be equal to self.height/2. However, by giving such value to SALOME, the
-        # software fails to identify the wall faces properly. When to building are about the same height and are close
-        # from each other SALOME may select twice the same face. Using z = 99 * self.height / 100 enables to circumvent
-        # this issue. The input parameter walls_trick_ratio allows the user to tune its selection.
-        walls_centers = []
-        # Exterior walls 
-        number_of_exterior_points = len(self.exterior_x)
-        for i in range(number_of_exterior_points - 1):
-            walls_centers.append(
-                geompy.MakeVertex((self.exterior_x[i] + self.exterior_x[i + 1]) / 2,
-                                  (self.exterior_y[i] + self.exterior_y[i + 1]) / 2,
-                                  self.height * walls_trick_ratio))
-        # Interior walls
-        if len(self.interior_points) != 0:
-            for hole in self.interior_points:
-                hole_x_coord = [hole_point[0] - self.origin[0] for hole_point in hole]
-                hole_y_coord = [hole_point[1] - self.origin[1] for hole_point in hole]
-                for j in range(len(hole) - 1):
-                    walls_centers.append(
-                        geompy.MakeVertex((hole_x_coord[j] + hole_x_coord[j + 1]) / 2,
-                                          (hole_y_coord[j] + hole_y_coord[j + 1]) / 2,
-                                          99 * self.height / 100))
-        return walls_centers
+    # Deprecated: Boundary groups are now identified by Code_Saturne during the preprocessing step.
+    # @property
+    # def walls_centers(self):
+    #     """
+    #     Create and return the lateral faces of the building
+    #     @return: List of GEOM._objref_GEOM_Object, each element represents the center of one of the walls.
+    #     """
+    #     # The x and y coordinates of this point correspond to the coordinates of the middle of the segment lying at
+    #     # the bottom of the wall.
+    #     # The z coordinate of this point should be equal to self.height/2. However, by giving such value to SALOME, the
+    #     # software fails to identify the wall faces properly. When to building are about the same height and are close
+    #     # from each other SALOME may select twice the same face. Using z = 99 * self.height / 100 enables to circumvent
+    #     # this issue.
+    #     walls_centers = []
+    #     # Exterior walls
+    #     number_of_exterior_points = len(self.exterior_x)
+    #     for i in range(number_of_exterior_points - 1):
+    #         walls_centers.append(
+    #             geompy.MakeVertex((self.exterior_x[i] + self.exterior_x[i + 1]) / 2,
+    #                               (self.exterior_y[i] + self.exterior_y[i + 1]) / 2,
+    #                               self.height * 99/100))
+    #     # Interior walls
+    #     if len(self.interior_points) != 0:
+    #         for hole in self.interior_points:
+    #             hole_x_coord = [hole_point[0] - self.origin[0] for hole_point in hole]
+    #             hole_y_coord = [hole_point[1] - self.origin[1] for hole_point in hole]
+    #             for j in range(len(hole) - 1):
+    #                 walls_centers.append(
+    #                     geompy.MakeVertex((hole_x_coord[j] + hole_x_coord[j + 1]) / 2,
+    #                                       (hole_y_coord[j] + hole_y_coord[j + 1]) / 2,
+    #                                       99 * self.height / 100))
+    #     return walls_centers

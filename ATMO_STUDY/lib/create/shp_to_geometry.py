@@ -49,8 +49,8 @@ def create():
             buildings.append(building)
 
     geometry = Geometry(buildings, name)
-    geometry.create_groups()
-    geometry.exportXAO()
+    # geometry.create_groups()
+    # geometry.exportXAO()
     geometry.meshing()
     salome.sg.updateObjBrowser()
     exit()

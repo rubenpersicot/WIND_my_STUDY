@@ -29,8 +29,6 @@ def tetra_to_hexa_standard():
             subprocess.call(str.split(
                 "./mg-hexa.exe" +
                 " --verbose 0" +
-                # " --min_level " + package_parameters["min_level"] +
-                # " --min_size " + package_parameters["min_size"] + "r" +
                 " --max_size " + package_parameters["max_size"] + "r" +
                 " --in " + str(Path(mesh_tetra_path, mesh_name)) +
                 " --out " + str(Path(mesh_hexa_path, mesh_name)) +
@@ -40,25 +38,6 @@ def tetra_to_hexa_standard():
                 cwd=current_path)
 
 
-def tetra_to_hexa_study():
-    for mesh in mesh_tetra_path.iterdir():
-        mesh_name = mesh.name
-        if mesh_name.endswith(".mesh"):
-            print(mesh_name)
-            mesh = Mesh(mesh_name)
-            key = mesh.get_key()
-            subprocess.call(str.split(
-                "./mg-hexa.exe" +
-                # " --verbose 0"
-                " --min_level " + package_parameters["hexa_min_level"] +
-                " --in " + str(Path(mesh_tetra_path, mesh_name)) +
-                " --out " + str(Path(mesh_hexa_path, mesh_name)) +
-                " --key " + key),
-                cwd=current_path)
-
-
 if __name__ == '__main__':
     if computation_mode == "standard":
         tetra_to_hexa_standard()
-    elif computation_mode == "study":
-        tetra_to_hexa_study()
