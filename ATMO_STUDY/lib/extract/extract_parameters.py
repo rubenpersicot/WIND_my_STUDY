@@ -33,6 +33,7 @@ path_temp_database = Path(path_database, "temp_database")
 path_rugosity = Path(MESH_path, "rugosity")
 # QGIS output : shapefile files
 path_qgis_output = Path(MESH_path, "shapefile")
+path_data_run = Path(ATMO_STUDY_path, "CASE_RUN/DATA")
 # QGIS installation
 qgis_prefix_path = "/usr"
 qgis_plugins_path = qgis_prefix_path + "/share/qgis/python/plugins/"

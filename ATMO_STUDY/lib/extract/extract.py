@@ -19,7 +19,7 @@ from extract_tools import *
 
 def extract():
     # Extract database
-    extract_data_base()
+    # extract_data_base()
 
     # Gather topographic data and create a dictionary of layers
     layer_dict = topographic_dict()

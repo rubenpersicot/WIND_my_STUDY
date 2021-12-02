@@ -149,6 +149,10 @@ def centroid_XY_coordinates():
         building = feature.shape.__geo_interface__
         shp_geom = shape(building)
         if shp_geom.type == 'Point':
+            file = open(os.path.join(path_data_run, "centroid.txt"), "w")
+            file.write("x_0 = " + str(shp_geom.x) + "\n")
+            file.write("y_0 = " + str(shp_geom.y) + "\n")
+            file.close()
             return np.array([shp_geom.x, shp_geom.y])
         else:
             return "Error: the shapefile describing the centroid of the domain is invalid"
@@ -236,13 +240,16 @@ def rasterize():
         x_min, y_min, x_max, y_max = re.split(',|:', extent_string)
 
     # Call of Qgis algorithm
+    # Caution: If you happen to work with a new shapefile containing data relative to the
+    # rugosity (i.e a new rugosity.shp), you need to manualy create a new feature "CODE_CLC" by converting the
+    # rugosity, which is a string, to an integer
     Processing.initialize()
     processing.run("gdal:rasterize",
                    {'INPUT': os.path.join(path_qgis_output, "rugosity.shp"),
                     'FIELD': 'CODE_CLC', 'BURN': 0, 'UNITS': 0, 'WIDTH': 1000, 'HEIGHT': 1000,
                     'EXTENT': "{},{},{},{} [EPSG:2154]".format(x_min, x_max, y_min, y_max),
                     'NODATA': 0, 'OPTIONS': '', 'DATA_TYPE': 5, 'INIT': None, 'INVERT': False, 'EXTRA': '',
-                    'OUTPUT': os.path.join(path_qgis_output, "rugosity.tif")})
+                    'OUTPUT': os.path.join(path_data_run, "rugosity.tif")})
 
 # Deprecated: star buildings are not identified anymore.
 # def get_star_ids(file="star_buildings.shp"):
