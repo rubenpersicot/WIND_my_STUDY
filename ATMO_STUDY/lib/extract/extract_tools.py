@@ -16,14 +16,17 @@ __status__ = "Production"
 
 import csv
 import os
-import processing
+import re
 import subprocess
 import sys
 
-from qgis.analysis import QgsNativeAlgorithms
-from qgis.core import QgsApplication, QgsVectorLayer, QgsCoordinateReferenceSystem
 import shapefile
 from shapely.geometry import shape
+
+import processing
+from processing.core.Processing import Processing
+from qgis.analysis import QgsNativeAlgorithms
+from qgis.core import QgsApplication, QgsVectorLayer, QgsCoordinateReferenceSystem
 
 from extract_parameters import *
 
@@ -151,7 +154,7 @@ def centroid_XY_coordinates():
             return "Error: the shapefile describing the centroid of the domain is invalid"
 
 
-def compute_study_radius():
+def qgis_radius():
     """
     Compute and return the study radius
     This value is computed so that every star building studied gets selected by the function create_buffer().
@@ -179,22 +182,21 @@ def compute_study_radius():
     return max(distances) + extra_buffer_length
 
 
-def create_buffer():
+def create_buffer(name, radius):
     """
     Create a buffer shapefile which center corresponds to the study centroid. It's radius is computed by
     using the function compute_study_radius()
     """
-    study_radius = compute_study_radius()
-    path_buffer = os.path.join(path_qgis_output, "buffer.shp")
+    path_buffer = os.path.join(path_qgis_output, "{}.shp".format(name))
     processing.run("native:buffer",
                    {'INPUT': os.path.join(path_qgis_output, 'centroid_coordinates.shp'),
-                    'DISTANCE': float(study_radius), 'SEGMENTS': 20, 'END_CAP_STYLE': 0, 'JOIN_STYLE': 0,
+                    'DISTANCE': float(radius), 'SEGMENTS': 20, 'END_CAP_STYLE': 0, 'JOIN_STYLE': 0,
                     'MITER_LIMIT': 2,
                     'DISSOLVE': False,
                     'OUTPUT': path_buffer})
 
 
-def extract_from_BATI(layer_dict, intersect_layer, output_layer):
+def extract_intersection(layer_dict, input_layer, intersect_layer, output_layer):
     """
     Extract features from BATIMENT.shp which intersect with "intersect_layer", create a new layer with these
     features and save it as a shapefile.
@@ -207,20 +209,42 @@ def extract_from_BATI(layer_dict, intersect_layer, output_layer):
     @param output_layer: str
         path to output layer
     """
-    BATI_layer = QgsVectorLayer(os.path.join(path_data_topo, "BATI/BATIMENT.shp"),
-                                "", "ogr")
+    working_layer = QgsVectorLayer(input_layer,
+                                   "", "ogr")
     processing.run("native:selectbylocation",
-                   {'INPUT': BATI_layer,
+                   {'INPUT': working_layer,
                     'PREDICATE': [0],
                     'INTERSECT': os.path.join(path_qgis_output, intersect_layer + ".shp"),
                     'METHOD': 1})
-    BATI_layer.selectedFeatures()
+    working_layer.selectedFeatures()
     layer_dict["bats"][2].selectedFeatures()
     processing.run("native:saveselectedfeatures",
-                   {'INPUT': BATI_layer,
+                   {'INPUT': working_layer,
                     'OUTPUT': os.path.join(path_qgis_output, output_layer + ".shp")})
 
 
+def rasterize():
+    """
+    Convert a shapefile (rugosity.shp) to a tif file.
+    """
+    # In order to perform this conversion, qgis needs a bounding box of the object to rasterize. This bounding box,
+    # which is a square, is represented by four values (x_min, x_max, y_min, y_max).
+    layer = QgsVectorLayer(os.path.join(path_qgis_output, "rugosity_buffer.shp"), "", "ogr")
+    iter = layer.getFeatures()
+    for feature in iter:
+        extent_string = feature.geometry().boundingBox().toString()
+        x_min, y_min, x_max, y_max = re.split(',|:', extent_string)
+
+    # Call of Qgis algorithm
+    Processing.initialize()
+    processing.run("gdal:rasterize",
+                   {'INPUT': os.path.join(path_qgis_output, "rugosity.shp"),
+                    'FIELD': 'CODE_CLC', 'BURN': 0, 'UNITS': 0, 'WIDTH': 1000, 'HEIGHT': 1000,
+                    'EXTENT': "{},{},{},{} [EPSG:2154]".format(x_min, x_max, y_min, y_max),
+                    'NODATA': 0, 'OPTIONS': '', 'DATA_TYPE': 5, 'INIT': None, 'INVERT': False, 'EXTRA': '',
+                    'OUTPUT': os.path.join(path_qgis_output, "rugosity.tif")})
+
+# Deprecated: star buildings are not identified anymore.
 # def get_star_ids(file="star_buildings.shp"):
 #     """
 #     Open a shapefile and return a list containing the ids of each building represented in the file.

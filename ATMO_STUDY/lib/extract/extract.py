@@ -33,13 +33,30 @@ def extract():
     shapefile_from_coordinates(centroid_coordinates, "centroid_coordinates")
 
     # Create buffer
-    create_buffer()
+    radius = qgis_radius()
+    create_buffer("buildings_buffer", radius)
+    create_buffer("rugosity_buffer", 5 * radius)
 
     # Recover study buildings
-    extract_from_BATI(layer_dict, "buffer", "study_buildings")
+    extract_intersection(layer_dict,
+                         os.path.join(path_data_topo, "BATI/BATIMENT.shp"),
+                         "buildings_buffer",
+                         "study_buildings")
 
     # Recover star buildings
-    extract_from_BATI(layer_dict, "star_coordinates", "star_buildings")
+    extract_intersection(layer_dict,
+                         os.path.join(path_data_topo, "BATI/BATIMENT.shp"),
+                         "star_coordinates",
+                         "star_buildings")
+
+    # Recover local rugosity
+    extract_intersection(layer_dict,
+                         os.path.join(path_rugosity, "CLC18_FR.shp"),
+                         "rugosity_buffer",
+                         "rugosity")
+
+    # Conversion from shapefile to tiff
+    rasterize()
 
 
 if __name__ == "__main__":

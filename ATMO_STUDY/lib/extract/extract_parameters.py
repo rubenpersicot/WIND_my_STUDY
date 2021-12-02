@@ -30,6 +30,7 @@ setup_path = Path(WIND_STUDY_path, "SETUP_my_ROOF.xml")
 # QGIS input : topographic data
 path_database = Path(MESH_path, "BDTOPO")
 path_temp_database = Path(path_database, "temp_database")
+path_rugosity = Path(MESH_path, "rugosity")
 # QGIS output : shapefile files
 path_qgis_output = Path(MESH_path, "shapefile")
 # QGIS installation
