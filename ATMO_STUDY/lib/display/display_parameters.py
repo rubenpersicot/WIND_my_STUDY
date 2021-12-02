@@ -62,9 +62,9 @@ WmR_light_blue = np.array((0, 148, 192)) / 256
 WmR_medium_blue = np.array((0, 167, 211)) / 256
 WmR_dark_blue = np.array((37, 89, 165)) / 256
 WmR_dark_grey = np.array((78, 91, 92)) / 256
-# WmR_light_grey = np.array((164, 164, 164)) / 256
 WmR_light_grey = np.array((218, 223, 224)) / 256
 WmR_light_grey_2 = np.array((108, 213, 214)) / 256
+
 
 def set_background_color():
     colorPalette = GetSettingsProxy('ColorPalette')
@@ -105,22 +105,22 @@ def set_color_bar(velocityLUT, renderView1):
     # Apply a preset using its name. Note this may not work as expected when presets have duplicate names.
     # velocityLUT.ApplyPreset('Jet', True)
     velocityLUT.RGBPoints = [0, 0.09196462898885047, 0.5776239907727797, 0.3041138023836986,
-                            1, 0.3415609381007307, 0.712725874663591, 0.3736255286428297,
-                            2, 0.5771626297577857, 0.8186851211072665, 0.40761245674740487,
-                            3, 0.7803921568627452, 0.906805074971165, 0.4994232987312573,
-                            4, 0.9327950788158401, 0.9717031910803537, 0.6570549788542869,
-                            5, 0.9982314494425221, 0.9451749327181853, 0.6570549788542868,
-                            6, 0.9946943483275663, 0.8092272202998847, 0.48696655132641287,
-                            7, 0.9817762399077278, 0.6073817762399077, 0.34579008073817763,
-                            8, 0.9345636293733179, 0.38054594386774315, 0.24121491733948483,
-                            9, 0.8239138792772011, 0.16978085351787775, 0.15255670895809306]
+                             1, 0.3415609381007307, 0.712725874663591, 0.3736255286428297,
+                             2, 0.5771626297577857, 0.8186851211072665, 0.40761245674740487,
+                             3, 0.7803921568627452, 0.906805074971165, 0.4994232987312573,
+                             4, 0.9327950788158401, 0.9717031910803537, 0.6570549788542869,
+                             5, 0.9982314494425221, 0.9451749327181853, 0.6570549788542868,
+                             6, 0.9946943483275663, 0.8092272202998847, 0.48696655132641287,
+                             7, 0.9817762399077278, 0.6073817762399077, 0.34579008073817763,
+                             8, 0.9345636293733179, 0.38054594386774315, 0.24121491733948483,
+                             9, 0.8239138792772011, 0.16978085351787775, 0.15255670895809306]
 
 
-focal_point = [0, 0, 0]
+# Dictionary to match boundary groups with their index in Paraview
+groups_to_index = {"GROUND": 1, "GROUND_DISTRICT": 2, "IO": 3, "TOP": 4, "no_group": 5}
 
-groups_to_index = {"GROUND": 1, "GROUND_DISTRICT": 2, "IO": 3, "ROOF": 4, "STAR_ROOF": 5, "STAR_WALLS": 6, "TOP": 7,
-                   "WALLS": 8, "no_groups": 9}
 
+# Functions to set the camera for each view
 def top_view_1():
     camera2 = GetActiveCamera()
     camera2.SetFocalPoint(0, 0, 0)
@@ -186,6 +186,14 @@ def flat_view_4():
 
 
 def paparazzi(path, render_view, top_bool=True, flat_bool=True):
+    """
+    Take a lots of screenshot, just like a paparazzi
+
+    @param path: Path to folder in which to save screenshots
+    @param render_view: Paraview's current render view
+    @param top_bool: Boolean, indicates whether or not to save views taken from the top
+    @param flat_bool: Boolean, indicates whether or not to save views taken from a lower point of view
+    """
     if top_bool:
         top_view_1()
         SaveScreenshot(str(Path(path, "top_view_1.png")), render_view,
@@ -215,10 +223,13 @@ def paparazzi(path, render_view, top_bool=True, flat_bool=True):
 
 
 def add_stream(render_view):
+    """
+    Add streams on a given render view
+    """
     # create a new 'EnSight Reader'
     rESULTS_FLUID_DOMAINcase = EnSightReader(registrationName='RESULTS_FLUID_DOMAIN.case',
                                              CaseFileName='/home/wind/code/WIND_my_STUDY/RUN_ATMO_STUDY/ATMO_STUDY'
-                                                          '/CASE_RUN/RESU/'+ study_name +
+                                                          '/CASE_RUN/RESU/' + study_name +
                                                           '_theta_000/postprocessing/RESULTS_FLUID_DOMAIN.case')
     rESULTS_FLUID_DOMAINcase.CellArrays = ['mpi_rank_id', 'volume_zone_id', 'Velocity', 'Pressure', 'k', 'epsilon',
                                            'Density', 'TurbVisc', 'CourantNb', 'FourierNb', 'total_pressure',
@@ -376,5 +387,3 @@ def add_stream(render_view):
 
     # layout/tab size in pixels
     layout1.SetSize(image_size, image_size)
-
-
