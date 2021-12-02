@@ -5,7 +5,7 @@
 Module allowing to write all options relative to a computation in the file study_manager_config.xml
 """
 
-from simulate_parameters import *
+from prepare_parameters import *
 
 # Authorship information
 __author__ = "Ruben Persicot"
@@ -16,27 +16,6 @@ __maintainer__ = "Ruben Persicot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 __all__ = "add_case"
-
-
-# Management of the indentation
-def indent(elem, level=0):
-    """
-    Indent the file study_manager_config.xml
-    Reference: https://stackoverflow.com/questions/749796/pretty-printing-xml-in-python
-    """
-    i = "\n" + level * "  "
-    if len(elem):
-        if not elem.text or not elem.text.strip():
-            elem.text = i + "  "
-        if not elem.tail or not elem.tail.strip():
-            elem.tail = i
-        for elem in elem:
-            indent(elem, level + 1)
-        if not elem.tail or not elem.tail.strip():
-            elem.tail = i
-    else:
-        if level and (not elem.tail or not elem.tail.strip()):
-            elem.tail = i
 
 
 def add_prepro_case(mesh_name):
@@ -83,7 +62,8 @@ def add_run_case(teta):
     indent(root)
     study = root.find('study')
     case = ET.SubElement(study, 'case',
-                         {'compute': "on", 'label': 'CASE_RUN', 'post': "off", 'run_id': name + "_theta_" + format(teta, "03d"),
+                         {'compute': "on", 'label': 'CASE_RUN', 'post': "off",
+                          'run_id': name + "_theta_" + format(teta, "03d"),
                           'status': "on"})
     ET.SubElement(case, 'prepro', {'args': '--mesh mesh_output.csm' +
                                            ' --param setup.xml' +

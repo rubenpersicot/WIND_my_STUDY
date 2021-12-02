@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 
 """
-This module enables to place virtual Wind Boxes on the roof of star buildings in order to later monitor wind speed at
-these specific points.
+This module enables to prepare the setup.xml. It places virtual Wind Boxes on the roof of star buildings
+in order to later monitor wind speed at these specific points.
 """
 
 # Authorship information
@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import shapefile
 from shapely.geometry import shape, LineString, Point
 
-from simulate_parameters import *
+from prepare_parameters import *
 
 
 def create_cs_setup():
@@ -106,26 +106,6 @@ def boxes_display(x_coordinates, y_coordinates, v_x, v_y, star_building_number):
         # plt.show()
 
 
-def indent(elem, level=0):
-    """
-    Function to indent an xml file.
-    Reference : https://stackoverflow.com/questions/749796/pretty-printing-xml-in-python
-    """
-    i = "\n" + level * "  "
-    if len(elem):
-        if not elem.text or not elem.text.strip():
-            elem.text = i + "  "
-        if not elem.tail or not elem.tail.strip():
-            elem.tail = i
-        for elem in elem:
-            indent(elem, level + 1)
-        if not elem.tail or not elem.tail.strip():
-            elem.tail = i
-    else:
-        if level and (not elem.tail or not elem.tail.strip()):
-            elem.tail = i
-
-
 def boxes_to_setup(star_building_number, cs_boxes, starting_id):
     """
     Fill the setup.xml with volume zones representing Wind Boxes.
@@ -142,7 +122,7 @@ def boxes_to_setup(star_building_number, cs_boxes, starting_id):
     volumic_conditions = solution_domain.find("volumic_conditions")
     for id, cs_box in enumerate(cs_boxes):
         zone = ET.SubElement(volumic_conditions, "zone",
-                             {"label": "Probe_Star_building_" + str(star_building_number) + "_" + str(id+1),
+                             {"label": "Probe_Star_building_" + str(star_building_number) + "_" + str(id + 1),
                               "id": str(starting_id + id + 2),
                               "initialization": "off",
                               "head_losses": "off",
@@ -170,7 +150,7 @@ def boxes_to_setup(star_building_number, cs_boxes, starting_id):
         cs_tree.write(str(new_cs_run_setup_path))
 
 
-def box():
+def prepare_setup():
     """
     Create a new setup.xml
     Compute the position of wind boxes around the roof of star buidlings
@@ -232,7 +212,7 @@ def box():
 
         cs_boxes[:, 0] = x_coordinates - origin[0]
         cs_boxes[:, 1] = y_coordinates - origin[1]
-        cs_boxes[:, 2] = feature.record[18]-1 # boundary layers are added by extruding the GROUND towards the bottom
+        cs_boxes[:, 2] = feature.record[18] - 1  # boundary layers are added by extruding the GROUND towards the bottom
         cs_boxes[:, 3] = u_x
         cs_boxes[:, 4] = u_y
         cs_boxes[:, 6] = v_x
@@ -248,4 +228,4 @@ def box():
 
 
 if __name__ == "__main__":
-    box()
+    prepare_setup()

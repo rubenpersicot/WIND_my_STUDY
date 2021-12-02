@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """
-This module gathers the required parameters to perform the simulation step.
+This module gathers the required parameters to prepare the simulation step.
 """
 
 # Authorship information
@@ -44,13 +44,33 @@ root = tree.getroot()
 name = root.attrib["name"]
 computation_mode = root.attrib["computation_mode"]
 
-# Parameters for the simulate package
-package_simulate = root.find('simulate')
-package_simulate_parameters = package_simulate.find('parameters').attrib
+# Parameters for the prepare package
+package_prepare = root.find('prepare')
+package_prepare_parameters = package_prepare.find('parameters').attrib
 # Time step
-init_time_step = package_simulate_parameters["init_time_step"]
+init_time_step = package_prepare_parameters["init_time_step"]
 # Number of iterations
-iter_num = package_simulate_parameters["iter_num"]
+iter_num = package_prepare_parameters["iter_num"]
 # Max CFL Number
-max_CFL = package_simulate_parameters["max_CFL"]
+max_CFL = package_prepare_parameters["max_CFL"]
 
+
+# Management of the indentation
+def indent(elem, level=0):
+    """
+    Indent the file study_manager_config.xml
+    Reference: https://stackoverflow.com/questions/749796/pretty-printing-xml-in-python
+    """
+    i = "\n" + level * "  "
+    if len(elem):
+        if not elem.text or not elem.text.strip():
+            elem.text = i + "  "
+        if not elem.tail or not elem.tail.strip():
+            elem.tail = i
+        for elem in elem:
+            indent(elem, level + 1)
+        if not elem.tail or not elem.tail.strip():
+            elem.tail = i
+    else:
+        if level and (not elem.tail or not elem.tail.strip()):
+            elem.tail = i

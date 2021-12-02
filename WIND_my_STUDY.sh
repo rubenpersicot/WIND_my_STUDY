@@ -28,10 +28,10 @@ echo "> $dash_line Conversion of GMF format into MED format $dash_line"
 $salome mesh_to_med.py
 echo "> $dash_line End of conversion of GMF format into MED format $dash_line ${NEWLINE}"
 
-echo "> $dash_line Pre processing operations $dash_line"
-cd ../simulate || exit
-python3 simulate.py
-echo "> $dash_line End of pre-simulation process $dash_line ${NEWLINE}"
+echo "> $dash_line Preparing computations $dash_line"
+cd ../prepare || exit
+python3 prepare.py
+echo "> $dash_line End of preparations $dash_line ${NEWLINE}"
 
 echo "> $dash_line Simulation of atmospheric flows $dash_line"
 cd ../../ || exit
