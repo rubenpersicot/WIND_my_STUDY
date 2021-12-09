@@ -1,4 +1,10 @@
 \section{Architecture}
+\begin{figure}[h!]
+\centering
+\includegraphics[scale=0.8]{./images/architecture.pdf}
+\caption{Architecture du logiciel}
+\label{architecture}
+\end{figure}
 \subsection{Le dossier WIND my STUDY}
 \begin{itemize}
 \item ATMO$\_$STUDY: Principal domaine de travail, le lecteur est invité à se référer à \ref{atmostudy} pour une description plus détaillée.
@@ -7,12 +13,13 @@
 \item Doc: Dossier contenant la documentation globale du logiciel. 
 \item RUN$\_$ATMO$\_$STUDY*: Dossiers contenant les résultats des simulations lancées depuis le dossier ATMO$\_$STUDY.
 \item README.md: Documentation GitHub.
-\item WIND$\_$my$\_$SETUP.xml: Fichier utilisateur.
+\item SETUP$\_$my$\_$ROOF.xml: Fichier utilisateur.
 \item WIND$\_$my$\_$STUDY.sh: Executable.
 \end{itemize}
 \subsection{Le dossier ATMO$\_$STUDY}
 \begin{itemize}
-\item CASE$\_$CONFIG: Dossier Code$\_$Saturne.
+\item CASE$\_$PREPRO: Cas Code$\_$Saturne consacré à l'étape de preprocessing.
+\item CASE$\_$RUN: Cas Code$\_$Saturne consacré à l'étape de calcul.
 \item lib: Librairies Python.
 \item MESH: Dossiers contenant l'ensemble des fichiers nécessaires à la réalisation du maillage. 
 \item POST: Dossier contenant certain résultats des simulations

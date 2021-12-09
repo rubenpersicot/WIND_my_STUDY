@@ -1,6 +1,6 @@
 \section{Utilisation}
 L'objet de cette section est de présenter un exemple d'utilisation de \textit{WIND my STUDY}.
-\subsection{Utilisation du fichier utilisateur.}
+\subsection{Présentation du fichier utilisateur.}
 \subsubsection{Paramètres généraux.}
 \begin{itemize}
 \item \textbf{name}: Nom de l'étude. \\
@@ -16,55 +16,147 @@ L'objet de cette section est de présenter un exemple d'utilisation de \textit{W
 {\color{WMR_blue} 93 }
 
 \item \textbf{coordinates}: Coordonnées du (des) bâtiment(s) d'intérêt(s). Si plusieurs bâtiments sont étudiés, leurs coordonnées doivent être séparées par un point-virgule. \\ {\color{WMR_blue} 48.66337391555877, 2.360388604421334; 48.66319358926631, 2.36105011073327}
-\item \textbf{extra$\_$buffer$\_$length}: Si un seul bâtiment est étudié, cette valeur est égale à la distance entre le barycentre du bâtiment et l'extrémité du cercle de l'étude. Si plusieurs bâtiments sont étudiés, cette valeur est égale à la distance le cercle contenant les tous les bâtiments de l'étude et le cercle de l'étude. Cette grandeur s'exprime en mètres. \\
+\item \textbf{qgis$\_$radius}: Si un seul bâtiment est étudié, cette valeur est égale à la distance entre le barycentre du bâtiment et l'extrémité du cercle de l'étude. Si plusieurs bâtiments sont étudiés, cette valeur est égale à la distance le cercle contenant les tous les bâtiments de l'étude et le cercle de l'étude. Cette grandeur s'exprime en mètres. \\
 {\color{WMR_blue} 100}
 \end{itemize}
 \subsubsection{Paramètres du paquet \textit{create}}
 \begin{itemize}
 \item \textbf{min$\_$height}: Le logiciel ignore les bâtiments dont la hauteur est inférieure à cette valeur, celle-ci s'exprime en mètres. \\
-{\color{WMR_blue} 1} 
-\item \textbf{walls$\_$trick$\_$ratio}: 
-\item \textbf{tetra$\_$min$\_$size}: Paramètre de raffinement du maillage tétraédrique.
-\item \textbf{tetra$\_$fineness}: Paramètre de raffinement du maillage tétraédrique.
 \end{itemize}
 \subsubsection{Paramètres du paquet \textit{convert}}
 \begin{itemize}
-\item \textbf{IO$\_$tolerance }:
-\item \textbf{"group"$\_$tolerance}:
-\item \textbf{hexa$\_$min$\_$level}: Paramètre de raffinement du maillage hexaédrique. \\
+\item \textbf{max$\_$size}: Paramètre de raffinement du maillage hexaédrique. \\
 {\color{WMR_blue} 1}
 \item \textbf{hexa$\_$local$\_$levels}: Paramètre de raffinement du maillage hexaédrique sur les bâtiments d'intérêt.
 \end{itemize}
 \subsubsection{Paramètres du paquet \textit{simulate}}
+\begin{itemize}
+\item \textbf{init$\_$time$\_$step}: Paramètre de raffinement du maillage hexaédrique sur les bâtiments d'intérêt.\\
+{\color{WMR_blue} 1}
+\item \textbf{iter$\_$num}: Paramètre de raffinement du maillage hexaédrique sur les bâtiments d'intérêt.\\
+{\color{WMR_blue} 1}\\
+\item \textbf{max$\_$CFL}: Paramètre de raffinement du maillage hexaédrique sur les bâtiments d'intérêt.\\
+{\color{WMR_blue} 1}
+\end{itemize}
+
 \subsection{Exécution du logiciel.}
-\subsubsection{Exécution complète}
-Il est possible de réaliser l'ensemble des étapes présentées en \ref{flow} à l'aide d'une seule commande. Il suffit de se placer dans le dossier WIND$\_$my$\_$STUDY et de lancer la commande suivante:
+L'objet de cette partie est d'établir une présentation générale des opérations réalisées par le logiciel. Notons cependant qu'il ne s'agit pas d'une description exhaustive. Afin d'avoir une compréhension précise d'un paquet, le lecteur est invité à se référer à sa documentation.\\
 
-\begin{lstlisting}[language=bash,caption={Commande pour l'exécution complète du logiciel WIND my STUDY}]
+Le fichier WIND$\_$my$\_$STUDY.sh est un fichier permettant d'automatiser l'appel à des lignes de commandes. Exécuter ce fichier revient à exécuter les lignes de commandes qu'il contient.Pour ce faire, il suffit de se placer dans le dossier WIND$\_$my$\_$STUDY et de lancer la commande suivante:
+\begin{lstlisting}[numbers=none]
 ./WIND_my_STUDY.sh
 \end{lstlisting}
+\\
+Détaillons pas à pas les lignes de code de ce fichier ainsi que les actions correspondantes.
 
-\subsubsection{Exécution étape par étape}
-\begin{lstlisting}[language=bash,caption={Commandes pour l'exécution pas à pas du logiciel WIND my STUDY}]
-cd extract
+\begin{lstlisting}[name=exec]
+#!/usr/bin/bash
+salome="/home/wind/SALOME/SALOME-9.6.0-DB10-SRC/salome"
+code_saturne="/home/wind/Code_Saturne/7.0.2-catalyst/bin/code_saturne"
+
+NEWLINE=$'\n'
+equal_line="========================"
+dash_line="-----"
+\end{lstlisting}
+Les premières lignes sont consacrées à la définition d'alias (lignes 2 et 3) ainsi qu'à la définition de chaînes de caractères ayant pour but de faciliter l'expérience utilisateur (lignes 5 à 7).
+
+\begin{lstlisting}[name=exec]
+echo "$equal_line WIND_my_STUDY $equal_line ${NEWLINE}"
+cd ATMO_STUDY/lib || exit
+echo "> $dash_line Extraction of the geometry $dash_line"
+cd extract || exit
 python3 extract.py
-...
-cd ../create
-salome shp_to_geometry.py
-...
-cd ../convert
-python3 tetra_to_hexa.py
-...
-salome mesh_to_med.py
-...
-cd ../simulate
-python3 probe.py
-...
-cd ../../../
-./WIND_my_STUDY.sh
+echo "> $dash_line End of extraction $dash_line ${NEWLINE}"
 \end{lstlisting}
-\subsection{Gestion d'erreur}
-L'objet de cette sous-section est de présenter les erreurs qui sont les plus susceptibles de se produire lors de l'utilisation de \textit{WIND my STUDY} ainsi que les démarches à mettre en oeuvre afin de résoudre ces problèmes.
-\subsubsection{MeshGems ne parvient pas à réaliser la conversion}
-\subsubsection{Code Saturne ne parvient pas à lancer de simulation}
-\subsubsection{L'étape de préprocess dans Code Saturne est anormalement longue}
+La première étape est réalisée par le paquet \textit{extract} et consiste à extraire la géométrie de la zone d'intérêt. \\
+Lors de son exécution, le script \textit{extract.py} "unzip" depuis le dossier \textit{BDTOPO}, la base de données correspondant au département dans lequel se situe le bâtiment d'intérêt. \\
+A l'aide du logiciel \textit{Qgis}, ce script extrait l'empreinte au sol des bâtiments ainsi que leur hauteur. Ces informations sont stockées dans des fichiers shapefile d'extension ".shp" eux mêmes placés dans le dossier \textit{shapefile}.  \\
+Le script \textit{extract.py} extrait également la rugosité du sol de la zone étudiée à partir d'un fichier situé dans le dossier \textit{rugosity.} Il sauvergarde cette information dans un fichier de format ".tif" placé dans le dossier \textit{CASE$\_$RUN/SRC}. 
+
+\begin{lstlisting}[name=exec]
+echo "> $dash_line Reconstruction of the geometry and meshing $dash_line"
+cd ../create || exit
+$salome shp_to_geometry.py
+echo "> $dash_line End of reconstruction $dash_line ${NEWLINE}"
+\end{lstlisting}
+La deuxième étape est pris en charge par le paquet \textit{create} et consiste à reconstruire en 3D le quartier dont on a précédemment extrait la géométrie.\\
+Le script \textit{shp$\_$to$\_$geometry} executé par \textit{Salome}, permet de reconstruire les bâtiments du quartier à partir de leur empreinte au sol et de leur hauteur, informations qui sont stockées dans les fichiers shapefile du dossier du même nom. \\
+Afin de simuler l'écoulement du vent dans le quartier créé, il faut également construire ce domaine fluide. Celui-ci résulte d'une opération booléenne entre un cylindre et le quartier 3D. \\
+Ce domaine fluide est ensuite maillé à l'aide du mailleur intégré à \textit{Salome}. Le maillage tétraédrique résultant est stocké dans le dossier \textit{mesh$\_$tetra}.
+
+
+\begin{lstlisting}[name=exec]
+echo "> $dash_line Conversion of tetrahedral mesh into hexaedral mesh
+ $dash_line"
+cd ../convert || exit
+python3 tetra_to_hexa.py
+echo "> $dash_line End of conversion of tetrahedral mesh into hexaedral mesh $dash_line ${NEWLINE}"
+\end{lstlisting}
+L'étape suivante consiste à convertir le maillage tétraédrique en maillage hexaédrique, plus adapté aux simulations atmosphériques en milieu urbain. Le script \textit{tetra$\_$to$\_$hexa.py} du paquet \textit{convert} fait appel au logiciel \textit{MeshGem Hexa} développé par \textit{MeshGems}. Ce nouveau maillage est placé dans le dossier \textit{mesh$\_$hexa}.
+
+\begin{lstlisting}[name=exec]
+echo "> $dash_line Conversion of GMF format into MED format $dash_line"
+$salome mesh_to_med.py
+echo "> $dash_line End of conversion of GMF format into MED format $dash_line ${NEWLINE}"
+\end{lstlisting}
+Le paquet \textit{convert} réalise une autre conversion grâce au script \textit{mesh$\_$to$\_$med.py}. Executé par \textit{Salome} il permet de transformer le maillage au format ".mesh" au format ".med" lisible par \textit{Code Saturne}.
+
+
+\begin{lstlisting}[name=exec]
+echo "> $dash_line Preparing computations $dash_line"
+cd ../prepare || exit
+python3 prepare.py
+echo "> $dash_line End of preparations $dash_line ${NEWLINE}"
+\end{lstlisting}
+Comme son nom l'indique le paquet \textit{prepare}, consiste à préparer les simulations qui seront effectuées par \textit{Code Saturne}.\\
+Le script \textit{prepare.py} modifie le fichier \textit{study$\_$manager$\_$config.xml} situé dans le dossier \textit{ATMO$\_$STUDY}. Il s'agit d'un fichier lu par \textit{Code Saturne} et qui permet de paramétrer les simulations. \\
+Le script \textit{prepare.py} automatise également le placement de zones volumiques, représentant des \textit{Wind Box}, autour du toit du bâtiment d'intérêt. Présentant un volume égal à celui des modules, ces zones font office de sonde. Au cour des simulations, la vitesse relevée pour chaque \textit{Wind Box} est écrite dans un fichier au format ".dat" situé dans le dossier \textit{CASE$\_$RUN/RESU/name$\_$theta$\_$XXX}. Rapellons que \textit{name} est le nom de l'étude et \textit{XXX} désigne l'angle d'incidence du vent la simulation réalisée. 
+
+\begin{lstlisting}[name=exec]
+echo "> $dash_line Simulation of atmospheric flows $dash_line"
+cd ../../ || exit
+ls
+$code_saturne studymanager -f study_manager_config.xml -r
+echo "> $dash_line End of simulations $dash_line ${NEWLINE} ${NEWLINE}"
+\end{lstlisting}
+La ligne 33 indique à \textit{Code Saturne} d'effectuer les simulations écrites dans le fichier \textit{study$\_$manager$\_$config.xml}.\\
+Lors de son exécution, cette ligne de commande copie l'intégralité du dossier \textit{ATMO$\_$STUDY} dans le dossier \textit{RUN$\_$ATMO$\_$STUDY}.\\
+Une simulation est caractérisée par l'angle d'incidence du vent. En règle général ce sont dix-huit simulations (chacune correspondant à un angle entre 0 degrés et 340 degrés avec un pas de 20 degrés) qui sont réalisées. Notons qu'avant chaque série de simulations, le maillage subi une étape dite de "preprocessing" au cour de laquelle il est modifié (voir ).
+
+\begin{lstlisting}[name=exec]
+echo "> $dash_line Post processing operations $dash_line"
+cd lib/display
+python3 display.py
+\end{lstlisting}
+Lorsque les simulations sont terminées, le script \textit{display.py} automatise la création de visuels à partir du logiciel \textit{Paraview}. Ces images sont placées dans le dossier \textit{POST} du dossier \textit{RUN$\_$ATMO$\_$STUDY}.
+
+\begin{lstlisting}[name=exec]
+cd ../../../ || exit
+echo "Do you want to save results ? (y/n) "
+read answer_results
+if [ "$answer_results" != "${answer_results#[Yy]}" ] ;then
+ now=$(date +"%m_%d_%Y_%H_%M_%S")
+ new_RUN_ATMO_STUDY="RUN_ATMO_STUDY_$now"
+ mv RUN_ATMO_STUDY $new_RUN_ATMO_STUDY
+ echo "Results folder has been renamed ${NEWLINE}"
+else
+  rm -rf RUN_ATMO_STUDY
+  echo "Results deleted ${NEWLINE}"
+fi
+cd ATMO_STUDY/lib || exit
+echo "Do you wish to clean working directories ? (y/n) "
+read answer_clean
+if [ "$answer_clean" != "${answer_clean#[Yy]}" ] ;then
+ echo "Working directories cleaned ${NEWLINE}"
+ python3 clean.py
+else
+ echo "Working directories did not get cleaned ${NEWLINE}"
+fi
+
+echo "$equal_line WIND_my_STUDY $equal_line ${NEWLINE}"
+\end{lstlisting}
+Ce dernier bloc de code est dédié à la gestion des fichiers. \\
+Les lignes 39 à 49 permettent à l'utilisateur de conserver ou de supprimer le dossier \textit{RUN$\_$ATMO$\_$STUDY}. S'il est conservé, la date et l'heure actuelle sont ajoutées à la fin du nom du dossier. Cette étape est nécessaire car \textit{Code Saturne} ne réalise pas de simulation s'il existe déjà un dossier \textit{RUN$\_$ATMO$\_$STUDY}.\\
+Les lignes 50 à 60 permettent d'effacer les fichiers situés dans le dossier \textit{MESH} et de réinitialiser le contenu du fichier \textit{study$\_$manager$\_$config.xml} grâce au script \textit{clean.py}.
+
+
