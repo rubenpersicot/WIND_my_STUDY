@@ -33,7 +33,7 @@ def extract():
     shapefile_from_coordinates(centroid_coordinates, "centroid_coordinates")
 
     # Create buffer
-    radius = qgis_radius()
+    radius = compute_qgis_radius()
     create_buffer("buildings_buffer", radius)
     create_buffer("rugosity_buffer", 5 * radius)
 

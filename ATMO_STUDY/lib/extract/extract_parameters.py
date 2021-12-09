@@ -79,7 +79,7 @@ for i, coord in enumerate(coordinates.split(";")):
 # - if there are several star buildings, the centroid of theses buildings is first computed.
 # Then a buffer containing all star buildings is created.
 # Eventually, extra_buffer_length is added to the radius of the buffer.
-extra_buffer_length = float(package_parameters["extra_buffer_length"])
+qgis_radius = float(package_parameters["qgis_radius"])
 
 # Choice of topographical data to model
 # These boolean are not used in the software but may be in future versions.

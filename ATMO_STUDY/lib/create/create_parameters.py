@@ -45,10 +45,12 @@ package = root.find('create')
 package_parameters = package.find('parameters').attrib
 # Minimum height, buildings whom height is under that threshold are not extracted.
 min_height = float(package_parameters["min_height"])
-# Tetra_min_size
-tetra_min_size = float(package_parameters["tetra_min_size"])
+# Tetra_min_siz
+# tetra_min_size = 1
+# tetra_min_size = float(package_parameters["tetra_min_size"])  #Can be set with SETUP_my_ROOF.xml
 # Tetra_fineness
-tetra_fineness = int(package_parameters["tetra_fineness"])
+tetra_fineness = 10
+# tetra_fineness = int(package_parameters["tetra_fineness"]) #Can be set with SETUP_my_ROOF.xml
 
 
 

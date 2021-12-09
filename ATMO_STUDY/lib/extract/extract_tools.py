@@ -158,7 +158,7 @@ def centroid_XY_coordinates():
             return "Error: the shapefile describing the centroid of the domain is invalid"
 
 
-def qgis_radius():
+def compute_qgis_radius():
     """
     Compute and return the study radius
     This value is computed so that every star building studied gets selected by the function create_buffer().
@@ -183,7 +183,7 @@ def qgis_radius():
         else:
             return "Error: the shapefile describing the centroid of the domain is invalid"
     distances = np.sqrt(np.sum((buildings_coordinates_LAMB93 - centroid_coordinates) ** 2, axis=1))
-    return max(distances) + extra_buffer_length
+    return max(distances) + qgis_radius
 
 
 def create_buffer(name, radius):
