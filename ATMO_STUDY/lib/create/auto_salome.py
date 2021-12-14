@@ -3,6 +3,8 @@
 
 """
 Script used to automate the creation of SALOME models
+
+TO BE UPDATED
 """
 
 from study_configurations import configuration_1, configuration_2, configuration_3, configuration_4, configuration_5

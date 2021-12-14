@@ -1,27 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
 
-<WIND_my_SETUP  name="ENPC" computation_mode="standard">
+<WIND_my_SETUP  name="Safran_Hamburg" computation_mode="standard">
     <extract>
         <parameters
                     country = "France"
-                    departement = "77"
-                    coordinates = "48.84101087611179, 2.5876894085134885"
-                    extra_buffer_length="1000" />
+                    departement = "13"
+                    coordinates =  "43.487205282680634, 5.340530391449802"
+                    qgis_radius = "1000" />
     </extract>
     <create>
-        <parameters min_height="1"
-                    tetra_min_size="1"
-                    tetra_fineness="10"/>
+        <parameters min_height="1"/>
     </create>
     <convert>
         <parameters max_size="0.005"
                     hexa_local_levels="13"/>
     </convert>
-    <simulate>
+    <prepare>
         <parameters init_time_step="5"
                     iter_num="2000"
                     max_CFL="5"/>
-    </simulate>
+    </prepare>
 </WIND_my_SETUP>
+
+<!--53.47958129951054, 9.908307669097733-->
+
 

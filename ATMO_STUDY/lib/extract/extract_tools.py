@@ -251,20 +251,3 @@ def rasterize():
                     'NODATA': 0, 'OPTIONS': '', 'DATA_TYPE': 5, 'INIT': None, 'INVERT': False, 'EXTRA': '',
                     'OUTPUT': os.path.join(path_data_run, "rugosity.tif")})
 
-# Deprecated: star buildings are not identified anymore.
-# def get_star_ids(file="star_buildings.shp"):
-#     """
-#     Open a shapefile and return a list containing the ids of each building represented in the file.
-#     In practice, this function is used to collect the ids of all star-buildings i.e. buildings of interest.
-#     @param file: str
-#         Name of the shapefile to analyse
-#     @return: List of strings. Each string is the id of a building
-#     Ex : 'BATIMENT0000000247331496'
-#     """
-#     shapes = shapefile.Reader(os.path.join(path_qgis_output, file))
-#     features = shapes.shapeRecords()
-#     number_of_star_buildings = len(features)
-#     star_ids = []
-#     for j in range(number_of_star_buildings):
-#         star_ids.append(features[j].record[0])
-#     return star_ids

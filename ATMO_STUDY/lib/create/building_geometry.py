@@ -35,44 +35,32 @@ smesh = smeshBuilder.New()
 class Geometry:
     """
     A class used to create a Geometry in SALOME
-
     SALOME is an open-source software that can be used to generate CAD models and mesh these models. Its Geometry
     interface allows to create CAD models. The Geometry class creates the geometry of a fluid domain around a set of
     buildings. Buildings are created thanks to the Building class (for more information read the documentation of the
     building.py module). The fluid domain surrounding the boxes is created by cutting (boolean operation) the boxes
     from a cylinder. In order to respect the Best Practice Guidelines (BPG) to perform proper fluid simulations,
     the position and dimensions of the cylinder depend on the position and dimensions of the boxes.
-
      ...
     Attributes
     ----------
     buildings: List of Buildings. For more information read the documentation of the building.py module
     name: str, name of the configuration
-
     Methods
     -------
     _cylinder_properties: List of floats. Compute and return the cylinder position and dimensions. These values depend
     on the position and dimensions of the boxes and are computed according to the Best Practice Guidelines (BPG) for
     atmospheric studies.
-
     make_cylinder: Create and return a cylinder based on its position and dimensions. These values come from
     the _cylinder_properties method
-
     make_compound: Create every building located in the buildings attribute and aggregate them into a list.
     Return the district
-
     make_cut: Perform and return cut. This object represents the fluid domain surrounding the studied area.
-
-
     create_group (deprecated) : Create a geometrical group with a given set of faces and a name.
-
     create_groups (deprecated) : Create every geometrical group making a complete geometry
-
     exportXAO (deprecated) : Export the geometry file to the xao format. The file is saved in WIND_MY_STUDY/ATMO_STUDY/MESH/geometry/
-
     meshing: Mesh the input geometry and export the mesh in the GMF format. The file is saved in
     WIND_MY_STUDY/ATMO_STUDY/MESH/mesh_tetra/
-
     """
     # IO : Group containing the lateral face of the fluid domain
     # TOP : Group containing the top of the fluid domain
@@ -81,7 +69,7 @@ class Geometry:
     # STAR_ROOF : Group containing the top face of star-buildings
     # WALLS : Group containing the lateral faces of non star-buildings
     # STAR_WALLS : Group containing the lateral faces of star-buildings
-    GROUP_NAMES = ["IO", "TOP", "GROUND", "ROOF", "STAR_ROOF", "WALLS", "STAR_WALLS"]
+    # GROUP_NAMES = ["IO", "TOP", "GROUND", "ROOF", "STAR_ROOF", "WALLS", "STAR_WALLS"]  # deprecated
     cut = None
 
     def __init__(self, buildings, name):
@@ -170,6 +158,7 @@ class Geometry:
         cut = geompy.MakeCompound(cut)
         # Display
         geompy.addToStudy(compound, "buildings")
+        geompy.addToStudy(cylinder, "cylinder")
         geompy.addToStudy(cut, "cut")
         self.cut = cut
 

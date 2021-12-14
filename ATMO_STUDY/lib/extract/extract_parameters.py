@@ -3,7 +3,7 @@
 
 """
 This module gathers the required parameters to perform extraction.
-This first part of the algorithm is meant to extract buildings data from a database.
+This first part of the algorithm is meant to extract buildings data from France's database.
 """
 
 # Authorship information
@@ -50,19 +50,12 @@ package_parameters = package.find('parameters').attrib
 
 # Departement
 departement = package_parameters["departement"]
-if len(departement) == 1:
-    archive_path = Path(path_database, "BDTOPO_3-0_TOUSTHEMES_SHP_LAMB93_D00" + departement + "_2021-03-15.7z")
-    path_data_topo = Path(path_temp_database,
-                          "BDTOPO_3-0_TOUSTHEMES_SHP_LAMB93_D00" +
-                          departement +
-                          "_2021-03-15/BDTOPO/1_DONNEES_LIVRAISON_2021-03-00272/BDT_3-0_SHP_LAMB93_D00" + departement + "-ED2021-03-15")
+archive_path = Path(path_database, "BDTOPO_3-0_TOUSTHEMES_SHP_LAMB93_D0" + departement + "_2021-03-15.7z")
+path_data_topo = Path(path_temp_database,
+                      "BDTOPO_3-0_TOUSTHEMES_SHP_LAMB93_D0" +
+                      departement +
+                      "_2021-03-15/BDTOPO/1_DONNEES_LIVRAISON_2021-03-00272/BDT_3-0_SHP_LAMB93_D0" + departement +"-ED2021-03-15")
 
-else:
-    archive_path = Path(path_database, "BDTOPO_3-0_TOUSTHEMES_SHP_LAMB93_D0" + departement + "_2021-03-15.7z")
-    path_data_topo = Path(path_temp_database,
-                          "BDTOPO_3-0_TOUSTHEMES_SHP_LAMB93_D0" +
-                          departement +
-                          "_2021-03-15/BDTOPO/1_DONNEES_LIVRAISON_2021-03-00272/BDT_3-0_SHP_LAMB93_D0" + departement +"-ED2021-03-15")
 
 # Name and coordinates of buildings (latitude then longitude)
 coordinates = package_parameters["coordinates"]

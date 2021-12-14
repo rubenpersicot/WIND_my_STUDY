@@ -468,7 +468,7 @@ cs_user_mesh_modify(cs_mesh_t  *mesh)
       cs_lnum_t selected_face = selected_faces[face_id];
       cs_real_3_t normale;
       cs_math_3_normalize(b_face_normal[selected_face],normale);
-      if(fabs(normale[2])>0.5 && sqrt(cs_math_pow2(b_face_cog[selected_face][0])+cs_math_pow2(b_face_cog[selected_face][1]))<rayon_cible){
+      if(fabs(normale[2])>0.5 && sqrt(cs_math_pow2(b_face_cog[selected_face][0])+cs_math_pow2(b_face_cog[selected_face][1]))>rayon_cible){
         selected_futuresol_temp[selected_face] = 1;
         n_selected_futuresol++;
       }
@@ -484,7 +484,7 @@ cs_user_mesh_modify(cs_mesh_t  *mesh)
       }
     }
     cs_mesh_group_b_faces_add(mesh,
-                              "GROUND_DISTRICT",
+                              "GROUND_EXT",
                               n_selected_futuresol,
                               selected_futuresol);
     BFT_FREE(selected_faces);

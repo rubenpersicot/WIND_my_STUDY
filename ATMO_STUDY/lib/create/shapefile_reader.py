@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """
-This module is designed to read a shapefile and extract some relevant values.
+This module is designed to read a shapefile and extract some relevant data.
 """
 
 import shapefile

@@ -3,6 +3,8 @@
 
 """
 Module defining the Salome_model class and several configurations
+
+TO BE UPDATED
 """
 
 

@@ -31,7 +31,6 @@ gg = salome.ImportComponentGUI("GEOM")
 class Building:
     """
     A class used to create a Building from shapefile data
-
     ...
     Attributes
     ----------
@@ -47,7 +46,6 @@ class Building:
         Height of the building
     star_bool: bool
         Boolean, is equal to True if the building is a star-building
-
     Methods
     -------
     exterior_x:
@@ -67,6 +65,7 @@ class Building:
         self.height = max(min_height, height)
         self.star_bool = star_bool
         self.origin = origin
+        # self.origin = list(p(origin[0], origin[1])) #Hamburg
 
     @property
     def exterior_x(self):

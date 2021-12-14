@@ -1,4 +1,4 @@
-This document gives some hints on how you can compile the mg-hexa_example.c
+lThis document gives some hints on how you can compile the mg-hexa_example.c
 
 First, copy the corresponding dynamic libraries and the meshgems include directory in this directory.
 

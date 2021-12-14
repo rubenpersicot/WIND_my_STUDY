@@ -278,7 +278,7 @@ def display_mesh():
 
     # save screenshot
     camera = GetActiveCamera()
-    for zooming_factor in np.arange(1.5, 3, 0.5):
+    for zooming_factor in np.arange(1.5, 5, 0.5):
         camera.Dolly(zooming_factor)
         SaveScreenshot(str(Path(mesh_path, "mesh_zoom_{}.png".format(str(zooming_factor)))), renderView_mesh,
                        ImageResolution=[image_size, image_size])

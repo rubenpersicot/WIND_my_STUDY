@@ -222,7 +222,7 @@ def paparazzi(path, render_view, top_bool=True, flat_bool=True):
                        ImageResolution=[image_size, image_size])
 
 
-def add_stream(render_view):
+def add_stream(render_view, bool_tube=False):
     """
     Add streams on a given render view
     """
@@ -357,7 +357,7 @@ def add_stream(render_view):
     streamTracer1.SeedType = 'Point Cloud'
     streamTracer1.SeedType.Center = [0, 0, -100]
     streamTracer1.SeedType.Radius = 250
-    streamTracer1.SeedType.NumberOfPoints = 800
+    streamTracer1.SeedType.NumberOfPoints = 500
     # update the view to ensure updated data information
     render_view.Update()
 
@@ -387,3 +387,61 @@ def add_stream(render_view):
 
     # layout/tab size in pixels
     layout1.SetSize(image_size, image_size)
+
+    if bool_tube == True:
+        # create a new 'Tube'
+        tube1 = Tube(registrationName='Tube1', Input=streamTracer1)
+        tube1.Scalars = ['POINTS', 'AngularVelocity']
+        tube1.Vectors = ['POINTS', 'Normals']
+        tube1.Radius = 0.2
+        # show data in view
+        tube1Display = Show(tube1, renderView, 'GeometryRepresentation')
+
+        # trace defaults for the display properties.
+        tube1Display.Representation = 'Surface'
+        tube1Display.ColorArrayName = ['POINTS', 'Velocity']
+        tube1Display.LookupTable = velocityLUT
+        tube1Display.SelectTCoordArray = 'None'
+        tube1Display.SelectNormalArray = 'TubeNormals'
+        tube1Display.SelectTangentArray = 'None'
+        tube1Display.OSPRayScaleArray = 'AngularVelocity'
+        tube1Display.OSPRayScaleFunction = 'PiecewiseFunction'
+        tube1Display.SelectOrientationVectors = 'Normals'
+        tube1Display.ScaleFactor = 518.7187744140625
+        tube1Display.SelectScaleArray = 'AngularVelocity'
+        tube1Display.GlyphType = 'Arrow'
+        tube1Display.GlyphTableIndexArray = 'AngularVelocity'
+        tube1Display.GaussianRadius = 25.935938720703124
+        tube1Display.SetScaleArray = ['POINTS', 'AngularVelocity']
+        tube1Display.ScaleTransferFunction = 'PiecewiseFunction'
+        tube1Display.OpacityArray = ['POINTS', 'AngularVelocity']
+        tube1Display.OpacityTransferFunction = 'PiecewiseFunction'
+        tube1Display.DataAxesGrid = 'GridAxesRepresentation'
+        tube1Display.PolarAxes = 'PolarAxesRepresentation'
+
+        # init the 'PiecewiseFunction' selected for 'ScaleTransferFunction'
+        tube1Display.ScaleTransferFunction.Points = [0.0, 0.0, 0.5, 0.0, 1.1757813367477812e-38, 1.0, 0.5, 0.0]
+
+        # init the 'PiecewiseFunction' selected for 'OpacityTransferFunction'
+        tube1Display.OpacityTransferFunction.Points = [0.0, 0.0, 0.5, 0.0, 1.1757813367477812e-38, 1.0, 0.5, 0.0]
+
+        # hide data in view
+        Hide(streamTracer1, renderView)
+
+        # set active source
+        SetActiveSource(streamTracer1)
+
+        # update the view to ensure updated data information
+        renderView.Update()
+
+        # Rescale transfer function
+        velocityLUT.RescaleTransferFunction(0.06259815271446599, 8.276776178249486)
+
+        # Rescale transfer function
+        velocityPWF.RescaleTransferFunction(0.06259815271446599, 8.276776178249486)
+
+        # get layout
+        layout1 = GetLayout()
+
+        # layout/tab size in pixels
+        layout1.SetSize(image_size, image_size)

@@ -8,7 +8,7 @@ This script converts a mesh file under the .mesh format into a mesh file under t
 import salome
 from salome.geom import geomBuilder
 from salome.smesh import smeshBuilder
-import SMESH
+
 
 from convert_parameters import *
 
@@ -28,6 +28,23 @@ salome.salome_init()
 geompy = geomBuilder.New()
 gg = salome.ImportComponentGUI("GEOM")
 smesh = smeshBuilder.New()
+
+
+def convert_mesh_to_med_standard():
+    for mesh in mesh_hexa_path.iterdir():
+        input_mesh_name = mesh.name
+        if input_mesh_name == study_name + ".mesh":
+            # Creation of the mesh from the .mesh file
+            mesh = smesh.CreateMeshesFromGMF(str(Path(mesh_hexa_path, input_mesh_name)))[0]
+            # Exportation of the mesh as a .med file
+            mesh.ExportMED(str(Path(mesh_hexa_path, input_mesh_name[:-5] + ".med")))
+            salome.sg.updateObjBrowser()
+    exit()
+
+
+if __name__ == "__main__":
+    if computation_mode == "standard":
+        convert_mesh_to_med_standard()
 
 
 # Deprecated: Boundary groups are now identified by Code_Saturne during the preprocessing step.
@@ -57,20 +74,3 @@ smesh = smeshBuilder.New()
 #             salome.sg.updateObjBrowser()
 #
 #     exit()
-
-def convert_mesh_to_med_standard():
-    for mesh in mesh_tetra_path.iterdir():
-        input_mesh_name = mesh.name
-        # if input_mesh_name == study_name + ".mesh":
-        if input_mesh_name.endswith(".mesh"):
-            # Creation of the mesh from the .mesh file
-            mesh = smesh.CreateMeshesFromGMF(str(Path(mesh_hexa_path, input_mesh_name)))[0]
-            # Exportation of the mesh as a .med file
-            mesh.ExportMED(str(Path(mesh_hexa_path, input_mesh_name[:-5] + ".med")))
-            salome.sg.updateObjBrowser()
-    exit()
-
-
-if __name__ == "__main__":
-    if computation_mode == "standard":
-        convert_mesh_to_med_standard()
