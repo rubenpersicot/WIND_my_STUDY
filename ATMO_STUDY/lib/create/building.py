@@ -59,13 +59,12 @@ class Building:
    """
 
     def __init__(self, base_points, centroid, height, star_bool, origin=shapefile_reader.get_origin()):
-        self.interior_points = base_points[1]
         self.exterior_points = base_points[0]
+        self.interior_points = base_points[1]
         self.centroid = centroid
         self.height = max(min_height, height)
         self.star_bool = star_bool
         self.origin = origin
-        # self.origin = list(p(origin[0], origin[1])) #Hamburg
 
     @property
     def exterior_x(self):

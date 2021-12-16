@@ -83,7 +83,7 @@ cs_user_boundary_conditions(int         nvar,
   cs_field_t *f_roughness = cs_field_by_name("boundary_roughness");
   cs_field_t *f_thermal_roughness = cs_field_by_name("boundary_thermal_roughness");
   cs_field_t *gdalroughness = cs_field_by_name("gdalroughness");
-//  cs_field_t *gdalroughness_ext = cs_field_by_name("gdalroughness_ext");
+  cs_field_t *gdalroughness_ext = cs_field_by_name("gdalroughness_ext");
 
   cs_lnum_t n_sol_faces = 0;
   cs_lnum_t *b_face_ids = NULL;

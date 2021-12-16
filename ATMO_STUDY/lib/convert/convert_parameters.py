@@ -25,7 +25,6 @@ WIND_STUDY_path = Path(current_path).parents[2]
 MESH_path = Path(ATMO_STUDY_path, "MESH")
 mesh_tetra_path = Path(MESH_path, "mesh_tetra")
 mesh_hexa_path = Path(MESH_path, "mesh_hexa")
-geometry_path = Path(MESH_path, "geometry")
 shapefile_path = Path(MESH_path, "shapefile")
 setup_path = Path(WIND_STUDY_path, "SETUP_my_ROOF.xml")
 

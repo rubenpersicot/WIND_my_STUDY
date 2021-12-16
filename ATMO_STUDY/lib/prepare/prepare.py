@@ -14,6 +14,7 @@ __maintainer__ = "Ruben Persicot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 
+import numpy as np
 from prepare_setup import *
 from prepare_study_manager import add_prepro_case, add_run_case
 
@@ -22,9 +23,11 @@ def prepare():
     # Prepare the file setup.xml
     prepare_setup()
     # Prepare the file study_manager_config.xml
-    add_prepro_case(name + ".med")   # preprocessing computation
-    for theta in range(0, 360, 20):  # simulation computations
-        add_run_case(theta)
+    add_prepro_case(name + ".med")  # prepare preprocessing computation
+    for set in sets_of_directions:
+        thetas = np.arange(int(set[0]), int(set[1]), int(set[2]))
+        for theta in thetas:
+            add_run_case(theta)  # prepare simulation computations
 
 
 if __name__ == "__main__":

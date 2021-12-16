@@ -1,4 +1,4 @@
-### CONVERT_HEXA ###
+### convert ###
 
 # lib: Directory containing required shared objects 
 
@@ -13,7 +13,7 @@
 # mg-hexa.exe: Meshgems executable that can convert a surfacic tetrahedral mesh into a volumic hexahedral mesh
 
 # sign_mesh.c: C script, contains required functions to write the key of the input mesh. In order to modify it, open this script in an IDE. Then compile the file using the following command :
-"cc -fPIC -I /home/wind/Ruben/WIND_my_STUDY/ATMO_STUDY/lib/convert/ -shared -o sign_mesh.so sign_mesh.c"
+"cc -fPIC -I /home/wind/code/WIND_my_STUDY/ATMO_STUDY/lib/convert/ -shared -o sign_mesh.so sign_mesh.c"
 
 # sign_mesh.exe: Executable, not used
 

@@ -28,9 +28,8 @@ def tetra_to_hexa_standard():
             tags = mesh.tags_dict()
             subprocess.call(str.split(
                 "./mg-hexa.exe" +
-                " --verbose 0" +
+                " --verbose 3" +
                 " --max_size " + package_parameters["max_size"] + "r" +
-                " --min_size 0.003r" +
                 " --in " + str(Path(mesh_tetra_path, mesh_name)) +
                 " --out " + str(Path(mesh_hexa_path, mesh_name)) +
                 " --local_level_tags " + tags['star_tags'] + ":" + package_parameters["hexa_local_levels"] +

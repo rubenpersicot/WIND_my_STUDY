@@ -65,7 +65,7 @@ for i, coord in enumerate(coordinates.split(";")):
     buildings_coordinates[i, 0] = float(coord.split(",")[0])
     buildings_coordinates[i, 1] = float(coord.split(",")[1])
 
-# Extra buffer length
+# qgis_radius
 # Note:
 # - if there is only one studied building (also called star building), extra_buffer_length represents the
 # radius of the circle within which buildings are extracted.
@@ -78,7 +78,7 @@ qgis_radius = float(package_parameters["qgis_radius"])
 # These boolean are not used in the software but may be in future versions.
 # Currently, only building data is extracted from the database.
 buildings_bool = True
-water_bool = True
+water_bool = False
 watercourse_bool = False
-vegetation_bool = True
+vegetation_bool = False
 

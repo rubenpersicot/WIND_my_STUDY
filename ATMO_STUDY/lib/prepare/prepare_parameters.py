@@ -31,7 +31,6 @@ POST_path = Path(ATMO_STUDY_path, "POST")
 POST_boxes_path = Path(POST_path, "boxes")
 mesh_tetra_path = Path(MESH_path, "mesh_tetra")
 mesh_hexa_path = Path(MESH_path, "mesh_hexa")
-geometry_path = Path(MESH_path, "geometry")
 shapefile_path = Path(MESH_path, "shapefile")
 setup_path = Path(WIND_STUDY_path, "SETUP_my_ROOF.xml")
 new_cs_prepro_setup_path = Path(DATA_PREPRO_path, "setup.xml")
@@ -53,6 +52,10 @@ init_time_step = package_prepare_parameters["init_time_step"]
 iter_num = package_prepare_parameters["iter_num"]
 # Max CFL Number
 max_CFL = package_prepare_parameters["max_CFL"]
+# Directions
+directions = package_prepare_parameters["directions"]
+sets_of_directions = directions.split(";")
+sets_of_directions = [string.split(",") for string in sets_of_directions]
 
 
 # Management of the indentation

@@ -10,9 +10,7 @@ L'objet de cette section est de présenter un exemple d'utilisation de \textit{W
 \end{itemize}
 \subsubsection{Paramètres du paquet \textit{extract}}
 \begin{itemize}
-\item \textbf{country}: Pays de l'étude \\
-{\color{WMR_blue} France} 
-\item \textbf{department}: Département concerné \\
+ \item \textbf{department}: Département de l'étude \\
 {\color{WMR_blue} 93 }
 
 \item \textbf{coordinates}: Coordonnées du (des) bâtiment(s) d'intérêt(s). Si plusieurs bâtiments sont étudiés, leurs coordonnées doivent être séparées par un point-virgule. \\ {\color{WMR_blue} 48.66337391555877, 2.360388604421334; 48.66319358926631, 2.36105011073327}
@@ -22,32 +20,37 @@ L'objet de cette section est de présenter un exemple d'utilisation de \textit{W
 \subsubsection{Paramètres du paquet \textit{create}}
 \begin{itemize}
 \item \textbf{min$\_$height}: Le logiciel ignore les bâtiments dont la hauteur est inférieure à cette valeur, celle-ci s'exprime en mètres. \\
+{\color{WMR_blue} 3}
 \end{itemize}
 \subsubsection{Paramètres du paquet \textit{convert}}
 \begin{itemize}
-\item \textbf{max$\_$size}: Paramètre de raffinement du maillage hexaédrique. \\
-{\color{WMR_blue} 1}
+\item \textbf{max$\_$size}: Paramètre de raffinement du maillage hexaédrique. La taille maximale d'un élément du maillage ne peut dépasser max$\_$size $\%$ de la taille caractéristique du maillage. \\
+{\color{WMR_blue} 0.007}
 \item \textbf{hexa$\_$local$\_$levels}: Paramètre de raffinement du maillage hexaédrique sur les bâtiments d'intérêt.
+{\color{WMR_blue} 13 }
 \end{itemize}
 \subsubsection{Paramètres du paquet \textit{simulate}}
 \begin{itemize}
-\item \textbf{init$\_$time$\_$step}: Paramètre de raffinement du maillage hexaédrique sur les bâtiments d'intérêt.\\
-{\color{WMR_blue} 1}
-\item \textbf{iter$\_$num}: Paramètre de raffinement du maillage hexaédrique sur les bâtiments d'intérêt.\\
-{\color{WMR_blue} 1}\\
-\item \textbf{max$\_$CFL}: Paramètre de raffinement du maillage hexaédrique sur les bâtiments d'intérêt.\\
-{\color{WMR_blue} 1}
+\item \textbf{iter$\_$num}: Nombre d'itérations pour chaque simulation.\\
+{\color{WMR_blue} 2000}\\
+\item \textbf{directions}: Incidences de vent simulées. Un groupe de directions est composé de trois nombres séparés par une virgule. Le premier désigne l'angle d'incidence pour la première simulation, le second désigne l'angle d'incidence pour la dernière simulation. Le troisième nombre désigne le pas d'incidence entre la première et la dernière simulation. Les groupes de directions sont séparés par un point virgule.\\
+Dans l'exemple ci-dessous, le logiciel effectue des simulations correspondant à un angle d'incidence situé 0 degrés et 180 degrés avec un pas de 20 degrés et entre 200 degrés et 250 degrés avec un pas de 10 degrés.\\
+{\color{WMR_blue} 0,180,20;200,250,10}\\
+\item \textbf{init$\_$time$\_$step}: Pas de temps initial.\\
+{\color{WMR_blue} 5}
+\item \textbf{max$\_$CFL}: Nombre CFL maximal.\\
+{\color{WMR_blue} 5}
 \end{itemize}
 
 \subsection{Exécution du logiciel.}
 L'objet de cette partie est d'établir une présentation générale des opérations réalisées par le logiciel. Notons cependant qu'il ne s'agit pas d'une description exhaustive. Afin d'avoir une compréhension précise d'un paquet, le lecteur est invité à se référer à sa documentation.\\
 
-Le fichier WIND$\_$my$\_$STUDY.sh est un fichier permettant d'automatiser l'appel à des lignes de commandes. Exécuter ce fichier revient à exécuter les lignes de commandes qu'il contient.Pour ce faire, il suffit de se placer dans le dossier WIND$\_$my$\_$STUDY et de lancer la commande suivante:
+Le fichier WIND$\_$my$\_$STUDY.sh est un fichier permettant d'automatiser l'appel à des lignes de commandes. Exécuter ce fichier revient à exécuter les lignes de commandes qu'il contient. Pour ce faire, il suffit de se placer dans le dossier WIND$\_$my$\_$STUDY et de lancer la commande suivante:
 \begin{lstlisting}[numbers=none]
 ./WIND_my_STUDY.sh
 \end{lstlisting}
 \\
-Détaillons pas à pas les lignes de code de ce fichier ainsi que les actions correspondantes.
+Détaillons pas à pas les lignes de code de ce fichier ainsi que les opérations qui sont effectuées lors de leur exécution. 
 
 \begin{lstlisting}[name=exec]
 #!/usr/bin/bash
@@ -110,7 +113,7 @@ echo "> $dash_line End of preparations $dash_line ${NEWLINE}"
 \end{lstlisting}
 Comme son nom l'indique le paquet \textit{prepare}, consiste à préparer les simulations qui seront effectuées par \textit{Code Saturne}.\\
 Le script \textit{prepare.py} modifie le fichier \textit{study$\_$manager$\_$config.xml} situé dans le dossier \textit{ATMO$\_$STUDY}. Il s'agit d'un fichier lu par \textit{Code Saturne} et qui permet de paramétrer les simulations. \\
-Le script \textit{prepare.py} automatise également le placement de zones volumiques, représentant des \textit{Wind Box}, autour du toit du bâtiment d'intérêt. Présentant un volume égal à celui des modules, ces zones font office de sonde. Au cour des simulations, la vitesse relevée pour chaque \textit{Wind Box} est écrite dans un fichier au format ".dat" situé dans le dossier \textit{CASE$\_$RUN/RESU/name$\_$theta$\_$XXX}. Rapellons que \textit{name} est le nom de l'étude et \textit{XXX} désigne l'angle d'incidence du vent la simulation réalisée. 
+Le script \textit{prepare.py} automatise également le placement de zones volumiques, représentant des \textit{Wind Box}, autour du toit du bâtiment d'intérêt. Présentant un volume égal à celui des modules, ces zones font office de sondes. Au cour des simulations, la vitesse relevée pour chaque \textit{Wind Box} est écrite dans un fichier au format ".dat" situé dans le dossier \textit{CASE$\_$RUN/RESU/name$\_$theta$\_$XXX}. Rapellons que \textit{name} est le nom de l'étude et \textit{XXX} désigne l'angle d'incidence du vent dans la simulation réalisée. 
 
 \begin{lstlisting}[name=exec]
 echo "> $dash_line Simulation of atmospheric flows $dash_line"
@@ -119,9 +122,9 @@ ls
 $code_saturne studymanager -f study_manager_config.xml -r
 echo "> $dash_line End of simulations $dash_line ${NEWLINE} ${NEWLINE}"
 \end{lstlisting}
-La ligne 33 indique à \textit{Code Saturne} d'effectuer les simulations écrites dans le fichier \textit{study$\_$manager$\_$config.xml}.\\
+La ligne 33 indique à \textit{Code Saturne} d'effectuer les simulations paramétrées dans le fichier \textit{study$\_$manager$\_$config.xml}.\\
 Lors de son exécution, cette ligne de commande copie l'intégralité du dossier \textit{ATMO$\_$STUDY} dans le dossier \textit{RUN$\_$ATMO$\_$STUDY}.\\
-Une simulation est caractérisée par l'angle d'incidence du vent. En règle général ce sont dix-huit simulations (chacune correspondant à un angle entre 0 degrés et 340 degrés avec un pas de 20 degrés) qui sont réalisées. Notons qu'avant chaque série de simulations, le maillage subi une étape dite de "preprocessing" au cour de laquelle il est modifié (voir ).
+Une simulation est caractérisée par l'angle d'incidence du vent. En règle général ce sont dix-huit simulations (chacune correspondant à un angle entre 0 degrés et 340 degrés avec un pas de 20 degrés) qui sont réalisées. Notons qu'avant chaque série de simulations, le maillage subi une étape dite de "preprocessing" au cour de laquelle il est modifié.
 
 \begin{lstlisting}[name=exec]
 echo "> $dash_line Post processing operations $dash_line"

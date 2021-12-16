@@ -246,8 +246,8 @@ class Geometry:
         # Define 3D algorithm and hypothesis
         algo3d = tetra.Tetrahedron(smeshBuilder.FULL_NETGEN)
         params = algo3d.Parameters()
-        params.SetMinSize(1)
-        algo3d.SetFineness(10)
+        params.SetMinSize(tetra_min_size)
+        algo3d.SetFineness(tetra_fineness)
         # Mesh the groups
         # for group in self.groups:
         #     tetra.Group(group)

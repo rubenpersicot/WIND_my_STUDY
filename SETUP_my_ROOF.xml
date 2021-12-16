@@ -1,28 +1,37 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
 
-<WIND_my_SETUP  name="Safran_Hamburg" computation_mode="standard">
+<WIND_my_SETUP  name="Allianz_Aix" computation_mode="standard">
     <extract>
         <parameters
-                    country = "France"
                     departement = "13"
-                    coordinates =  "43.487205282680634, 5.340530391449802"
+                    coordinates = "43.487205282680634, 5.340530391449802"
                     qgis_radius = "1000" />
     </extract>
     <create>
-        <parameters min_height="1"/>
+        <parameters min_height="3"/>
     </create>
     <convert>
-        <parameters max_size="0.005"
+        <parameters max_size="0.007"
                     hexa_local_levels="13"/>
     </convert>
     <prepare>
-        <parameters init_time_step="5"
-                    iter_num="2000"
+        <parameters iter_num="50"
+                    directions="0,60,20"
+                    init_time_step="5"
                     max_CFL="5"/>
     </prepare>
 </WIND_my_SETUP>
 
+<!-- The maximum size of an element in the hexaedral mesh is equal to max_size% of salome_radius -->
+<!-- hexa_local_levels is relative to qgis radius
+ qgis_radius = "100" => max_size="0.045" & hexa_local_levels = "9"
+ qgis_radius = "300" => max_size="0.015" & hexa_local_levels = "10"
+ qgis_radius = "500" => max_size="0.010" & hexa_local_levels = "12"
+ qgis_radius = "1000" => max_size="0.005" & hexa_local_levels = "13"
+ -->
+
+<!--Safran_Hamburg-->
 <!--53.47958129951054, 9.908307669097733-->
 
 

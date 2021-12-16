@@ -1,19 +1,28 @@
 \section{Installation}
-\textit{WIND my STUDY} est conçu pour une utilisation sous environnement \textit{Unix}. L'expérience montre que cette étape peut être très laborieuse. Loin d'être exhaustive, cette section est toutefois conçue afin de faciliter l'installation de \textit{WIND my STUDY}.
+\textit{WIND my STUDY} est conçu pour une utilisation sous environnement \textit{Unix}. L'expérience montre que l'étape d'installation peut être très laborieuse. Loin d'être exhaustive, cette section est toutefois conçue afin de faciliter l'installation de \textit{WIND my STUDY}.
 \subsection{Prérequis}
 \subsubsection{Installation de \textit{Python} et d'un éditeur}
 Il est recommandé d'installer la version 3.8 de Python. Pour une utilisation plus agréable, l'utilisateur est invité à installer l'éditeur de code de son choix.
 
 \subsubsection{Installation de \textit{Salome}}
-Ajouter le boût de code d'Antoine
+Télécharger \href{https://www.salome-platform.org/downloads/current-version}{Salome} et suivre les indications du fichier \textit{read$\_$me.txt}.
+
+\subsubsection{Installation de \textit{Paraview}}
+Télécharger \href{https://www.paraview.org/download/}{Paraview} et paramétrer minitieusement le makefile. 
 
 \subsubsection{Installation de \textit{Code Saturne}}
-La première étape de l'installation consiste à installer Code Saturne.\\
-Ne pas préciser le compilateur fortran.\\
-Copier les images du dossier A dans le dossier B.\\
-Préciser l'adresse d'installation des fichiers med et cie.
-\subsubsection{Installation de \textit{Paraview}}
-Ajouter le boût de code d'Antoine
+Télécharger \href{https://www.code-saturne.org/cms/web/download/v7.0}{Code Saturne}.\\
+Lors de l'installation, la commande ci-dessous est à utiliser. Ne pas préciser le compilateur fortran.\\
+\begin{lstlisting}[numbers=none]
+../code_saturne-7.0.2/configure --prefix=/home/wind/Code_Saturne/7.0.2
+-catalyst --with-salome=/home/wind/SALOME/SALOME-9.6.0-DB10-SRC/INSTALL 
+--with-med=/home/wind/SALOME/SALOME-9.6.0-DB10-SRC/INSTALL/medfile 
+--with-hdf5=/home/wind/SALOME/SALOME-9.6.0-DB10-SRC/INSTALL/hdf5 
+--with-cgns=/home/wind/SALOME/SALOME-9.6.0-DB10-SRC/INSTALL/cgns 
+--with-catalyst=/home/wind/Paraview/v5.9.1 
+--with-mpi CC=mpicc CXX=mpicxx
+\end{lstlisting}
+
 
 Pour une utilisation plus simple du logiciel, l'utilisateur est invité a créer des alias. Pour cela, il suffit d'ouvrir le fichier \textit{.bashrc} est de rentrer les raccourcis suivants ci dessous. On n'oubliera pas de "sourcer" le fichier après l'avoir modifié.
 \begin{lstlisting}[numbers=none]
@@ -24,7 +33,7 @@ alias paraview="path_to_paraview/Paraview-v5.9.1/bin/paraview"
 Lorsque les éléments précédents sont installés, il est possible d'installer \textit{WIND my STUDY}. L'utilisateur peut cloner le projet ou le télécharger depuis le dépôt \href{https://github.com/rubenpersicot/WIND_my_STUDY}{GitHub} de \textit{WIND my ROOF}.
 
 \subsubsection{Installation de librairies additionnelles}
-La lecture des fichiers .tif dans \textit{Code Saturne} requiert d'avoir \textit{gdal}(https://gdal.org/download.html), \textit{proj} (https://proj.org/download.html), \textit{libtif} et \textit{sqlite} (https://www.sqlite.org/download.html, prendre `sqlite-autoconf-XXX.gz`).
+La lecture des fichiers .tif dans \textit{Code Saturne} requiert d'avoir \href{https://gdal.org/download.html}{\textit{gdal}}, \href{https://proj.org/download.html}{\textit{proj}}, \href{http://www.libtiff.org/build.html#UNIX}{\textit{libtif}} et \href{https://www.sqlite.org/download.html}{\textit{sqlite}} (prendre `sqlite-autoconf-XXX.gz`).
 
 Voici les lignes de commandes à rentrer pour installer ces librairies:
 \begin{lstlisting}[numbers=none]
