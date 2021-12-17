@@ -76,6 +76,23 @@ Lors de son exécution, le script \textit{extract.py} "unzip" depuis le dossier 
 A l'aide du logiciel \textit{Qgis}, ce script extrait l'empreinte au sol des bâtiments ainsi que leur hauteur. Ces informations sont stockées dans des fichiers shapefile d'extension ".shp" eux mêmes placés dans le dossier \textit{shapefile}.  \\
 Le script \textit{extract.py} extrait également la rugosité du sol de la zone étudiée à partir d'un fichier situé dans le dossier \textit{rugosity.} Il sauvergarde cette information dans un fichier de format ".tif" placé dans le dossier \textit{CASE$\_$RUN/SRC}. 
 
+\begin{figure}[h!]
+  \begin{subfigure}[t]{0.475\textwidth}
+  	\centering
+    \includegraphics[width=0.6\textwidth]{./images/qgis_buildings.png}
+    \caption{Bâtiments extraits à l'aide de \textit{Qgis}}
+    \label{fig-a}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.475\textwidth}
+  	\centering
+    \includegraphics[width=0.6\textwidth]{./images/qgis_rugosity.png}
+    \caption{Bâtiments et rugosité extraits à l'aide de \textit{Qgis}}
+    \label{fig-b}
+  \end{subfigure}
+  \caption{Illustration de l'étape d'extraction} 
+  \label{fig:main}
+\end{figure}
+
 \begin{lstlisting}[name=exec]
 echo "> $dash_line Reconstruction of the geometry and meshing $dash_line"
 cd ../create || exit
@@ -86,6 +103,30 @@ La deuxième étape est pris en charge par le paquet \textit{create} et consiste
 Le script \textit{shp$\_$to$\_$geometry} executé par \textit{Salome}, permet de reconstruire les bâtiments du quartier à partir de leur empreinte au sol et de leur hauteur, informations qui sont stockées dans les fichiers shapefile du dossier du même nom. \\
 Afin de simuler l'écoulement du vent dans le quartier créé, il faut également construire ce domaine fluide. Celui-ci résulte d'une opération booléenne entre un cylindre et le quartier 3D. \\
 Ce domaine fluide est ensuite maillé à l'aide du mailleur intégré à \textit{Salome}. Le maillage tétraédrique résultant est stocké dans le dossier \textit{mesh$\_$tetra}.
+
+\begin{figure}[h!]
+  \begin{subfigure}[t]{0.3\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/tetra_top.png}
+    \caption{Vue de dessus}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.3\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/tetra_bot.png}
+    \caption{Vue de dessous}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.3\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/tetra_buildings.png}
+    \caption{Vue de dessous centrée sur le bâtiment d'intérêt}
+  \end{subfigure}
+  \begin{subfigure}[t]{0.3\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/tetra_clipping.png}
+    \caption{Coupe transversale}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.3\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/tetra_clipping_zoom.png}
+    \caption{Coupe transversale centrée sur le bâtiment d'intérêt}
+  \end{subfigure}
+  \caption{Illustration de l'étape de création, maillages tetraédriques créés avec \textit{Salome}} 
+\end{figure}
 
 
 \begin{lstlisting}[name=exec]
@@ -104,6 +145,29 @@ echo "> $dash_line End of conversion of GMF format into MED format $dash_line ${
 \end{lstlisting}
 Le paquet \textit{convert} réalise une autre conversion grâce au script \textit{mesh$\_$to$\_$med.py}. Executé par \textit{Salome} il permet de transformer le maillage au format ".mesh" au format ".med" lisible par \textit{Code Saturne}.
 
+\begin{figure}[h!]
+  \begin{subfigure}[t]{0.3\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/hexa_top.png}
+    \caption{Vue de dessus}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.3\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/hexa_bot.png}
+    \caption{Vue de dessous}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.3\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/hexa_bot_zoom.png}
+    \caption{Vue de dessous centrée sur le bâtiment d'intérêt}
+  \end{subfigure}
+  \begin{subfigure}[t]{0.3\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/hexa_clipping.png}
+    \caption{Coupe transversale}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.3\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/hexa_clipping_zoom.png}
+    \caption{Coupe transversale centrée sur le bâtiment d'intérêt}
+  \end{subfigure}
+  \caption{Illustration de l'étape de conversion, maillages hexaédriques convertis avec \textit{MeshGems}} 
+\end{figure}
 
 \begin{lstlisting}[name=exec]
 echo "> $dash_line Preparing computations $dash_line"
@@ -161,5 +225,111 @@ echo "$equal_line WIND_my_STUDY $equal_line ${NEWLINE}"
 Ce dernier bloc de code est dédié à la gestion des fichiers. \\
 Les lignes 39 à 49 permettent à l'utilisateur de conserver ou de supprimer le dossier \textit{RUN$\_$ATMO$\_$STUDY}. S'il est conservé, la date et l'heure actuelle sont ajoutées à la fin du nom du dossier. Cette étape est nécessaire car \textit{Code Saturne} ne réalise pas de simulation s'il existe déjà un dossier \textit{RUN$\_$ATMO$\_$STUDY}.\\
 Les lignes 50 à 60 permettent d'effacer les fichiers situés dans le dossier \textit{MESH} et de réinitialiser le contenu du fichier \textit{study$\_$manager$\_$config.xml} grâce au script \textit{clean.py}.
+
+\begin{figure}[h!]
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/3D_District/top_view_1.png}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/3D_District/top_view_2.png}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/3D_District/top_view_3.png}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/3D_District/top_view_4.png}
+  \end{subfigure}
+  
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/3D_District/flat_view_1.png}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/3D_District/flat_view_2.png}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/3D_District/flat_view_3.png}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/3D_District/flat_view_4.png}
+  \end{subfigure}
+\caption{Visuels produits à l'aide du paquet \textit{display}, représentation du quartier en 3D} 
+\end{figure}
+
+
+
+\begin{figure}[h!]
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/mesh_stream/top_view_1.png}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/mesh_stream/top_view_2.png}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/mesh_stream/top_view_3.png}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/mesh_stream/top_view_4.png}
+  \end{subfigure}
+  
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/mesh_stream/flat_view_1.png}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/mesh_stream/flat_view_2.png}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/mesh_stream/flat_view_3.png}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.2\textwidth}
+    \includegraphics[width=0.8\textwidth]{./images/POST/mesh_stream/flat_view_4.png}
+  \end{subfigure}
+\caption{Visuels produits à l'aide du paquet \textit{display}, visualisation des lignes de courants sur le maillage.} 
+\end{figure}
+
+
+\begin{figure}[h!]
+  \begin{subfigure}[t]{0.45\textwidth}
+  	\centering
+    \includegraphics[width=0.8\textwidth]{./images/POST/x_velocity/velocity_slice_x_theta_000}
+    \caption{0 \degree}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.45\textwidth}
+  \centering
+    \includegraphics[width=0.8\textwidth]{./images/POST/x_velocity/velocity_slice_x_theta_060}
+    \caption{60 \degree}
+  \end{subfigure}
+  
+  
+  \begin{subfigure}[t]{0.45\textwidth}
+  \centering
+    \includegraphics[width=0.8\textwidth]{./images/POST/x_velocity/velocity_slice_x_theta_120}
+    \caption{120 \degree}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.45\textwidth}
+  \centering
+    \includegraphics[width=0.8\textwidth]{./images/POST/x_velocity/velocity_slice_x_theta_180}
+    \caption{180 \degree}
+  \end{subfigure}
+  
+  \begin{subfigure}[t]{0.45\textwidth}
+  \centering
+    \includegraphics[width=0.8\textwidth]{./images/POST/x_velocity/velocity_slice_x_theta_240}
+    \caption{240 \degree}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.45\textwidth}
+  \centering
+    \includegraphics[width=0.8\textwidth]{./images/POST/x_velocity/velocity_slice_x_theta_300}
+    \caption{300 \degree}
+  \end{subfigure} 
+  
+\caption{Visuels produits à l'aide du paquet \textit{display}, visualisation des profils de vitesse sur une coupe et pour différentes incidences de vent.} 
+\end{figure}
+
+
+
+
+
+
+
 
 

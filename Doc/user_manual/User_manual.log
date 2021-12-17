@@ -1,23 +1,10 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.19 (TeX Live 2019/dev/Debian) (preloaded format=pdflatex 2021.10.27)  16 DEC 2021 17:03
+This is pdfTeX, Version 3.14159265-2.6-1.40.19 (TeX Live 2019/dev/Debian) (preloaded format=pdflatex 2021.10.27)  17 DEC 2021 16:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **User_manual.tex
 (./User_manual.tex
 LaTeX2e <2018-12-01>
-
-! LaTeX Error: Missing \begin{document}.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.1 l
-     \documentclass[12pt]{article}
-You're in trouble here.  Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-Missing character: There is no l in font nullfont!
 (/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
 Document Class: article 2018/09/03 v1.4i Standard LaTeX document class
 (/usr/share/texlive/texmf-dist/tex/latex/base/size12.clo
@@ -29,17 +16,12 @@ File: size12.clo 2018/09/03 v1.4i Standard LaTeX file (size option)
 \c@subsubsection=\count83
 \c@paragraph=\count84
 \c@subparagraph=\count85
-
-Overfull \hbox (20.0pt too wide) in paragraph at lines 1--274
-[]
- []
-
 \c@figure=\count86
 \c@table=\count87
 \abovecaptionskip=\skip41
 \belowcaptionskip=\skip42
 \bibindent=\dimen102
-[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}])
+)
 (/usr/share/texlive/texmf-dist/tex/latex/import/import.sty
 Package: import 2009/03/23  v 5.1
 )
@@ -511,36 +493,63 @@ File: lstlang1.sty 2018/09/02 1.7 listings language file
 (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2018/09/02 1.7 listings language file
 )
-(./User_manual.aux)
+(/usr/share/texlive/texmf-dist/tex/latex/caption/subcaption.sty
+Package: subcaption 2018/05/01 v1.1-162 Sub-captions (AR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2018/10/06 v3.3-154 Customizing captions (AR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2018/09/12 v1.8c caption3 kernel (AR)
+Package caption3 Info: TeX engine: e-TeX on input line 64.
+\captionmargin=\dimen160
+\captionmargin@=\dimen161
+\captionwidth=\dimen162
+\caption@tempdima=\dimen163
+\caption@indent=\dimen164
+\caption@parindent=\dimen165
+\caption@hangindent=\dimen166
+)
+\c@caption@flags=\count126
+\c@ContinuedFloat=\count127
+Package caption Info: hyperref package is loaded.
+Package caption Info: listings package is loaded.
+)
+\c@subfigure=\count128
+\c@subtable=\count129
+)
+(/usr/share/texlive/texmf-dist/tex/latex/was/gensymb.sty
+Package: gensymb 2003/07/02 v1.0 (WaS)
+) (./User_manual.aux)
 \openout1 = `User_manual.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 61.
-LaTeX Font Info:    ... okay on input line 61.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count126
-\scratchdimen=\dimen160
+\scratchcounter=\count130
+\scratchdimen=\dimen167
 \scratchbox=\box40
-\nofMPsegments=\count127
-\nofMParguments=\count128
+\nofMPsegments=\count131
+\nofMParguments=\count132
 \everyMPshowfont=\toks28
-\MPscratchCnt=\count129
-\MPscratchDim=\dimen161
-\MPnumerator=\count130
-\makeMPintoPDFobject=\count131
+\MPscratchCnt=\count133
+\MPscratchDim=\dimen168
+\MPnumerator=\count134
+\makeMPintoPDFobject=\count135
 \everyMPtoPDFconversion=\toks29
 ) (/usr/share/texlive/texmf-dist/tex/latex/oberdiek/epstopdf-base.sty
 Package: epstopdf-base 2016/05/15 v2.6 Base part for package epstopdf
@@ -560,7 +569,7 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
 \AtBeginShipoutBox=\box41
-Package hyperref Info: Link coloring ON on input line 61.
+Package hyperref Info: Link coloring ON on input line 62.
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2016/05/21 v2.44 Cross-referencing by name of section
@@ -568,28 +577,42 @@ Package: nameref 2016/05/21 v2.44 Cross-referencing by name of section
 (/usr/share/texlive/texmf-dist/tex/generic/oberdiek/gettitlestring.sty
 Package: gettitlestring 2016/05/16 v1.5 Cleanup title references (HO)
 )
-\c@section@level=\count132
+\c@section@level=\count136
 )
-LaTeX Info: Redefining \ref on input line 61.
-LaTeX Info: Redefining \pageref on input line 61.
-LaTeX Info: Redefining \nameref on input line 61.
+LaTeX Info: Redefining \ref on input line 62.
+LaTeX Info: Redefining \pageref on input line 62.
+LaTeX Info: Redefining \nameref on input line 62.
 
 (./User_manual.out) (./User_manual.out)
 \@outlinefile=\write4
 \openout4 = `User_manual.out'.
 
  ABD: EveryShipout initializing macros
-\c@lstlisting=\count133
+\c@lstlisting=\count137
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
+LaTeX Info: Redefining \celsius on input line 62.
+Package gensymb Info: Faking symbols for \degree and \celsius on input line 62.
+
+
+
+Package gensymb Warning: Not defining \perthousand.
+
+LaTeX Info: Redefining \ohm on input line 62.
+Package gensymb Info: Using \Omega for \ohm on input line 62.
+
+Package gensymb Warning: Not defining \micro.
 
 (./chapters/cover.tex
-<./images/WMR_LOGO.png, id=99, 284.53302pt x 84.82692pt>
+<./images/WMR_LOGO.png, id=95, 284.53302pt x 84.82692pt>
 File: ./images/WMR_LOGO.png Graphic file (type png)
 <use ./images/WMR_LOGO.png>
 Package pdftex.def Info: ./images/WMR_LOGO.png  used on input line 6.
 (pdftex.def)             Requested size: 284.53232pt x 84.8267pt.
  [1
 
- <./images/WMR_LOGO.png>]) (./User_manual.toc
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./images/WMR_LOGO.png>]) (
+./User_manual.toc
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <12> on input line 3.
 LaTeX Font Info:    External font `cmex10' loaded for size
@@ -604,7 +627,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.65 \newpage
+l.66 \newpage
               [1] (./chapters/presentation.tex) (./chapters/architecture.tex
 Underfull \hbox (badness 10000) in paragraph at lines 2--1
 
@@ -614,7 +637,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 2--1
 
 pdfTeX warning: /usr/bin/pdflatex (file ./images/architecture.pdf): PDF inclusi
 on: found PDF version <1.7>, but at most version <1.5> allowed
-<./images/architecture.pdf, id=136, 542.025pt x 722.7pt>
+<./images/architecture.pdf, id=134, 542.025pt x 722.7pt>
 File: ./images/architecture.pdf Graphic file (type pdf)
 <use ./images/architecture.pdf>
 Package pdftex.def Info: ./images/architecture.pdf  used on input line 4.
@@ -689,54 +712,295 @@ or  <return>  to continue without it.
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
 nput line 55.
 [7]
-Overfull \hbox (183.5964pt too wide) in paragraph at lines 96--97
+<./images/qgis_buildings.png, id=240, 799.98875pt x 820.06375pt>
+File: ./images/qgis_buildings.png Graphic file (type png)
+<use ./images/qgis_buildings.png>
+Package pdftex.def Info: ./images/qgis_buildings.png  used on input line 82.
+(pdftex.def)             Requested size: 156.7536pt x 160.68134pt.
+<./images/qgis_rugosity.png, id=241, 445.665pt x 444.66125pt>
+File: ./images/qgis_rugosity.png Graphic file (type png)
+<use ./images/qgis_rugosity.png>
+Package pdftex.def Info: ./images/qgis_rugosity.png  used on input line 88.
+(pdftex.def)             Requested size: 156.7536pt x 156.40047pt.
+ [8 <./images/qgis_buildings.png> <./images/qgis_rugosity.png>]
+<./images/tetra_top.png, id=268, 522.95375pt x 507.8975pt>
+File: ./images/tetra_top.png Graphic file (type png)
+<use ./images/tetra_top.png>
+Package pdftex.def Info: ./images/tetra_top.png  used on input line 109.
+(pdftex.def)             Requested size: 132.00185pt x 128.19855pt.
+<./images/tetra_bot.png, id=269, 661.47125pt x 676.5275pt>
+File: ./images/tetra_bot.png Graphic file (type png)
+<use ./images/tetra_bot.png>
+Package pdftex.def Info: ./images/tetra_bot.png  used on input line 113.
+(pdftex.def)             Requested size: 132.00185pt x 135.00372pt.
+<./images/tetra_buildings.png, id=270, 678.535pt x 680.5425pt>
+File: ./images/tetra_buildings.png Graphic file (type png)
+<use ./images/tetra_buildings.png>
+Package pdftex.def Info: ./images/tetra_buildings.png  used on input line 117.
+(pdftex.def)             Requested size: 132.00185pt x 132.38853pt.
+<./images/tetra_clipping.png, id=271, 1153.30875pt x 661.47125pt>
+File: ./images/tetra_clipping.png Graphic file (type png)
+<use ./images/tetra_clipping.png>
+Package pdftex.def Info: ./images/tetra_clipping.png  used on input line 121.
+(pdftex.def)             Requested size: 132.00185pt x 75.69919pt.
+<./images/tetra_clipping_zoom.png, id=272, 975.645pt x 672.5125pt>
+File: ./images/tetra_clipping_zoom.png Graphic file (type png)
+<use ./images/tetra_clipping_zoom.png>
+Package pdftex.def Info: ./images/tetra_clipping_zoom.png  used on input line 1
+25.
+(pdftex.def)             Requested size: 132.00185pt x 90.98024pt.
+
+Overfull \hbox (183.5964pt too wide) in paragraph at lines 137--138
 [][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][] 
  []
 
-[8]
-Overfull \hbox (109.49576pt too wide) in paragraph at lines 103--104
+
+Overfull \hbox (109.49576pt too wide) in paragraph at lines 144--145
 [][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][] 
  []
 
-
-Overfull \hbox (28.2338pt too wide) in paragraph at lines 125--128
+[9 <./images/tetra_top.png> <./images/tetra_bot.png> <./images/tetra_buildings.
+png> <./images/tetra_clipping.png> <./images/tetra_clipping_zoom.png>]
+<./images/hexa_top.png, id=292, 648.4225pt x 666.49pt>
+File: ./images/hexa_top.png Graphic file (type png)
+<use ./images/hexa_top.png>
+Package pdftex.def Info: ./images/hexa_top.png  used on input line 150.
+(pdftex.def)             Requested size: 132.00185pt x 135.67537pt.
+<./images/hexa_bot.png, id=293, 750.805pt x 769.87625pt>
+File: ./images/hexa_bot.png Graphic file (type png)
+<use ./images/hexa_bot.png>
+Package pdftex.def Info: ./images/hexa_bot.png  used on input line 154.
+(pdftex.def)             Requested size: 132.00185pt x 135.35297pt.
+<./images/hexa_bot_zoom.png, id=294, 839.135pt x 770.88pt>
+File: ./images/hexa_bot_zoom.png Graphic file (type png)
+<use ./images/hexa_bot_zoom.png>
+Package pdftex.def Info: ./images/hexa_bot_zoom.png  used on input line 158.
+(pdftex.def)             Requested size: 132.00185pt x 121.26132pt.
+<./images/hexa_clipping.png, id=295, 918.43124pt x 757.83125pt>
+File: ./images/hexa_clipping.png Graphic file (type png)
+<use ./images/hexa_clipping.png>
+Package pdftex.def Info: ./images/hexa_clipping.png  used on input line 162.
+(pdftex.def)             Requested size: 132.00185pt x 108.91716pt.
+<./images/hexa_clipping_zoom.png, id=296, 829.0975pt x 689.57625pt>
+File: ./images/hexa_clipping_zoom.png Graphic file (type png)
+<use ./images/hexa_clipping_zoom.png>
+Package pdftex.def Info: ./images/hexa_clipping_zoom.png  used on input line 16
+6.
+(pdftex.def)             Requested size: 132.00185pt x 109.7873pt.
+ [10 <./images/hexa_top.png> <./images/hexa_bot.png> <./images/hexa_bot_zoom.pn
+g> <./images/hexa_clipping.png> <./images/hexa_clipping_zoom.png>]
+Overfull \hbox (28.2338pt too wide) in paragraph at lines 189--192
 \OT1/cmr/m/n/12 La ligne 33 in-dique ^^Ra \OT1/cmr/m/it/12 Code Sat-urne \OT1/c
 mr/m/n/12 d'effectuer les sim-u-la-tions param^^Setr^^Sees dans le fichier \OT1
 /cmr/m/it/12 study$[]$manager$[]$config.xml\OT1/cmr/m/n/12 . 
  []
 
-[9]) [10]
-Package atveryend Info: Empty hook `BeforeClearDocument' on input line 72.
-Package atveryend Info: Empty hook `AfterLastShipout' on input line 72.
+[11]
+<./images/POST/3D_District/top_view_1.png, id=351, 1003.75pt x 1003.75pt>
+File: ./images/POST/3D_District/top_view_1.png Graphic file (type png)
+<use ./images/POST/3D_District/top_view_1.png>
+Package pdftex.def Info: ./images/POST/3D_District/top_view_1.png  used on inpu
+t line 231.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/3D_District/top_view_2.png, id=352, 1003.75pt x 1003.75pt>
+File: ./images/POST/3D_District/top_view_2.png Graphic file (type png)
+<use ./images/POST/3D_District/top_view_2.png>
+Package pdftex.def Info: ./images/POST/3D_District/top_view_2.png  used on inpu
+t line 234.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/3D_District/top_view_3.png, id=353, 1003.75pt x 1003.75pt>
+File: ./images/POST/3D_District/top_view_3.png Graphic file (type png)
+<use ./images/POST/3D_District/top_view_3.png>
+Package pdftex.def Info: ./images/POST/3D_District/top_view_3.png  used on inpu
+t line 237.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/3D_District/top_view_4.png, id=354, 1003.75pt x 1003.75pt>
+File: ./images/POST/3D_District/top_view_4.png Graphic file (type png)
+<use ./images/POST/3D_District/top_view_4.png>
+Package pdftex.def Info: ./images/POST/3D_District/top_view_4.png  used on inpu
+t line 240.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/3D_District/flat_view_1.png, id=355, 1003.75pt x 1003.75pt>
+File: ./images/POST/3D_District/flat_view_1.png Graphic file (type png)
+<use ./images/POST/3D_District/flat_view_1.png>
+Package pdftex.def Info: ./images/POST/3D_District/flat_view_1.png  used on inp
+ut line 244.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/3D_District/flat_view_2.png, id=356, 1003.75pt x 1003.75pt>
+File: ./images/POST/3D_District/flat_view_2.png Graphic file (type png)
+<use ./images/POST/3D_District/flat_view_2.png>
+Package pdftex.def Info: ./images/POST/3D_District/flat_view_2.png  used on inp
+ut line 247.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/3D_District/flat_view_3.png, id=357, 1003.75pt x 1003.75pt>
+File: ./images/POST/3D_District/flat_view_3.png Graphic file (type png)
+<use ./images/POST/3D_District/flat_view_3.png>
+Package pdftex.def Info: ./images/POST/3D_District/flat_view_3.png  used on inp
+ut line 250.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/3D_District/flat_view_4.png, id=358, 1003.75pt x 1003.75pt>
+File: ./images/POST/3D_District/flat_view_4.png Graphic file (type png)
+<use ./images/POST/3D_District/flat_view_4.png>
+Package pdftex.def Info: ./images/POST/3D_District/flat_view_4.png  used on inp
+ut line 253.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/mesh_stream/top_view_1.png, id=359, 1003.75pt x 1003.75pt>
+File: ./images/POST/mesh_stream/top_view_1.png Graphic file (type png)
+<use ./images/POST/mesh_stream/top_view_1.png>
+Package pdftex.def Info: ./images/POST/mesh_stream/top_view_1.png  used on inpu
+t line 262.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/mesh_stream/top_view_2.png, id=360, 1003.75pt x 1003.75pt>
+File: ./images/POST/mesh_stream/top_view_2.png Graphic file (type png)
+<use ./images/POST/mesh_stream/top_view_2.png>
+Package pdftex.def Info: ./images/POST/mesh_stream/top_view_2.png  used on inpu
+t line 265.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/mesh_stream/top_view_3.png, id=361, 1003.75pt x 1003.75pt>
+File: ./images/POST/mesh_stream/top_view_3.png Graphic file (type png)
+<use ./images/POST/mesh_stream/top_view_3.png>
+Package pdftex.def Info: ./images/POST/mesh_stream/top_view_3.png  used on inpu
+t line 268.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/mesh_stream/top_view_4.png, id=362, 1003.75pt x 1003.75pt>
+File: ./images/POST/mesh_stream/top_view_4.png Graphic file (type png)
+<use ./images/POST/mesh_stream/top_view_4.png>
+Package pdftex.def Info: ./images/POST/mesh_stream/top_view_4.png  used on inpu
+t line 271.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/mesh_stream/flat_view_1.png, id=363, 1003.75pt x 1003.75pt>
+File: ./images/POST/mesh_stream/flat_view_1.png Graphic file (type png)
+<use ./images/POST/mesh_stream/flat_view_1.png>
+Package pdftex.def Info: ./images/POST/mesh_stream/flat_view_1.png  used on inp
+ut line 275.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/mesh_stream/flat_view_2.png, id=364, 1003.75pt x 1003.75pt>
+File: ./images/POST/mesh_stream/flat_view_2.png Graphic file (type png)
+<use ./images/POST/mesh_stream/flat_view_2.png>
+Package pdftex.def Info: ./images/POST/mesh_stream/flat_view_2.png  used on inp
+ut line 278.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/mesh_stream/flat_view_3.png, id=365, 1003.75pt x 1003.75pt>
+File: ./images/POST/mesh_stream/flat_view_3.png Graphic file (type png)
+<use ./images/POST/mesh_stream/flat_view_3.png>
+Package pdftex.def Info: ./images/POST/mesh_stream/flat_view_3.png  used on inp
+ut line 281.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/mesh_stream/flat_view_4.png, id=366, 1003.75pt x 1003.75pt>
+File: ./images/POST/mesh_stream/flat_view_4.png Graphic file (type png)
+<use ./images/POST/mesh_stream/flat_view_4.png>
+Package pdftex.def Info: ./images/POST/mesh_stream/flat_view_4.png  used on inp
+ut line 284.
+(pdftex.def)             Requested size: 87.99898pt x 87.99025pt.
+<./images/POST/x_velocity/velocity_slice_x_theta_000.png, id=367, 1003.75pt x 1
+003.75pt>
+File: ./images/POST/x_velocity/velocity_slice_x_theta_000.png Graphic file (typ
+e png)
+<use ./images/POST/x_velocity/velocity_slice_x_theta_000.png>
+Package pdftex.def Info: ./images/POST/x_velocity/velocity_slice_x_theta_000.pn
+g  used on input line 293.
+(pdftex.def)             Requested size: 197.9994pt x 197.98956pt.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <10.95> on input line 294.
+<./images/POST/x_velocity/velocity_slice_x_theta_060.png, id=368, 1003.75pt x 1
+003.75pt>
+File: ./images/POST/x_velocity/velocity_slice_x_theta_060.png Graphic file (typ
+e png)
+<use ./images/POST/x_velocity/velocity_slice_x_theta_060.png>
+Package pdftex.def Info: ./images/POST/x_velocity/velocity_slice_x_theta_060.pn
+g  used on input line 298.
+(pdftex.def)             Requested size: 197.9994pt x 197.98956pt.
+<./images/POST/x_velocity/velocity_slice_x_theta_120.png, id=369, 1003.75pt x 1
+003.75pt>
+File: ./images/POST/x_velocity/velocity_slice_x_theta_120.png Graphic file (typ
+e png)
+<use ./images/POST/x_velocity/velocity_slice_x_theta_120.png>
+Package pdftex.def Info: ./images/POST/x_velocity/velocity_slice_x_theta_120.pn
+g  used on input line 305.
+(pdftex.def)             Requested size: 197.9994pt x 197.98956pt.
+<./images/POST/x_velocity/velocity_slice_x_theta_180.png, id=370, 1003.75pt x 1
+003.75pt>
+File: ./images/POST/x_velocity/velocity_slice_x_theta_180.png Graphic file (typ
+e png)
+<use ./images/POST/x_velocity/velocity_slice_x_theta_180.png>
+Package pdftex.def Info: ./images/POST/x_velocity/velocity_slice_x_theta_180.pn
+g  used on input line 310.
+(pdftex.def)             Requested size: 197.9994pt x 197.98956pt.
+<./images/POST/x_velocity/velocity_slice_x_theta_240.png, id=371, 1003.75pt x 1
+003.75pt>
+File: ./images/POST/x_velocity/velocity_slice_x_theta_240.png Graphic file (typ
+e png)
+<use ./images/POST/x_velocity/velocity_slice_x_theta_240.png>
+Package pdftex.def Info: ./images/POST/x_velocity/velocity_slice_x_theta_240.pn
+g  used on input line 316.
+(pdftex.def)             Requested size: 197.9994pt x 197.98956pt.
+<./images/POST/x_velocity/velocity_slice_x_theta_300.png, id=372, 1003.75pt x 1
+003.75pt>
+File: ./images/POST/x_velocity/velocity_slice_x_theta_300.png Graphic file (typ
+e png)
+<use ./images/POST/x_velocity/velocity_slice_x_theta_300.png>
+Package pdftex.def Info: ./images/POST/x_velocity/velocity_slice_x_theta_300.pn
+g  used on input line 321.
+(pdftex.def)             Requested size: 197.9994pt x 197.98956pt.
+
+
+LaTeX Warning: Float too large for page by 23.76865pt on input line 326.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+) [12 <./images/POST/3D_District/top_view_1.png (PNG copy)> <./images/POST/3D_D
+istrict/top_view_2.png (PNG copy)> <./images/POST/3D_District/top_view_3.png (P
+NG copy)> <./images/POST/3D_District/top_view_4.png (PNG copy)> <./images/POST/
+3D_District/flat_view_1.png (PNG copy)> <./images/POST/3D_District/flat_view_2.
+png (PNG copy)> <./images/POST/3D_District/flat_view_3.png (PNG copy)> <./image
+s/POST/3D_District/flat_view_4.png (PNG copy)> <./images/POST/mesh_stream/top_v
+iew_1.png (PNG copy)> <./images/POST/mesh_stream/top_view_2.png (PNG copy)> <./
+images/POST/mesh_stream/top_view_3.png (PNG copy)> <./images/POST/mesh_stream/t
+op_view_4.png (PNG copy)> <./images/POST/mesh_stream/flat_view_1.png (PNG copy)
+> <./images/POST/mesh_stream/flat_view_2.png (PNG copy)> <./images/POST/mesh_st
+ream/flat_view_3.png (PNG copy)> <./images/POST/mesh_stream/flat_view_4.png (PN
+G copy)>]
+Package atveryend Info: Empty hook `BeforeClearDocument' on input line 73.
+ [13 <./images/POST/x_velocity/velocity_slice_x_theta_000.png (PNG copy)> <./im
+ages/POST/x_velocity/velocity_slice_x_theta_060.png (PNG copy)> <./images/POST/
+x_velocity/velocity_slice_x_theta_120.png (PNG copy)> <./images/POST/x_velocity
+/velocity_slice_x_theta_180.png (PNG copy)> <./images/POST/x_velocity/velocity_
+slice_x_theta_240.png (PNG copy)> <./images/POST/x_velocity/velocity_slice_x_th
+eta_300.png (PNG copy)>]
+Package atveryend Info: Empty hook `AfterLastShipout' on input line 73.
  (./User_manual.aux)
-Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 72.
-Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 72.
+Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 73.
+Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 73.
 Package rerunfilecheck Info: File `User_manual.out' has not changed.
 (rerunfilecheck)             Checksum: 08BC5C8113894F7713224D05B8020199;1707.
-Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 72.
+Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 73.
  ) 
 Here is how much of TeX's memory you used:
- 18107 strings out of 492615
- 343073 string characters out of 6131389
- 614602 words of memory out of 5000000
- 21584 multiletter control sequences out of 15000+600000
- 10210 words of font info for 36 fonts, out of 8000000 for 9000
+ 19465 strings out of 492615
+ 370749 string characters out of 6131389
+ 619612 words of memory out of 5000000
+ 22889 multiletter control sequences out of 15000+600000
+ 11472 words of font info for 40 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 55i,7n,56p,644b,1788s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 55i,8n,56p,644b,1789s stack positions out of 5000i,500n,10000p,200000b,80000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb></usr/sh
 are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmitt10.pfb></usr/share/t
-exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/
-texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-d
-ist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/font
-s/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type
-1/public/amsfonts/cm/cmti12.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
-ic/amsfonts/cm/cmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
-fonts/latxfont/lcircle1.pfb>
-Output written on User_manual.pdf (12 pages, 528418 bytes).
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmti12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt1
+2.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/latxfont/lcirc
+le1.pfb>
+Output written on User_manual.pdf (14 pages, 11896802 bytes).
 PDF statistics:
- 387 PDF objects out of 1000 (max. 8388607)
- 352 compressed objects within 4 object streams
- 146 named destinations out of 1000 (max. 500000)
- 199 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 463 PDF objects out of 1000 (max. 8388607)
+ 377 compressed objects within 4 object streams
+ 156 named destinations out of 1000 (max. 500000)
+ 369 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
 
-<WIND_my_SETUP  name="Allianz_Aix" computation_mode="standard">
+<WIND_my_SETUP  name="ENPC" computation_mode="standard">
     <extract>
         <parameters
-                    departement = "13"
-                    coordinates = "43.487205282680634, 5.340530391449802"
+                    departement = "77"
+                    coordinates = "48.841035775696206, 2.5877892638745905"
                     qgis_radius = "1000" />
     </extract>
     <create>
@@ -16,8 +16,8 @@
                     hexa_local_levels="13"/>
     </convert>
     <prepare>
-        <parameters iter_num="50"
-                    directions="0,60,20"
+        <parameters iter_num="2000"
+                    directions="0,20,20"
                     init_time_step="5"
                     max_CFL="5"/>
     </prepare>

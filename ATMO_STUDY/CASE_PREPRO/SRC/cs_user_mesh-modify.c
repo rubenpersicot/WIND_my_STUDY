@@ -294,7 +294,7 @@ cs_user_mesh_modify(cs_mesh_t  *mesh)
 
     int n_zones = 1;
     const char *sel_criteria[] = {"IO"};
-    const float zone_expansion[] = {1.3};
+    const float zone_expansion[] = {1.2};
     cs_mesh_extrude_face_info_t *efi = cs_mesh_extrude_face_info_create(mesh);
 
     cs_lnum_t n_faces;
