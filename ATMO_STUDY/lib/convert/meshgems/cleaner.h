@@ -1,8 +1,8 @@
 #ifndef __MESHGEMS_CLEANER_H__
 #define __MESHGEMS_CLEANER_H__
 
-#include <meshgems/meshgems.h>
-#include <meshgems/cleaner_short_names.h>
+#include "meshgems/meshgems.h"
+#include "meshgems/cleaner_short_names.h"
 
 /**
 

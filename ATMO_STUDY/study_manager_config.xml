@@ -3,13 +3,46 @@
   <destination>/home/wind/code/WIND_my_STUDY/RUN_ATMO_STUDY/</destination>
   <study label="ATMO_STUDY" status="on">
     <case compute="on" label="CASE_PREPRO" post="on" run_id="prepro" status="on">
-      <prepro args="--mesh ENPC.med --param setup.xml --run-type 'mesh preprocess' --iter-num 50 --time-step 5 --Lmo  +0.000e00 --z0 0.1 --zref 10. --T0 20." label="prepro.py" status="on"/>
+      <prepro args="--mesh Safran.med --param setup.xml --run-type 'mesh preprocess' --iter-num 1000 --time-step 5 --Lmo  +0.000e00 --z0 0.1 --zref 10. --T0 20." label="prepro.py" status="on"/>
     </case>
-    <case compute="on" label="CASE_RUN" post="off" run_id="ENPC_theta_000" status="on">
-      <prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 50 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 000 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    <case compute="on" label="CASE_RUN" post="off" run_id="Safran_theta_000" status="on">
+      <prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 1000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 000 --zref 10. --T0 20." label="prepro.py" status="on"/>
     </case>
-    <case compute="on" label="CASE_PREPRO" post="on" run_id="prepro" status="on">
-      <prepro args="--mesh ENPC.med --param setup.xml --run-type 'mesh preprocess' --iter-num 2000 --time-step 5 --Lmo  +0.000e00 --z0 0.1 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    <case compute="on" label="CASE_RUN" post="off" run_id="Safran_theta_100" status="on">
+      <prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 1000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 100 --zref 10. --T0 20." label="prepro.py" status="on"/>
     </case>
-  <case compute="on" label="CASE_RUN" post="off" run_id="ENPC_theta_000" status="on"><prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 2000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 000 --zref 10. --T0 20." label="prepro.py" status="on"/></case></study>
+    <case compute="on" label="CASE_RUN" post="off" run_id="Safran_theta_120" status="on">
+      <prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 1000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 120 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    </case>
+    <case compute="on" label="CASE_RUN" post="off" run_id="Safran_theta_140" status="on">
+      <prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 1000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 140 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    </case>
+    <case compute="on" label="CASE_RUN" post="off" run_id="Safran_theta_160" status="on">
+      <prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 1000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 160 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    </case>
+    <case compute="on" label="CASE_RUN" post="off" run_id="Safran_theta_180" status="on">
+      <prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 1000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 180 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    </case>
+    <case compute="on" label="CASE_RUN" post="off" run_id="Safran_theta_200" status="on">
+      <prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 1000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 200 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    </case>
+    <case compute="on" label="CASE_RUN" post="off" run_id="Safran_theta_220" status="on">
+      <prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 1000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 220 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    </case>
+    <case compute="on" label="CASE_RUN" post="off" run_id="Safran_theta_240" status="on">
+      <prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 1000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 240 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    </case>
+    <case compute="on" label="CASE_RUN" post="off" run_id="Safran_theta_260" status="on">
+      <prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 1000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 260 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    </case>
+    <case compute="on" label="CASE_RUN" post="off" run_id="Safran_theta_280" status="on">
+      <prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 1000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 280 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    </case>
+    <case compute="on" label="CASE_RUN" post="off" run_id="Safran_theta_300" status="on">
+      <prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 1000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 300 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    </case>
+    <case compute="on" label="CASE_RUN" post="off" run_id="Safran_theta_320" status="on">
+      <prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 1000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 320 --zref 10. --T0 20." label="prepro.py" status="on"/>
+    </case>
+  <case compute="on" label="CASE_RUN" post="off" run_id="Safran_theta_340" status="on"><prepro args="--mesh mesh_output.csm --param setup.xml --iter-num 1000 --time-step 5 --max-Courant 5 --Lmo  +0.000e00 --z0 0.1 --teta 340 --zref 10. --T0 20." label="prepro.py" status="on"/></case></study>
 </studymanager>

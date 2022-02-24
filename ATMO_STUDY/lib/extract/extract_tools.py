@@ -10,7 +10,7 @@ __author__ = "Ruben Persicot"
 __credits__ = ["Antoine Brichot, Benoît Cuilhé, Ruben Persicot"]
 __license__ = "Not defined"
 __version__ = "1.0"
-__maintainer__ = "Ruben Persicot"
+__maintainer__ = "Antoine Brichot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 
@@ -22,6 +22,8 @@ import sys
 
 import shapefile
 from shapely.geometry import shape
+import geopandas as gpd
+import pandas as pd
 
 import processing
 from processing.core.Processing import Processing
@@ -227,6 +229,56 @@ def extract_intersection(layer_dict, input_layer, intersect_layer, output_layer)
                     'OUTPUT': os.path.join(path_qgis_output, output_layer + ".shp")})
 
 
+def assign_rugosity(rugo_layer):
+    """
+    Map CLC 18 zone to z0 rugosity value and saves new enhanced shapefile for postprocessing
+    z0 values are taken from reference :
+        ROUGHNESS LENGTH CLASSIFICATION OF CORINE LAND COVER CLASSES
+        Julieta Silva et al. doi=10.1.1.608.2707
+    @param rugo_layer: str
+        path to input rugosity layer from CLC18
+    """
+
+    rugosity_zones = {
+        # Continuous urban traffic
+        "111": 1.2,
+        # Broad-leaved forest, Coniferous forest, Mixed forest
+        "311": 0.75, "312": 0.75, "313": 0.75,
+        # Green urban areas, Transitional woodland/shrub, Burnt areas
+        "141": 0.6, "324": 0.6, "334": 0.6,
+        # Discontinuous urban fabric, Construction sites, Industrial or commercial units,
+        # Sport and leisure facilities, Port areas
+        "112": 0.5, "133": 0.5, "121": 0.5, "142": 0.5, "123": 0.5,
+        # Agro-forestry areas, Complex cultivation patterns, Land principally occupied by agriculture,
+        # with significant areas of natural vegetation
+        "242": 0.3, "243": 0.3, "244": 0.3,
+        # Annual crops associated with permanent crops, Fruit trees and berry plantations, Vineyard, Olive groves
+        "241": 0.1, "221": 0.1, "222": 0.1, "223": 0.1,
+        # Road and rail networks and associated land
+        "122": 0.075,
+        # Non-irrigated arable land, Permanently irrigated land, Rice fields, Salt marshes
+        "211": 0.05, "212": 0.05, "213": 0.05, "411": 0.05, "421": 0.05,
+        # Sclerophylous vegetation, Moors and heathland, Natural grassland, Pastures
+        "321": 0.03, "322": 0.03, "323": 0.03, "231": 0.03,
+        # Dump sites, Mineral extraction sites, Airports, Bare rock, Sparsely vegetated areas
+        "131": 0.005, "132": 0.005, "124": 0.005, "332": 0.005, "333": 0.005,
+        # Glaciers and perpetual snow
+        "335": 0.001,
+        # Peatbogs, Salines, Intertidal flats
+        "422": 0.0005, "412": 0.0005, "423": 0.0005,
+        # Beaches, dunes, and sand plains
+        "331": 0.0003,
+        # Water courses, Water bodies, Coastal lagoons, Estuaries, Sea and ocean
+        "511": 0.0, "512": 0.0, "523": 0.0, "522": 0.0, "521": 0.0,
+    }
+
+    rug_shp = gpd.read_file(rugo_layer)
+
+    rug_shp['rugosity'] = rug_shp['Code_18'].apply(lambda c: rugosity_zones[str(c)])
+
+    rug_shp.to_file(os.path.join(path_qgis_output, 'rugosity_new.shp'))
+
+
 def rasterize():
     """
     Convert a shapefile (rugosity.shp) to a tif file.
@@ -244,9 +296,16 @@ def rasterize():
     # rugosity (i.e a new rugosity.shp), you need to manualy create a new feature "CODE_CLC" by converting the
     # rugosity, which is a string, to an integer
     Processing.initialize()
+    # processing.run("gdal:rasterize",
+    #                {'INPUT': os.path.join(path_qgis_output, "rugosity.shp"),
+    #                 'FIELD': 'CODE_CLC', 'BURN': 0, 'UNITS': 0, 'WIDTH': 1000, 'HEIGHT': 1000,
+    #                 'EXTENT': "{},{},{},{} [EPSG:2154]".format(x_min, x_max, y_min, y_max),
+    #                 'NODATA': 0, 'OPTIONS': '', 'DATA_TYPE': 5, 'INIT': None, 'INVERT': False, 'EXTRA': '',
+    #                 'OUTPUT': os.path.join(path_data_run, "rugosity.tif")})
+
     processing.run("gdal:rasterize",
                    {'INPUT': os.path.join(path_qgis_output, "rugosity.shp"),
-                    'FIELD': 'CODE_CLC', 'BURN': 0, 'UNITS': 0, 'WIDTH': 1000, 'HEIGHT': 1000,
+                    'FIELD': 'CODE_18', 'BURN': 0, 'UNITS': 0, 'WIDTH': 1000, 'HEIGHT': 1000,
                     'EXTENT': "{},{},{},{} [EPSG:2154]".format(x_min, x_max, y_min, y_max),
                     'NODATA': 0, 'OPTIONS': '', 'DATA_TYPE': 5, 'INIT': None, 'INVERT': False, 'EXTRA': '',
                     'OUTPUT': os.path.join(path_data_run, "rugosity.tif")})

@@ -1,3 +1,5 @@
-max_height = 36.9
-district_radius = 1089.5992766074505
-salome_radius = 1458.5992766074505
+max_height = 25.383333333333333
+star_height = 15.429473684210528
+cylinder_height = 92.57684210526317
+district_radius = 742.01289727737
+salome_radius = 896.3076341194753

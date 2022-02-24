@@ -404,6 +404,29 @@ MESHGEMS_METHOD meshgems_status_t meshgems_cvm_size_specification_add_boundary_l
         meshgems_integer relative, meshgems_integer tag, meshgems_integer seed_type,
         meshgems_integer seed_idx, meshgems_integer seed_orientation);
 
+/**
+  * Add a growth constraint on a given mesh subdomain.
+  * @param s (in) : the size specification object.
+  * @param gradation (in) : the gradation (growth rate) of cell size in the subdomain
+  * @param hmin (in) : the minimum cell size in the subdomain
+  * @param hmax (in) : the maximum cell size in the subdomain
+  * @param seed_type (in) : integer containing the subdomain seed element type of the subdomain.
+  * @param seed_idx (in) : integer containing the subdomain seed element index of the subdomain.
+  * @param seed_orientation (in) : integer containing the subdomain seed element orientation of the subdomain
+  *                                    (normal is assumed to point toward the inside of the subdomain). Value can be
+  *                                    MESH_ORIENTATION_FORWARD or MESH_ORIENTATION_REVERSE.
+  * @return error code.
+  */
+MESHGEMS_METHOD meshgems_status_t
+meshgems_cvm_size_specification_add_growth_constraint_on_subdomain(
+    meshgems_cvm_size_specification_t *s,
+    meshgems_real gradation,
+    meshgems_real hmin,
+    meshgems_real hmax,
+    meshgems_integer seed_type,
+    meshgems_integer seed_idx,
+    meshgems_integer seed_orientation);
+
 struct meshgems_cvm_session_t_;
 
 /**

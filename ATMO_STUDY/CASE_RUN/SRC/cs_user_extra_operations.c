@@ -158,115 +158,115 @@ BEGIN_C_DECLS
 /*----------------------------------------------------------------------------
  * Creation of dat files containing the velocity measured for each Wind Box located around the star building
  *----------------------------------------------------------------------------*/
-void
-cs_user_extra_operations_initialize(cs_domain_t     *domain)
-{
-  const cs_mesh_t *m = domain->mesh;
-  cs_lnum_t n_zones = cs_volume_zone_n_zones();
-  const cs_mesh_quantities_t *mq = domain->mesh_quantities;
-  const int n_cells = m->n_cells;
-
-  bft_printf("INITIALIZE\n");
-
-  char file_name[256];
-  if (cs_glob_rank_id < 1) { /* Only the first rank write something */
-    bft_printf("dans le IF\n");
-    const char *prefix = "velocity_roof_";
-    int i;
-    FILE *f;
-    for(i=2; i<n_zones; i++)
-    {
-      const cs_zone_t *z = cs_volume_zone_by_id(i);
-      char *name = z->name;
-      strcpy(file_name, prefix);
-      strcat(file_name, name);
-      strcat(file_name, ".dat");
-      f = fopen(file_name,"a");
-      fprintf(f,"# N, Time, Mean_vel, x_vel, y_vel, z_vel\n");
-      fclose(f);
-    }
-  }
-
-}
+//void
+//cs_user_extra_operations_initialize(cs_domain_t     *domain)
+//{
+//  const cs_mesh_t *m = domain->mesh;
+//  cs_lnum_t n_zones = cs_volume_zone_n_zones();
+//  const cs_mesh_quantities_t *mq = domain->mesh_quantities;
+//  const int n_cells = m->n_cells;
+//
+//  bft_printf("INITIALIZE\n");
+//
+//  char file_name[256];
+//  if (cs_glob_rank_id < 1) { /* Only the first rank write something */
+//    bft_printf("dans le IF\n");
+//    const char *prefix = "velocity_roof_";
+//    int i;
+//    FILE *f;
+//    for(i=2; i<n_zones; i++)
+//    {
+//      const cs_zone_t *z = cs_volume_zone_by_id(i);
+//      char *name = z->name;
+//      strcpy(file_name, prefix);
+//      strcat(file_name, name);
+//      strcat(file_name, ".dat");
+//      f = fopen(file_name,"a");
+//      fprintf(f,"# N, Time, Mean_vel, x_vel, y_vel, z_vel\n");
+//      fclose(f);
+//    }
+//  }
+//
+//}
 
 
 /*----------------------------------------------------------------------------
  * Save data collected by each Wind Box
  *----------------------------------------------------------------------------*/
 
-void
-cs_user_extra_operations(cs_domain_t     *domain){
-{
-
-  /* Local variables */
-  int nt_cur = domain->time_step->nt_cur;
-
-  const cs_mesh_t *m = domain->mesh;
-  const cs_mesh_quantities_t *mq = domain->mesh_quantities;
-
-  const cs_real_t *cell_vol = mq->cell_vol;
-
-  int i;
-
-  cs_lnum_t n_zones = cs_volume_zone_n_zones();
-  for(i=2; i<n_zones; i++)
-  {
-
-    const cs_zone_t *z = cs_volume_zone_by_id(i);
-
-    /* Get physical fields */
-    const cs_real_3_t *vel = (cs_real_3_t *)CS_F_(vel)->val;
-
-    cs_real_t norm_vel = 0.;
-    cs_real_t x_vel = 0.;
-    cs_real_t y_vel = 0.;
-    cs_real_t z_vel = 0.;
-
-    /* Loop over elts of the zone */
-    for (cs_lnum_t elt_id = 0; elt_id < z->n_elts; elt_id++) {
-      const cs_lnum_t cell_id = z->elt_ids[elt_id];
-      norm_vel += cs_math_3_norm(vel[cell_id]) * cell_vol[cell_id];
-      x_vel += vel[cell_id][0] * cell_vol[cell_id];
-      y_vel += vel[cell_id][1] * cell_vol[cell_id];
-      z_vel += vel[cell_id][2] * cell_vol[cell_id];
-
-    }
-
-    /* Sum of values on all ranks (parallel calculations) */
-
-    cs_parall_sum(1, CS_DOUBLE, &norm_vel);
-    cs_parall_sum(1, CS_DOUBLE, &x_vel);
-    cs_parall_sum(1, CS_DOUBLE, &y_vel);
-    cs_parall_sum(1, CS_DOUBLE, &z_vel);
-
-    norm_vel /= z->measure;
-    x_vel /= z->measure;
-    y_vel /= z->measure;
-    z_vel /= z->measure;
-
-    /*  Write
-      ========*/
-
-    if (cs_glob_rank_id < 1) { /* Only the first rank write something */
-      char file_name[256];
-      FILE *f;
-      const char *prefix = "velocity_roof_";
-      char *name = z->name;
-      strcpy(file_name, prefix);
-      strcat(file_name, name);
-      strcat(file_name, ".dat");
-      f = fopen(file_name,"a");
-      fprintf(f,"%10d %12.8e %12.8e %12.8e %12.8e %12.8e\n",
-          domain->time_step->nt_cur,
-          domain->time_step->t_cur,
-          norm_vel,
-          x_vel,
-          y_vel,
-          z_vel);
-      fclose(f);
-    }
-  }
-}
+//void
+//cs_user_extra_operations(cs_domain_t     *domain){
+//{
+//
+//  /* Local variables */
+//  int nt_cur = domain->time_step->nt_cur;
+//
+//  const cs_mesh_t *m = domain->mesh;
+//  const cs_mesh_quantities_t *mq = domain->mesh_quantities;
+//
+//  const cs_real_t *cell_vol = mq->cell_vol;
+//
+//  int i;
+//
+//  cs_lnum_t n_zones = cs_volume_zone_n_zones();
+//  for(i=2; i<n_zones; i++)
+//  {
+//
+//    const cs_zone_t *z = cs_volume_zone_by_id(i);
+//
+//    /* Get physical fields */
+//    const cs_real_3_t *vel = (cs_real_3_t *)CS_F_(vel)->val;
+//
+//    cs_real_t norm_vel = 0.;
+//    cs_real_t x_vel = 0.;
+//    cs_real_t y_vel = 0.;
+//    cs_real_t z_vel = 0.;
+//
+//    /* Loop over elts of the zone */
+//    for (cs_lnum_t elt_id = 0; elt_id < z->n_elts; elt_id++) {
+//      const cs_lnum_t cell_id = z->elt_ids[elt_id];
+//      norm_vel += cs_math_3_norm(vel[cell_id]) * cell_vol[cell_id];
+//      x_vel += vel[cell_id][0] * cell_vol[cell_id];
+//      y_vel += vel[cell_id][1] * cell_vol[cell_id];
+//      z_vel += vel[cell_id][2] * cell_vol[cell_id];
+//
+//    }
+//
+//    /* Sum of values on all ranks (parallel calculations) */
+//
+//    cs_parall_sum(1, CS_DOUBLE, &norm_vel);
+//    cs_parall_sum(1, CS_DOUBLE, &x_vel);
+//    cs_parall_sum(1, CS_DOUBLE, &y_vel);
+//    cs_parall_sum(1, CS_DOUBLE, &z_vel);
+//
+//    norm_vel /= z->measure;
+//    x_vel /= z->measure;
+//    y_vel /= z->measure;
+//    z_vel /= z->measure;
+//
+//    /*  Write
+//      ========*/
+//
+//    if (cs_glob_rank_id < 1) { /* Only the first rank write something */
+//      char file_name[256];
+//      FILE *f;
+//      const char *prefix = "velocity_roof_";
+//      char *name = z->name;
+//      strcpy(file_name, prefix);
+//      strcat(file_name, name);
+//      strcat(file_name, ".dat");
+//      f = fopen(file_name,"a");
+//      fprintf(f,"%10d %12.8e %12.8e %12.8e %12.8e %12.8e\n",
+//          domain->time_step->nt_cur,
+//          domain->time_step->t_cur,
+//          norm_vel,
+//          x_vel,
+//          y_vel,
+//          z_vel);
+//      fclose(f);
+//    }
+//  }
+//}
 
 //{
 //  /* get total number of fields */
@@ -331,7 +331,7 @@ cs_user_extra_operations(cs_domain_t     *domain){
 //  int nt_max = domain->time_step->nt_max;
 //
 //}
-}
+//}
 /*----------------------------------------------------------------------------*/
 
 END_C_DECLS

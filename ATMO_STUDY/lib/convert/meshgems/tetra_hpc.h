@@ -15,6 +15,60 @@
 #include <meshgems/cvm.h>
 
 /**
+ * Opaque type to store size_specification data.
+ */
+typedef meshgems_cvm_size_specification_t meshgems_tetra_hpc_size_specification_t;
+
+/**
+ * Simple size specification constructor.
+ * @param ctx (in) : the parent context.
+ * @return a new size specification object or NULL.
+ *
+ * MESHGEMS_METHOD meshgems_tetra_hpc_size_specification_t *meshgems_tetra_hpc_size_specification_new(
+ *       meshgems_context_t *ctx);
+ *
+ */
+#define meshgems_tetra_hpc_size_specification_new                              \
+        meshgems_cvm_size_specification_new
+
+/**
+ * Size specification destructor.
+ *
+ * MESHGEMS_METHOD void meshgems_tetra_hpc_size_specification_delete(
+        meshgems_tetra_hpc_size_specification_t *s);
+ *
+ */
+#define meshgems_tetra_hpc_size_specification_delete                           \
+        meshgems_cvm_size_specification_delete
+
+/**
+  * Add a growth constraint on a given mesh subdomain.
+  * @param s (in) : the size specification object.
+  * @param gradation (in) : the gradation (growth rate) of cell size in the subdomain
+  * @param hmin (in) : the minimum cell size in the subdomain
+  * @param hmax (in) : the maximum cell size in the subdomain
+  * @param seed_type (in) : integer containing the subdomain seed element type of the subdomain.
+  * @param seed_idx (in) : integer containing the subdomain seed element index of the subdomain.
+  * @param seed_orientation (in) : integer containing the subdomain seed element orientation of the subdomain
+  *                                    (normal is assumed to point toward the inside of the subdomain). Value can be
+  *                                    MESH_ORIENTATION_FORWARD or MESH_ORIENTATION_REVERSE.
+  * @return error code.
+  * 
+  * MESHGEMS_METHOD meshgems_status_t meshgems_cvm_size_specification_add_growth_constraint_on_subdomain(
+  *      meshgems_cvm_size_specification_t *s,
+  *      meshgems_real gradation,
+  *      meshgems_real hmin,
+  *      meshgems_real hmax,
+  *      meshgems_integer seed_type,
+  *      meshgems_integer seed_idx,
+  *      meshgems_integer seed_orientation);
+  * 
+  */
+#define meshgems_tetra_hpc_size_specification_add_growth_constraint_on_subdomain \
+        meshgems_cvm_size_specification_add_growth_constraint_on_subdomain
+
+
+/**
  * Opaque type to store session data.
  */
 typedef meshgems_cvm_session_t meshgems_tetra_hpc_session_t;
@@ -147,6 +201,20 @@ typedef meshgems_cvm_session_t meshgems_tetra_hpc_session_t;
  */
 #define meshgems_tetra_hpc_set_sizemap meshgems_cvm_session_set_sizemap
 
+
+/**
+  * Sets the size_specification structure.
+  *
+  * @param[in] cvms : the cvm session.
+  * @param[in] s  : the size_specifiction.
+  *
+  * @retval STATUS_OK in case of success
+  *
+  * MESHGEMS_METHOD meshgems_status_t meshgems_tetra_hpc_set_size_specification(
+  *   meshgems_tetra_hpc_session_t *hs, meshgems_tetra_hpc_size_specification_t *s);
+  *
+  */
+#define meshgems_tetra_hpc_set_size_specification meshgems_cvm_session_set_size_specification
 
 /**
  * Sets the input mesh.

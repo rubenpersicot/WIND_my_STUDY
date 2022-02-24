@@ -16,6 +16,7 @@ __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 import shapefile
 from shapely.geometry import shape, LineString, Point
@@ -150,20 +151,130 @@ def boxes_to_setup(star_building_number, cs_boxes, starting_id):
         cs_tree.write(str(new_cs_run_setup_path))
 
 
+def probes_to_setup(star_building_number, cs_boxes, starting_id):
+    """
+    Fill the setup.xml with probes representing Wind Boxes.
+
+    Parameters
+    ----------
+    star_building_number: number of the star building
+    cs_boxes: list of Wind Boxes
+    starting_id: not very elegant ...
+    """
+    cs_tree = ET.parse(str(cs_setup_path))
+    cs_root = cs_tree.getroot()
+    analysis_control = cs_root.find("analysis_control")
+    output = analysis_control.find("output")
+    for id, cs_box in enumerate(cs_boxes):
+        probe = ET.SubElement(output, 'probe',
+                             {"id": str(starting_id + id + 10),
+                              "name": "probe_star_building_" +
+                                      str(star_building_number) + "_" +
+                                      str(starting_id + id + 1) + "_top",
+                              "status": "on"})
+
+        probe_x = ET.SubElement(probe, "probe_x", {})
+        probe_x.text = str(cs_boxes[id][0])
+        probe_y = ET.SubElement(probe, "probe_y")
+        probe_y.text = str(cs_boxes[id][1])
+        probe_z = ET.SubElement(probe, "probe_z")
+        probe_z.text = str(cs_boxes[id][2] + 1)
+        #
+        # probe2 = ET.SubElement(output, 'probe',
+        #                        {"id": str(starting_id + id + 10 + len(cs_boxes)),
+        #                         "name": "probe_star_building_" +
+        #                                 str(star_building_number) + "_" +
+        #                                 str(starting_id + id + 1) + "_front",
+        #                         "status": "on"})
+        #
+        # probe_x = ET.SubElement(probe2, "probe_x", {})
+        # probe_x.text = str(cs_boxes[id][0] + cs_boxes[id][6])
+        # probe_y = ET.SubElement(probe2, "probe_y")
+        # probe_y.text = str(cs_boxes[id][1] + cs_boxes[id][7])
+        # probe_z = ET.SubElement(probe2, "probe_z")
+        # probe_z.text = str(cs_boxes[id][2])
+        #
+        # probe3 = ET.SubElement(output, 'probe',
+        #                        {"id": str(starting_id + id + 10 + 2*len(cs_boxes)),
+        #                         "name": "probe_star_building_" +
+        #                                 str(star_building_number) + "_" +
+        #                                 str(starting_id + id + 1) + "_topfront",
+        #                         "status": "on"})
+        #
+        # probe_x = ET.SubElement(probe3, "probe_x", {})
+        # probe_x.text = str(cs_boxes[id][0] + cs_boxes[id][6])
+        # probe_y = ET.SubElement(probe3, "probe_y")
+        # probe_y.text = str(cs_boxes[id][1] + cs_boxes[id][7])
+        # probe_z = ET.SubElement(probe3, "probe_z")
+        # probe_z.text = str(cs_boxes[id][2] + 1)
+
+        indent(output)
+        cs_tree.write(str(new_cs_run_setup_path))
+
+
+def probes_display(cs_boxes, star_building_number):
+    """
+    Create figures showing the position of Wind Boxes on the roof of star buildings. Several representations, each
+    containing a different number of Wind Boxes are produced.
+
+    Parameters
+    ----------
+    cs_boxes: list of Wind Boxes
+    star_building_number: number associated to the studied building
+
+    Returns
+    -------
+    png figures
+    """
+    x = [cs_boxes[i][0] for i in range(len(cs_boxes))]
+    y = [cs_boxes[i][1] for i in range(len(cs_boxes))]
+    d_x = [cs_boxes[i][6] for i in range(len(cs_boxes))]
+    d_y = [cs_boxes[i][7] for i in range(len(cs_boxes))]
+
+    number_of_boxes = len(x)
+    grey_WmR = [133 / 255, 136 / 255, 155 / 255]
+    blue_WmR = [74 / 255, 174 / 255, 223 / 255]
+    boxes_id_full = np.arange(0, number_of_boxes, 1)
+    boxes_id_10 = np.linspace(0, number_of_boxes - 5, 10)
+    boxes_id_20 = np.linspace(0, number_of_boxes - 5, 20)
+    representations = {"full": boxes_id_full, "sparse(10)": boxes_id_10, "sparse(20)": boxes_id_20}
+
+    for display_mode in representations:
+        fig = plt.figure(figsize=(10, 10))
+        ax = fig.add_subplot(1, 1, 1)
+        ax.plot(x, y, color=grey_WmR)
+        boxes_id = representations[display_mode]
+        for i in boxes_id:
+            i = int(i)
+            ax.scatter(x[i], y[i], color=blue_WmR, marker="x")
+            ax.annotate(str(i+1),
+                        (x[i] + d_x[i], y[i] + d_y[i]),
+                        (x[i] + 2 * d_x[i], y[i] + 2 * d_y[i]),
+                        color=blue_WmR, arrowprops={"arrowstyle": "->"})
+        plt.title("probes location on star building " + str(star_building_number) +
+                  " - " + display_mode + " representation")
+        plt.axis("equal")
+        plt.grid()
+        file_path = Path(POST_boxes_path, "star_building_" + str(star_building_number) +
+                         "_" + display_mode + "_probes.png")
+        plt.savefig(str(file_path))
+        # plt.show()
+
+
 def prepare_setup():
     """
     Create a new setup.xml
-    Compute the position of wind boxes around the roof of star buidlings
+    Compute the position of wind boxes around the roof of star buildings
     Create fancy figures
     Fill the setup.xml with the corresponding data
     """
     # Create a new setup file
-    create_cs_setup()
+    # create_cs_setup()
 
     # Recover the study's origin
     origin = get_origin()
 
-    # Recover the buidings' shape
+    # Recover the buildings' shape
     shapes = shapefile.Reader(str(Path(shapefile_path, "star_buildings.shp")))
     features = shapes.shapeRecords()
     starting_id = 0
@@ -171,13 +282,21 @@ def prepare_setup():
         building = feature.shape.__geo_interface__
         shp_geom = shape(building)
         coordinates = shp_geom.exterior.coords[:-1]
+
+        # Save building (x,y) geometry
+        star_building_coordinates = pd.DataFrame([tuple(map(lambda i, j: i - j, coordinates[i], (origin[0], origin[1]))) for i in range(len(coordinates))])
+        print(coordinates)
+        star_building_coordinates.to_csv(str(Path(POST_star_coords_path,
+                                                  "star_building_test_" + str(star_building_number) + "_coordinates.csv")),
+                                         sep=",", header=False, index=False)
+
         line = LineString(coordinates)
         # Required piece of code to close the string
         first_point = shp_geom.exterior.coords[:-1][0]
         last_point = shp_geom.exterior.coords[:-1][-1]
         closure_line = LineString([first_point, last_point])
 
-        distance_delta = 1
+        distance_delta = 2
         distances = np.arange(0, line.length, distance_delta)
         points = [line.interpolate(distance) for distance in distances] + [line.boundary[1]]
         closure_distance = np.arange(0, closure_line.length, distance_delta)
@@ -198,12 +317,15 @@ def prepare_setup():
         u_y = y_coordinates - np.roll(y_coordinates, 1)
         v_x = np.zeros(number_of_boxes)
         v_y = np.zeros(number_of_boxes)
+        # Adapt the vectors manually for first point since last is equal
+        u_x[0] = x_coordinates[1] - x_coordinates[0]
+        u_y[0] = y_coordinates[1] - y_coordinates[0]
         # Loop required to place the probe outside of the building
         for i in range(number_of_boxes):
-            v_x_i = np.sqrt(1 / (1 + (u_x[i] / (u_y[i] + 0.001)) ** 2))
+            v_x_i = np.sqrt(2 / (1 + (u_x[i] / (u_y[i] + 0.001)) ** 2))
             v_y_i = -u_x[i] * v_x_i / (u_y[i] + 0.001)
-            outter_point = Point(x_coordinates[i] + v_x_i, y_coordinates[i] + v_y_i)
-            if shp_geom.contains(outter_point):
+            outer_point = Point(x_coordinates[i] + v_x_i, y_coordinates[i] + v_y_i)
+            if shp_geom.contains(outer_point):
                 v_x[i] = -v_x_i
                 v_y[i] = -v_y_i
             else:
@@ -212,7 +334,7 @@ def prepare_setup():
 
         cs_boxes[:, 0] = x_coordinates - origin[0]
         cs_boxes[:, 1] = y_coordinates - origin[1]
-        cs_boxes[:, 2] = feature.record[18] - 1  # boundary layers are added by extruding the GROUND towards the bottom
+        cs_boxes[:, 2] = feature.record[-1] - 1  # boundary layers are added by extruding the GROUND towards the bottom
         cs_boxes[:, 3] = u_x
         cs_boxes[:, 4] = u_y
         cs_boxes[:, 6] = v_x
@@ -220,10 +342,23 @@ def prepare_setup():
         cs_boxes[:, -1] = 2
 
         # Generate and save figure
-        boxes_display(x_coordinates, y_coordinates, v_x, v_y, star_building_number + 1)
+        # boxes_display(x_coordinates, y_coordinates, v_x, v_y, star_building_number + 1)
+        probes_display(cs_boxes, star_building_number + 1)
 
-        #  Write in the new setup file, fill the information relative to each probe
-        boxes_to_setup(star_building_number + 1, cs_boxes, starting_id)
+        # Write in the new setup file, fill the information relative to each probe
+        # boxes_to_setup(star_building_number + 1, cs_boxes, starting_id)
+        probes_to_setup(star_building_number + 1, cs_boxes, starting_id)
+
+        # Save building (x,y) geometry
+        print(origin[0])
+        print([coordinates[i][0] for i in range(len(coordinates))])
+        x_star_build = [coordinates[i][0] - origin[0] for i in range(len(coordinates))]
+        y_star_build = [coordinates[i][1] - origin[1] for i in range(len(coordinates))]
+        star_building_coordinates = pd.DataFrame(np.transpose(np.array([x_star_build, y_star_build])))
+        star_building_coordinates.to_csv(str(Path(POST_star_coords_path,
+                                                  "star_building_"+str(star_building_number)+"_coordinates.csv")),
+                                         sep=",", header=False, index=False)
+
         starting_id += number_of_boxes
 
 

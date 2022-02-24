@@ -23,7 +23,7 @@ Lors de l'installation, la commande ci-dessous est à utiliser. Ne pas préciser
 --with-mpi CC=mpicc CXX=mpicxx
 \end{lstlisting}
 
-
+\subsubsection{Modification du bashrc}
 Pour une utilisation plus simple du logiciel, l'utilisateur est invité a créer des alias. Pour cela, il suffit d'ouvrir le fichier \textit{.bashrc} est de rentrer les raccourcis suivants ci dessous. On n'oubliera pas de "sourcer" le fichier après l'avoir modifié.
 \begin{lstlisting}[numbers=none]
 alias salome="path_to_salome/SALOME-9.6.0-UB20.04-SRC/salome"
@@ -31,6 +31,7 @@ alias code_saturne="path_to_code_saturne/bin/code_saturne"
 alias paraview="path_to_paraview/Paraview-v5.9.1/bin/paraview"
 \end{lstlisting}
 Lorsque les éléments précédents sont installés, il est possible d'installer \textit{WIND my STUDY}. L'utilisateur peut cloner le projet ou le télécharger depuis le dépôt \href{https://github.com/rubenpersicot/WIND_my_STUDY}{GitHub} de \textit{WIND my ROOF}.
+
 
 \subsubsection{Installation de librairies additionnelles}
 La lecture des fichiers .tif dans \textit{Code Saturne} requiert d'avoir \href{https://gdal.org/download.html}{\textit{gdal}}, \href{https://proj.org/download.html}{\textit{proj}}, \href{http://www.libtiff.org/build.html#UNIX}{\textit{libtif}} et \href{https://www.sqlite.org/download.html}{\textit{sqlite}} (prendre `sqlite-autoconf-XXX.gz`).

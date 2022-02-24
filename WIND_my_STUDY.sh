@@ -44,11 +44,23 @@ cd lib/display
 python3 display.py
 
 cd ../../../ || exit
+
+mkdir -p ./RUN_ATMO_STUDY/ATMO_STUDY/POST/monitoring
+find ./RUN_ATMO_STUDY/ATMO_STUDY/CASE_RUN/RESU -type d -name "monitoring" | while read src
+do
+   dest=$(dirname "$src" | sed 's:.*/::')
+   dest="${dest}_$(basename "$src")"
+   log=$(basename "$dest")
+   echo $log
+   cp -r "$src"  "./RUN_ATMO_STUDY/ATMO_STUDY/POST/monitoring/$dest"
+done
+
 echo "Do you want to save results ? (y/n) "
-read answer_results
-if [ "$answer_results" != "${answer_results#[Yy]}" ] ;then
+read -t 10 answer_results
+if [ "$answer_results" != "${answer_results#[Yy]}" ] || [ "$answer_results" = "" ];then
  now=$(date +"%m_%d_%Y_%H_%M_%S")
  new_RUN_ATMO_STUDY="RUN_ATMO_STUDY_$now"
+ rm -rf RUN_ATMO_STUDY/MESH/BDTOPO/
  mv RUN_ATMO_STUDY $new_RUN_ATMO_STUDY
  echo "Results folder has been renamed ${NEWLINE}"
 else

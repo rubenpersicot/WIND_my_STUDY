@@ -84,27 +84,36 @@ cs_user_boundary_conditions(int         nvar,
   cs_field_t *f_thermal_roughness = cs_field_by_name("boundary_thermal_roughness");
   cs_field_t *gdalroughness = cs_field_by_name("gdalroughness");
   cs_field_t *gdalroughness_ext = cs_field_by_name("gdalroughness_ext");
+  cs_field_t *clc_roughness = cs_field_by_name("CLC_roughness");
 
   cs_lnum_t n_sol_faces = 0;
   cs_lnum_t *b_face_ids = NULL;
 
   const cs_mesh_t *m = cs_glob_mesh;
-  const cs_mesh_quantities_t *mq = cs_glob_mesh_quantities;
+  //const cs_mesh_quantities_t *mq = cs_glob_mesh_quantities;
   cs_lnum_t face_id=0;
-  
+
   BFT_MALLOC(b_face_ids, m->n_b_faces, cs_lnum_t);
+
+  cs_selector_get_b_face_list("GROUND", &n_sol_faces, b_face_ids);
+  for (cs_lnum_t face_count=0; face_count < n_sol_faces; face_count ++){
+    face_id=b_face_ids[face_count];
+    f_roughness->val[face_id]= gdalroughness->val[face_id]; //gdalroughness->val[face_id];;
+    f_thermal_roughness->val[face_id]=0.13;
+  }
   cs_selector_get_b_face_list("GROUND_EXT", &n_sol_faces, b_face_ids);
   for (cs_lnum_t face_count=0; face_count < n_sol_faces; face_count ++){
     face_id=b_face_ids[face_count];
     f_roughness->val[face_id]=gdalroughness_ext->val[face_id];
     f_thermal_roughness->val[face_id]=0.13; //gdalroughness->val[face_id];
   }
+
   cs_selector_get_b_face_list("GROUND", &n_sol_faces, b_face_ids);
   for (cs_lnum_t face_count=0; face_count < n_sol_faces; face_count ++){
     face_id=b_face_ids[face_count];
-    f_roughness->val[face_id]=gdalroughness->val[face_id];;
-    f_thermal_roughness->val[face_id]=0.13;
-  } 
+    clc_roughness->val[face_id] = f_roughness->val[face_id];
+  }
+
   BFT_FREE(b_face_ids);
 }
 

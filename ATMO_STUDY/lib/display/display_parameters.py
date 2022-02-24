@@ -17,7 +17,9 @@ __status__ = "Production"
 import numpy as np
 from pathlib import Path
 import xml.etree.ElementTree as ET
+import xmltodict
 from paraview.simple import *
+from math import cos, sin, pi, sqrt
 
 # Paths
 # Working directories
@@ -49,9 +51,26 @@ computation_mode = root.attrib["computation_mode"]
 tree = ET.parse(str(setup_path))
 root = tree.getroot()
 name = root.attrib["name"]
+package = root.find('display')
+package_parameters = package.find('parameters').attrib
+
+# Handling translations
+lang = package_parameters["lang"]
+# print(lang)
+# print(Path(current_path, 'locale', lang + '.xml'))
+
+try:
+    with open(Path(current_path, 'locale', lang + '.xml')) as lang_xml:
+        lang_dict = xmltodict.parse(lang_xml.read(), xml_attribs=True)['lang_dict']
+
+except FileNotFoundError:
+    print("Translation for Display package does not exist.")
+    print("Please translate fr.xml to " + lang + " and execute display package again.")
+    exit(1)
 
 # Size
 image_size = 1000
+precision = 3
 
 # Colors
 black = [0, 0, 0]
@@ -66,6 +85,69 @@ WmR_light_grey = np.array((218, 223, 224)) / 256
 WmR_light_grey_2 = np.array((108, 213, 214)) / 256
 
 
+def import_boundaries():
+    # create a new 'EnSight Reader'
+    bOUNDARY_GROUPScas = EnSightReader(registrationName='BOUNDARY_GROUPS.case',
+                                       CaseFileName=str(boundary_groups_path))
+
+    # get active view
+    renderView = GetActiveViewOrCreate('RenderView')
+
+    # show data in view
+    Show(bOUNDARY_GROUPScas, renderView, 'UnstructuredGridRepresentation')
+
+    # reset view to fit data
+    renderView.ResetCamera()
+
+    # update the view to ensure updated data information
+    renderView.Update()
+
+    # hide data in view
+    Hide(bOUNDARY_GROUPScas, renderView)
+
+    # update the view to ensure updated data information
+    renderView.Update()
+
+    return bOUNDARY_GROUPScas, renderView
+
+
+def import_results(results_path, renderView):
+    # create a new 'EnSight Reader'
+    bOUNDARY_GROUPScas = EnSightReader(registrationName='BOUNDARY_GROUPS.case',
+                                       CaseFileName=results_path)
+
+    # show data in view
+    Show(bOUNDARY_GROUPScas, renderView, 'UnstructuredGridRepresentation')
+
+    # reset view to fit data
+    renderView.ResetCamera()
+
+    # update the view to ensure updated data information
+    renderView.Update()
+
+    # hide data in view
+    Hide(bOUNDARY_GROUPScas, renderView)
+
+    # update the view to ensure updated data information
+    renderView.Update()
+
+    return bOUNDARY_GROUPScas
+
+
+def make_clip(inpt, cut_radius):
+    # create a new 'Clip'
+    clp = Clip(registrationName='Clip1', Input=inpt)
+    clp.ClipType = 'Cylinder'
+    clp.Scalars = ['POINTS', '']
+    clp.ClipType.Center = [0.0, 0.0, 0.0]
+    clp.ClipType.Axis = [0.0, 0.0, 1.0]
+    original_radius = clp.ClipType.Radius
+    clp.ClipType.Radius = cut_radius
+    zoom_fact = max(1, original_radius / cut_radius)
+
+    return clp, zoom_fact
+
+
 def set_background_color():
     colorPalette = GetSettingsProxy('ColorPalette')
     colorPalette.Background = white
@@ -73,47 +155,210 @@ def set_background_color():
     colorPalette.Text = [0.0, 0.0, 0.0]
 
 
-def set_color_bar(velocityLUT, renderView1):
-    velocityLUTColorBar = GetScalarBar(velocityLUT, renderView1)
-    velocityLUTColorBar.Title = 'Velocity'
-    velocityLUTColorBar.ComponentTitle = 'Magnitude'
-    # Properties modified on velocityLUTColorBar
-    velocityLUTColorBar.ComponentTitle = 'Magnitude (m/s)'
-    velocityLUTColorBar.TitleColor = [0.0, 0.0, 0.0]
-    velocityLUTColorBar.TitleBold = 1
-    velocityLUTColorBar.LabelColor = [0.0, 0.0, 0.0]
+def clean_presets(pre):
+    """
+    Remove a given colormap preset from Paraview colormap presets list
+    @param pre: str
+        name of colormap preset to delete
+    """
+    # get all colormap presets
+    presets = GetLookupTableNames()
+    instances = []
 
-    # Properties modified on velocityLUTColorBar
-    velocityLUTColorBar.ScalarBarThickness = 15
+    # find all preset instances in colormap presets list
+    for preset in range(len(presets)):
+        if pre == presets[preset]:
+            instances.append(preset)
 
-    # Properties modified on velocityLUTColorBar
-    velocityLUTColorBar.ScalarBarLength = 0.9
+    # reverse list for proper delete
+    instances.reverse()
 
-    # Properties modified on velocityLUTColorBar
-    velocityLUTColorBar.AutoOrient = 0
-    velocityLUTColorBar.Orientation = 'Horizontal'
+    # remove all instances of colormap preset
+    for i in instances:
+        servermanager.vtkSMTransferFunctionPresets.GetInstance().RemovePreset(i)
 
-    # Properties modified on velocityLUTColorBar
-    velocityLUTColorBar.TitleJustification = 'Centered'
 
-    # Properties modified on velocityLUTColorBar
-    velocityLUTColorBar.WindowLocation = 'LowerCenter'
+def set_color_bar_speed(LUT, renderView):
+    """
+    Set up a properly formatted scalar bar for velocity
+    @param LUT: Paraview Lookup Table
+        LUT to base scalar bar on
+    @param renderView: Paraview View
+        current view to set up scalar bar in
+    """
 
-    # Properties modified on velocityLUTColorBar
-    velocityLUTColorBar.TextPosition = 'Ticks left/bottom, annotations right/top'
+    # Create scalar bar for given LUT
+    LUTColorBar = GetScalarBar(LUT, renderView)
+
+    # Properties modified on LUTColorBar
+    LUTColorBar.Title = lang_dict['wind_speed'] + ' (' + lang_dict['speed_units'] + ')'
+    # LUTColorBar.ComponentTitle = '- TEST'
+    LUTColorBar.TitleColor = [0.0, 0.0, 0.0]
+    LUTColorBar.TitleBold = 1
+    LUTColorBar.LabelColor = [0.0, 0.0, 0.0]
+    LUTColorBar.ScalarBarThickness = 15
+    LUTColorBar.ScalarBarLength = 0.5
+    LUTColorBar.AutoOrient = 0
+    LUTColorBar.Orientation = 'Horizontal'
+    LUTColorBar.TitleJustification = 'Centered'
+    LUTColorBar.WindowLocation = 'LowerCenter'
+    LUTColorBar.TextPosition = 'Ticks left/bottom, annotations right/top'
+    LUTColorBar.AutomaticLabelFormat = 0
+    LUTColorBar.LabelFormat = '%2.0g'
+    LUTColorBar.RangeLabelFormat = '%2.0g'
 
     # Apply a preset using its name. Note this may not work as expected when presets have duplicate names.
-    # velocityLUT.ApplyPreset('Jet', True)
-    velocityLUT.RGBPoints = [0, 0.09196462898885047, 0.5776239907727797, 0.3041138023836986,
-                             1, 0.3415609381007307, 0.712725874663591, 0.3736255286428297,
-                             2, 0.5771626297577857, 0.8186851211072665, 0.40761245674740487,
-                             3, 0.7803921568627452, 0.906805074971165, 0.4994232987312573,
-                             4, 0.9327950788158401, 0.9717031910803537, 0.6570549788542869,
-                             5, 0.9982314494425221, 0.9451749327181853, 0.6570549788542868,
-                             6, 0.9946943483275663, 0.8092272202998847, 0.48696655132641287,
-                             7, 0.9817762399077278, 0.6073817762399077, 0.34579008073817763,
-                             8, 0.9345636293733179, 0.38054594386774315, 0.24121491733948483,
-                             9, 0.8239138792772011, 0.16978085351787775, 0.15255670895809306]
+    # The above code will look for presets with duplicates names.
+    # Once erased, restore is impossible without going through export with Paraview GUI.
+    preset_color = 'RdYlGn_r'
+    if preset_color in GetLookupTableNames():
+        clean_presets(preset_color)
+    ImportPresets(preset_color + '.json')
+    LUT.ApplyPreset(preset_color, True)
+
+    return LUTColorBar
+
+
+def set_color_bar_rugosity(LUT, renderView):
+    """
+    Set up a properly formatted scalar bar for rugosity
+    @param LUT: Paraview Lookup Table
+        LUT to base scalar bar on
+    @param renderView: Paraview View
+        current view to set up scalar bar in
+    """
+
+    # Create scalar bar for given LUT
+    LUTColorBar = GetScalarBar(LUT, renderView)
+
+    # Properties modified on LUTColorBar
+    LUTColorBar.Title = lang_dict['rugosity']
+    LUTColorBar.ComponentTitle = lang_dict['rugosity_units']
+    LUTColorBar.TitleColor = [0.0, 0.0, 0.0]
+    LUTColorBar.TitleBold = 1
+    LUTColorBar.LabelColor = [0.0, 0.0, 0.0]
+    LUTColorBar.ScalarBarThickness = 15
+    LUTColorBar.ScalarBarLength = 0.5
+    LUTColorBar.AutoOrient = 0
+    LUTColorBar.Orientation = 'Horizontal'
+    LUTColorBar.TitleJustification = 'Centered'
+    LUTColorBar.WindowLocation = 'LowerCenter'
+    LUTColorBar.TextPosition = 'Ticks left/bottom, annotations right/top'
+    LUTColorBar.UseCustomLabels = 1
+    LUTColorBar.AutomaticLabelFormat = 0
+    LUTColorBar.LabelFormat = '%2.2g'
+    LUTColorBar.RangeLabelFormat = '%2.2g'
+
+    # Label with interesting values for ground rugosity
+    LUTColorBar.CustomLabels = [0.0, 0.05, 0.1, 0.3, 0.5, 0.6, 0.75, 1.2]
+
+    # Apply a preset using its name. Note this may not work as expected when presets have duplicate names.
+    # The above code will look for presets with duplicates names.
+    # Once erased, restore is impossible without going through export with Paraview GUI.
+    # If file 'preset_color.json' does not exist in directory, Paraview will use default 'Cool to Warm'.
+    preset_color = 'Yellow_15'
+    if preset_color in GetLookupTableNames():
+        clean_presets(preset_color)
+    ImportPresets(preset_color + '.json')
+    LUT.ApplyPreset(preset_color, True)
+
+
+def get_step(bounds):
+    """
+    Set up a properly formatted scalar bar for rugosity
+    @param bounds: List(float)
+        LUT to base scalar bar on
+    @return xstep: int
+        step for X axis
+    @return ystep: int
+        step for Y axis
+    """
+    if bounds[1] // 250 >= 10:
+        xstep = 500
+    elif bounds[1] // 250 >= 6:
+        xstep = 250
+    elif bounds[1] // 250 >= 4:
+        xstep = 200
+    else:
+        xstep = 100
+
+    if bounds[3] // 250 >= 10:
+        ystep = 500
+    elif bounds[3] // 250 >= 6:
+        ystep = 250
+    elif bounds[3] // 250 >= 4:
+        ystep = 200
+    else:
+        ystep = 100
+
+    return xstep, ystep
+
+
+def show_axis(proxy, renderView, tf=True, grid=False):
+    """
+    Show axes around display, for dimension scale visibility
+    @param proxy: Paraview display
+        Paraview display to show axes grid for
+    @param renderView: Paraview View
+        current view to show axes grid in
+    @param tf: boolean
+        switch for showing axes
+    @param grid: boolean
+        switch for showing grid
+    """
+    if tf:
+        # Toggle Axes grid visibility and formatting
+        renderView.AxesGrid.Visibility = 1
+        renderView.AxesGrid.XTitle = '(' + lang_dict['distance_units'] + ')'
+        renderView.AxesGrid.YTitle = '(' + lang_dict['distance_units'] + ')'
+        renderView.AxesGrid.GridColor = WmR_dark_grey
+
+        # Get bounding box of current display
+        bounding_box = proxy.GetDataInformation().DataInformation.GetBounds()
+
+        # Adjust axes limits
+        renderView.AxesGrid.UseCustomBounds = 1
+        delta = 1
+        renderView.AxesGrid.CustomBounds = [(bounding_box[0] // 100 - delta) * 100,
+                                            (bounding_box[1] // 100 + delta + 1) * 100,
+                                            (bounding_box[2] // 100 - delta) * 100,
+                                            (bounding_box[3] // 100 + delta + 1) * 100,
+                                            10.0, 10.0]
+
+        # Get most "pretty" steps for X and Y axes
+        x_step, y_step = get_step(renderView.AxesGrid.CustomBounds)
+
+        # Adjust X axis labels
+        renderView.AxesGrid.XAxisUseCustomLabels = 1
+        x_labels = np.arange(0, renderView.AxesGrid.CustomBounds[0], -1 * x_step).tolist()
+        x_labels.reverse()
+        x_labels.extend(np.arange(x_step, renderView.AxesGrid.CustomBounds[1], x_step).tolist())
+        renderView.AxesGrid.XAxisLabels = x_labels
+
+        # Adjust Y axis labels
+        renderView.AxesGrid.YAxisUseCustomLabels = 1
+        y_labels = np.arange(0, renderView.AxesGrid.CustomBounds[2], -1 * y_step).tolist()
+        y_labels.reverse()
+        y_labels.extend(np.arange(y_step, renderView.AxesGrid.CustomBounds[3], y_step).tolist())
+        renderView.AxesGrid.YAxisLabels = y_labels
+
+        # Adjust font size with precision level
+        renderView.AxesGrid.XLabelFontSize = renderView.AxesGrid.XLabelFontSize * precision
+        renderView.AxesGrid.YLabelFontSize = renderView.AxesGrid.YLabelFontSize * precision
+        renderView.AxesGrid.XTitleFontSize = renderView.AxesGrid.XTitleFontSize * precision
+        renderView.AxesGrid.YTitleFontSize = renderView.AxesGrid.YTitleFontSize * precision
+
+        # Uncomment to debug print all methods for AxesGrid
+        # print(dir(renderView.AxesGrid))
+
+        # Toggle grid on display
+        if grid:
+            renderView.AxesGrid.ShowGrid = 1
+        else:
+            renderView.AxesGrid.ShowGrid = 0
+
+    else:
+        renderView.AxesGrid.Visibility = 0
 
 
 # Dictionary to match boundary groups with their index in Paraview
@@ -153,20 +398,64 @@ def top_view_4():
     camera2.SetParallelScale(4409.646960486348)
 
 
+def get_xy(phi1, C=410):
+
+    phi = phi1 % 360
+    C1 = sin(phi/180.*pi) * C
+    C2 = cos(phi/180.*pi) * C
+
+    return C1, C2
+
+
+def get_normal(phi1, C=10000):
+
+    phi = phi1 % 360
+    C2 = -1 * sin(phi/180.*pi) * C
+    C1 = cos(phi/180.*pi) * C
+
+    return C1, C2
+
+
+def set_camera(angle, cam_distance=400, cam_height=200):
+
+    camera = GetActiveCamera()
+
+    x_cam, y_cam = get_xy(phi1=angle, C=cam_distance)
+
+    camera.SetPosition(x_cam, y_cam, cam_height)
+    camera.SetFocalPoint(0.28787137825480763, -22.387419363033754, 18.22948564257673)
+    # camera.SetViewUp(-0.0915156787048487, 0.4179047509400331, 0.9038697360200418)
+    camera.SetViewUp(0, 0, 0.9038697360200418)
+    camera.SetParallelScale(2534.9279401833123)
+
+
 def flat_view_1():
     camera = GetActiveCamera()
-    camera.SetPosition(0, -1000, 200)
-    camera.SetFocalPoint(0, 0, 100)
-    camera.SetViewUp(0, 0, 1)
-    camera.SetParallelScale(1859.919181539235)
+    # camera.SetPosition(0, -1000, 200)
+    # camera.SetFocalPoint(0, 0, 100)
+    # camera.SetViewUp(0, 0, 1)
+    # camera.SetParallelScale(1859.919181539235)
+    # camera.SetPosition(85.21013794459043, -423.8855914074233, 195.6418492897589)
+
+    x_cam, y_cam = get_xy(70)
+
+    camera.SetPosition(x_cam, y_cam, 195.6418492897589)
+    camera.SetFocalPoint(0.28787137825480763, -22.387419363033754, 18.22948564257673)
+    # camera.SetViewUp(-0.0915156787048487, 0.4179047509400331, 0.9038697360200418)
+    camera.SetViewUp(0, 0, 0.9038697360200418)
+    camera.SetParallelScale(2534.9279401833123)
 
 
 def flat_view_2():
     camera = GetActiveCamera()
-    camera.SetPosition(0, 1000, 200)
-    camera.SetFocalPoint(0, 0, 100)
-    camera.SetViewUp(0, 0, 1)
-    camera.SetParallelScale(1859.919181539235)
+    # camera.SetPosition(0, 1000, 200)
+    # camera.SetFocalPoint(0, 0, 100)
+    # camera.SetViewUp(0, 0, 1)
+    # camera.SetParallelScale(1859.919181539235)
+    camera.SetPosition(-292.47731597011824, -335.0115954610764, 195.6418492897589)
+    camera.SetFocalPoint(0.28787137825480763, -22.387419363033754, 18.22948564257673)
+    camera.SetViewUp(0, 0, 0.9038697360200418)
+    camera.SetParallelScale(2534.9279401833123)
 
 
 def flat_view_3():
@@ -197,125 +486,57 @@ def paparazzi(path, render_view, top_bool=True, flat_bool=True):
     if top_bool:
         top_view_1()
         SaveScreenshot(str(Path(path, "top_view_1.png")), render_view,
-                       ImageResolution=[image_size, image_size])
+                       ImageResolution=[image_size * precision, image_size * precision])
         top_view_2()
         SaveScreenshot(str(Path(path, "top_view_2.png")), render_view,
-                       ImageResolution=[image_size, image_size])
+                       ImageResolution=[image_size * precision, image_size * precision])
         top_view_3()
         SaveScreenshot(str(Path(path, "top_view_3.png")), render_view,
-                       ImageResolution=[image_size, image_size])
+                       ImageResolution=[image_size * precision, image_size * precision])
         top_view_4()
         SaveScreenshot(str(Path(path, "top_view_4.png")), render_view,
-                       ImageResolution=[image_size, image_size])
+                       ImageResolution=[image_size * precision, image_size * precision])
     if flat_bool:
         flat_view_1()
         SaveScreenshot(str(Path(path, "flat_view_1.png")), render_view,
-                       ImageResolution=[image_size, image_size])
+                       ImageResolution=[image_size * precision, image_size * precision])
         flat_view_2()
         SaveScreenshot(str(Path(path, "flat_view_2.png")), render_view,
-                       ImageResolution=[image_size, image_size])
+                       ImageResolution=[image_size * precision, image_size * precision])
         flat_view_3()
         SaveScreenshot(str(Path(path, "flat_view_3.png")), render_view,
-                       ImageResolution=[image_size, image_size])
+                       ImageResolution=[image_size * precision, image_size * precision])
         flat_view_4()
         SaveScreenshot(str(Path(path, "flat_view_4.png")), render_view,
-                       ImageResolution=[image_size, image_size])
+                       ImageResolution=[image_size * precision, image_size * precision])
 
 
-def add_stream(render_view, bool_tube=False):
+def add_stream(simulation_path, renderView, bool_tube=False):
     """
     Add streams on a given render view
     """
     # create a new 'EnSight Reader'
     rESULTS_FLUID_DOMAINcase = EnSightReader(registrationName='RESULTS_FLUID_DOMAIN.case',
-                                             CaseFileName='/home/wind/code/WIND_my_STUDY/RUN_ATMO_STUDY/ATMO_STUDY'
-                                                          '/CASE_RUN/RESU/' + study_name +
-                                                          '_theta_000/postprocessing/RESULTS_FLUID_DOMAIN.case')
-    rESULTS_FLUID_DOMAINcase.CellArrays = ['mpi_rank_id', 'volume_zone_id', 'Velocity', 'Pressure', 'k', 'epsilon',
-                                           'Density', 'TurbVisc', 'CourantNb', 'FourierNb', 'total_pressure',
-                                           'Z_ground', 'Meteo_pressure', 'Meteo_density', 'Meteo_Temperature',
-                                           'Meteo_pot_Temperature', 'Meteo_velocity', 'Meteo_TKE', 'Meteo_epsilon']
-
-    # get animation scene
-    animationScene1 = GetAnimationScene()
-
-    # update animation scene based on data timesteps
-    animationScene1.UpdateAnimationUsingDataTimeSteps()
+                                             CaseFileName=simulation_path + '/postprocessing/RESULTS_FLUID_DOMAIN.case')
+    rESULTS_FLUID_DOMAINcase.CellArrays = ['Velocity']
 
     # show data in view
-    rESULTS_FLUID_DOMAINcaseDisplay = Show(rESULTS_FLUID_DOMAINcase, render_view, 'UnstructuredGridRepresentation')
-
-    # get color transfer function/color map for 'mpi_rank_id'
-    mpi_rank_idLUT = GetColorTransferFunction('mpi_rank_id')
-    mpi_rank_idLUT.RGBPoints = [0.0, 0.231373, 0.298039, 0.752941, 15.0, 0.865003, 0.865003, 0.865003, 30.0, 0.705882,
-                                0.0156863, 0.14902]
-    mpi_rank_idLUT.ScalarRangeInitialized = 1.0
-
-    # get opacity transfer function/opacity map for 'mpi_rank_id'
-    mpi_rank_idPWF = GetOpacityTransferFunction('mpi_rank_id')
-    mpi_rank_idPWF.Points = [0.0, 0.0, 0.5, 0.0, 30.0, 1.0, 0.5, 0.0]
-    mpi_rank_idPWF.ScalarRangeInitialized = 1
-
-    # trace defaults for the display properties.
-    rESULTS_FLUID_DOMAINcaseDisplay.Representation = 'Surface'
-    rESULTS_FLUID_DOMAINcaseDisplay.ColorArrayName = ['CELLS', 'mpi_rank_id']
-    rESULTS_FLUID_DOMAINcaseDisplay.LookupTable = mpi_rank_idLUT
-    rESULTS_FLUID_DOMAINcaseDisplay.SelectTCoordArray = 'None'
-    rESULTS_FLUID_DOMAINcaseDisplay.SelectNormalArray = 'None'
-    rESULTS_FLUID_DOMAINcaseDisplay.SelectTangentArray = 'None'
-    rESULTS_FLUID_DOMAINcaseDisplay.OSPRayScaleFunction = 'PiecewiseFunction'
-    rESULTS_FLUID_DOMAINcaseDisplay.SelectOrientationVectors = 'Velocity'
-    rESULTS_FLUID_DOMAINcaseDisplay.ScaleFactor = 231.37037353515626
-    rESULTS_FLUID_DOMAINcaseDisplay.SelectScaleArray = 'mpi_rank_id'
-    rESULTS_FLUID_DOMAINcaseDisplay.GlyphType = 'Arrow'
-    rESULTS_FLUID_DOMAINcaseDisplay.GlyphTableIndexArray = 'mpi_rank_id'
-    rESULTS_FLUID_DOMAINcaseDisplay.GaussianRadius = 11.568518676757813
-    rESULTS_FLUID_DOMAINcaseDisplay.SetScaleArray = [None, '']
-    rESULTS_FLUID_DOMAINcaseDisplay.ScaleTransferFunction = 'PiecewiseFunction'
-    rESULTS_FLUID_DOMAINcaseDisplay.OpacityArray = [None, '']
-    rESULTS_FLUID_DOMAINcaseDisplay.OpacityTransferFunction = 'PiecewiseFunction'
-    rESULTS_FLUID_DOMAINcaseDisplay.DataAxesGrid = 'GridAxesRepresentation'
-    rESULTS_FLUID_DOMAINcaseDisplay.PolarAxes = 'PolarAxesRepresentation'
-    rESULTS_FLUID_DOMAINcaseDisplay.ScalarOpacityFunction = mpi_rank_idPWF
-    rESULTS_FLUID_DOMAINcaseDisplay.ScalarOpacityUnitDistance = 44.427275005735765
-    rESULTS_FLUID_DOMAINcaseDisplay.OpacityArrayName = ['CELLS', 'mpi_rank_id']
-    rESULTS_FLUID_DOMAINcaseDisplay.ExtractedBlockIndex = 1
+    rESULTS_FLUID_DOMAINcaseDisplay = Show(rESULTS_FLUID_DOMAINcase, renderView, 'UnstructuredGridRepresentation')
 
     # show color bar/color legend
-    rESULTS_FLUID_DOMAINcaseDisplay.SetScalarBarVisibility(render_view, True)
+    rESULTS_FLUID_DOMAINcaseDisplay.SetScalarBarVisibility(renderView, True)
 
     # update the view to ensure updated data information
-    render_view.Update()
+    renderView.Update()
 
     # create a new 'Stream Tracer'
     streamTracer1 = StreamTracer(registrationName='StreamTracer1', Input=rESULTS_FLUID_DOMAINcase,
                                  SeedType='Point Cloud')
     streamTracer1.Vectors = ['CELLS', 'Velocity']
-    streamTracer1.MaximumStreamlineLength = 2313.7037353515625
+    streamTracer1.MaximumStreamlineLength = 2313.7037353515625  # à modifier
 
     # show data in view
-    streamTracer1Display = Show(streamTracer1, render_view, 'GeometryRepresentation')
-
-    # trace defaults for the display properties.
-    streamTracer1Display.Representation = 'Surface'
-    streamTracer1Display.ColorArrayName = [None, '']
-    streamTracer1Display.SelectTCoordArray = 'None'
-    streamTracer1Display.SelectNormalArray = 'None'
-    streamTracer1Display.SelectTangentArray = 'None'
-    streamTracer1Display.OSPRayScaleArray = 'AngularVelocity'
-    streamTracer1Display.OSPRayScaleFunction = 'PiecewiseFunction'
-    streamTracer1Display.SelectOrientationVectors = 'Normals'
-    streamTracer1Display.ScaleFactor = 231.13876953125
-    streamTracer1Display.SelectScaleArray = 'AngularVelocity'
-    streamTracer1Display.GlyphType = 'Arrow'
-    streamTracer1Display.GlyphTableIndexArray = 'AngularVelocity'
-    streamTracer1Display.GaussianRadius = 11.5569384765625
-    streamTracer1Display.SetScaleArray = ['POINTS', 'AngularVelocity']
-    streamTracer1Display.ScaleTransferFunction = 'PiecewiseFunction'
-    streamTracer1Display.OpacityArray = ['POINTS', 'AngularVelocity']
-    streamTracer1Display.OpacityTransferFunction = 'PiecewiseFunction'
-    streamTracer1Display.DataAxesGrid = 'GridAxesRepresentation'
-    streamTracer1Display.PolarAxes = 'PolarAxesRepresentation'
+    streamTracer1Display = Show(streamTracer1, renderView, 'GeometryRepresentation')
 
     # init the 'PiecewiseFunction' selected for 'ScaleTransferFunction'
     streamTracer1Display.ScaleTransferFunction.Points = [0.0, 0.0, 0.5, 0.0, 1.1757813367477812e-38, 1.0, 0.5, 0.0]
@@ -324,10 +545,10 @@ def add_stream(render_view, bool_tube=False):
     streamTracer1Display.OpacityTransferFunction.Points = [0.0, 0.0, 0.5, 0.0, 1.1757813367477812e-38, 1.0, 0.5, 0.0]
 
     # hide data in view
-    Hide(rESULTS_FLUID_DOMAINcase, render_view)
+    Hide(rESULTS_FLUID_DOMAINcase, renderView)
 
     # update the view to ensure updated data information
-    render_view.Update()
+    renderView.Update()
 
     # set scalar coloring
     ColorBy(streamTracer1Display, ('POINTS', 'Velocity', 'Magnitude'))
@@ -336,36 +557,18 @@ def add_stream(render_view, bool_tube=False):
     streamTracer1Display.RescaleTransferFunctionToDataRange(True, False)
 
     # show color bar/color legend
-    streamTracer1Display.SetScalarBarVisibility(render_view, True)
-
-    # get color transfer function/color map for 'Velocity'
-    velocityLUT = GetColorTransferFunction('Velocity')
-    velocityLUT.RGBPoints = [5.831805116674645, 0.231373, 0.298039, 0.752941, 7.2959981620180585, 0.865003, 0.865003,
-                             0.865003, 8.760191207361473, 0.705882, 0.0156863, 0.14902]
-    velocityLUT.ScalarRangeInitialized = 1.0
-    set_color_bar(velocityLUT, render_view)
-
-    # get opacity transfer function/opacity map for 'Velocity'
-    velocityPWF = GetOpacityTransferFunction('Velocity')
-    velocityPWF.Points = [5.831805116674645, 0.0, 0.5, 0.0, 8.760191207361473, 1.0, 0.5, 0.0]
-    velocityPWF.ScalarRangeInitialized = 1
+    streamTracer1Display.SetScalarBarVisibility(renderView, True)
 
     # toggle 3D widget visibility (only when running from the GUI)
     Show3DWidgets(proxy=streamTracer1.SeedType)
 
     # Properties modified on streamTracer1
     streamTracer1.SeedType = 'Point Cloud'
-    streamTracer1.SeedType.Center = [0, 0, -100]
-    streamTracer1.SeedType.Radius = 250
-    streamTracer1.SeedType.NumberOfPoints = 500
+    streamTracer1.SeedType.Center = [0, -20, -170]
+    streamTracer1.SeedType.Radius = 200
+    streamTracer1.SeedType.NumberOfPoints = 10000
     # update the view to ensure updated data information
-    render_view.Update()
-
-    # Rescale transfer function
-    velocityLUT.RescaleTransferFunction(0.03903792307354749, 8.973426229261388)
-
-    # Rescale transfer function
-    velocityPWF.RescaleTransferFunction(0.03903792307354749, 8.973426229261388)
+    renderView.Update()
 
     # toggle 3D widget visibility (only when running from the GUI)
     Hide3DWidgets(proxy=streamTracer1.SeedType)
@@ -373,14 +576,18 @@ def add_stream(render_view, bool_tube=False):
     # Properties modified on streamTracer1
     streamTracer1.MaximumStreamlineLength = 2082.3333618164065
 
-    # Rescale transfer function
-    velocityLUT.RescaleTransferFunction(0.03903792307354749, 9.189043010466058)
+    # get color transfer function/color map for 'Velocity'
+    velocityLUT = GetColorTransferFunction('Velocity')
+    set_color_bar_speed(velocityLUT, renderView)
+    velocityLUT.RescaleTransferFunction(0.0, 8.0)
 
+    # get opacity transfer function/opacity map for 'Velocity'
+    velocityPWF = GetOpacityTransferFunction('Velocity')
     # Rescale transfer function
-    velocityPWF.RescaleTransferFunction(0.03903792307354749, 9.189043010466058)
+    velocityPWF.RescaleTransferFunction(0.0, 8.0)
 
     # Properties modified on streamTracer1Display
-    streamTracer1Display.Opacity = 0.5
+    streamTracer1Display.Opacity = 1.0
 
     # get layout
     layout1 = GetLayout()
@@ -388,7 +595,7 @@ def add_stream(render_view, bool_tube=False):
     # layout/tab size in pixels
     layout1.SetSize(image_size, image_size)
 
-    if bool_tube == True:
+    if bool_tube:
         # create a new 'Tube'
         tube1 = Tube(registrationName='Tube1', Input=streamTracer1)
         tube1.Scalars = ['POINTS', 'AngularVelocity']
@@ -445,3 +652,41 @@ def add_stream(render_view, bool_tube=False):
 
         # layout/tab size in pixels
         layout1.SetSize(image_size, image_size)
+
+    Delete(streamTracer1Display)
+    del streamTracer1Display
+    Delete(streamTracer1)
+    del streamTracer1
+    Delete(rESULTS_FLUID_DOMAINcaseDisplay)
+    del rESULTS_FLUID_DOMAINcaseDisplay
+    Delete(rESULTS_FLUID_DOMAINcase)
+    del rESULTS_FLUID_DOMAINcase
+
+
+def ResetSessions():
+    pxm = servermanager.ProxyManager()
+    pxm.UnRegisterProxies()
+    del pxm
+    Disconnect()
+    Connect()
+
+
+def add_text(inpt, renderView):
+    # create a new 'Annotate Time Filter'
+    annotateTimeFilter1 = AnnotateTimeFilter(registrationName='AnnotateTimeFilter1', Input=inpt)
+
+    # Properties modified on annotateTimeFilter1
+    annotateTimeFilter1.Format = 'Title'
+    # annotateTimeFilter1.Shift = 1.0
+    annotateTimeFilter1.Scale = 2.0
+
+    # show data in view
+    annotateTimeFilter1Display = Show(annotateTimeFilter1, renderView, 'TextSourceRepresentation')
+
+    # Properties modified on annotateTimeFilter1Display
+    annotateTimeFilter1Display.WindowLocation = 'UpperCenter'
+
+    # update the view to ensure updated data information
+    renderView.Update()
+
+    return annotateTimeFilter1, annotateTimeFilter1Display

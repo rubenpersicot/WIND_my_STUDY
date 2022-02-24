@@ -13,104 +13,155 @@ __author__ = "Ruben Persicot"
 __credits__ = ["Antoine Brichot, Benoît Cuilhé, Ruben Persicot"]
 __license__ = "Not defined"
 __version__ = "1.0"
-__maintainer__ = "Ruben Persicot"
+__maintainer__ = "Antoine Brichot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 
 
-def display_3D_district():
-    paraview.simple._DisableFirstRenderCameraReset()
-    # create a new 'EnSight Reader'
-    bOUNDARY_GROUPScase = EnSightReader(registrationName='BOUNDARY_GROUPS.case',
-                                        CaseFileName=str(boundary_groups_path))
+def display_3D_district(cut=1000000, standalone=True, showaxis=True, showmesh=False):
+    """
+    Create 3D visualization of the domain to export as image or to be imported in other visualizations
+    @param cut: float
+        radius for cylinder cut of the domain
+    @param standalone: bool
+        when set to True, will export image
+        when set to False, will return a render view with 3D domain
+    @param showaxis: bool
+        toggle axis display on render view (set to False when standalone is used)
+    @param showmesh: bool
+        toggle mesh representation on surfaces (set to False when standalone is used)
+    @return renderView1: Paraview view
+    """
 
-    # get active view
-    renderView1 = GetActiveViewOrCreate('RenderView')
+    # Create a new 'EnSight Reader'
+    bOUNDARY_GROUPScase, renderView1 = import_boundaries()
 
-    # show data in view
-    bOUNDARY_GROUPScaseDisplay = Show(bOUNDARY_GROUPScase, renderView1, 'UnstructuredGridRepresentation')
+    # Resize 3D domain to given 'cut' radius
+    clip1, zooming_factor = make_clip(bOUNDARY_GROUPScase, cut)
 
-    # reset view to fit data
-    renderView1.ResetCamera()
+    blocks = ['GROUND', 'no_group']
+    colors = [WmR_light_grey, WmR_dark_grey]
 
-    # update the view to ensure updated data information
-    renderView1.Update()
+    extract_blocks = []
+    extract_blocks_displays = []
+
+    for i in range(len(blocks)):
+
+        # create a new 'Extract Block' for WALLS and ROOF
+        extract_blocks.append(ExtractBlock(registrationName='ExtractBlock'+str(i+1), Input=clip1))
+
+        # Properties modified on extractBlock2
+        extract_blocks[i].BlockIndices = [groups_to_index[blocks[i]]]
+
+        # show data in view
+        extract_blocks_displays.append(Show(extract_blocks[i], renderView1, 'UnstructuredGridRepresentation'))
+
+        # change solid color
+        extract_blocks_displays[i].AmbientColor = colors[i]
+        extract_blocks_displays[i].DiffuseColor = colors[i]
+
+        if showmesh:
+            # change representation type
+            extract_blocks_displays[i].SetRepresentationType('Surface With Edges')
+
+        # update the view to ensure updated data information
+        renderView1.Update()
+
+    # get layout
+    layout1 = GetLayout()
+
+    # layout/tab size in pixels
+    layout1.SetSize(image_size, image_size)
 
     # Set background color
     set_background_color()
 
-    # set scalar coloring
-    ColorBy(bOUNDARY_GROUPScaseDisplay, ('FIELD', 'vtkBlockColors'))
+    # Show axis grid around domain for dimensions scale
+    if showaxis:
+        show_axis(proxy=clip1, renderView=renderView1, tf=True, grid=True)
 
-    # show color bar/color legend
-    bOUNDARY_GROUPScaseDisplay.SetScalarBarVisibility(renderView1, True)
-
-    # get color transfer function/color map for 'vtkBlockColors'
-    vtkBlockColorsLUT = GetColorTransferFunction('vtkBlockColors')
-    vtkBlockColorsLUT.InterpretValuesAsCategories = 1
-    vtkBlockColorsLUT.AnnotationsInitialized = 1
-    vtkBlockColorsLUT.Annotations = ['0', '0', '1', '1', '2', '2', '3', '3', '4', '4', '5', '5', '6', '6', '7', '7',
-                                     '8', '8', '9', '9', '10', '10', '11', '11']
-    vtkBlockColorsLUT.ActiveAnnotatedValues = ['0', '1', '2', '3', '4', '5', '6', '7', '8']
-    vtkBlockColorsLUT.IndexedColors = [1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0,
-                                       0.0, 1.0, 0.0, 1.0, 1.0, 0.63, 0.63, 1.0, 0.67, 0.5, 0.33, 1.0, 0.5, 0.75, 0.53,
-                                       0.35, 0.7, 1.0, 0.75, 0.5]
-
-    # get opacity transfer function/opacity map for 'vtkBlockColors'
-    vtkBlockColorsPWF = GetOpacityTransferFunction('vtkBlockColors')
-
-    # create a new 'Extract Block' for WALLS and ROOF
-    extractBlock2 = ExtractBlock(registrationName='ExtractBlock2', Input=bOUNDARY_GROUPScase)
-
-    # Properties modified on extractBlock2
-    extractBlock2.BlockIndices = [groups_to_index["no_group"]]
-
-    # show data in view
-    extractBlock2Display = Show(extractBlock2, renderView1, 'UnstructuredGridRepresentation')
-
-    # hide data in view
-    Hide(bOUNDARY_GROUPScase, renderView1)
+    # Hide coordinate system
+    renderView1.OrientationAxesVisibility = 0
 
     # update the view to ensure updated data information
     renderView1.Update()
 
-    # set scalar coloring
-    ColorBy(extractBlock2Display, ('FIELD', 'vtkBlockColors'))
+    # Place camera over domain (height does not matter, will be reset to fit source)
+    renderView1.CameraPosition = [0, 0, 10000]
+    renderView1.CameraFocalPoint = [0, 0, 0]
+    renderView1.CameraParallelScale = 1000
+    renderView1.ResetCamera()
 
-    # show color bar/color legend
-    extractBlock2Display.SetScalarBarVisibility(renderView1, True)
+    if standalone:
 
-    # turn off scalar coloring
-    ColorBy(extractBlock2Display, None)
+        # Image export of top view
+        SaveScreenshot(str(Path(district_3D_path, "full_view.png")), renderView1,
+                       ImageResolution=[image_size * precision, image_size * precision])
 
-    # Hide the scalar bar for this color map if no visible data is colored by it.
-    HideScalarBarIfNotNeeded(vtkBlockColorsLUT, renderView1)
+        # Clear memory
+        Delete(layout1)
+        del layout1
+        for i in range(len(blocks)-1, -1, -1):
+            Delete(extract_blocks_displays[i])
+            del extract_blocks_displays[i]
+            Delete(extract_blocks[i])
+            del extract_blocks[i]
+        Delete(clip1)
+        del clip1
+        Delete(bOUNDARY_GROUPScase)
+        del bOUNDARY_GROUPScase
+        Delete(renderView1)
+        del renderView1
+        ResetSession()
 
-    # change solid color
-    extractBlock2Display.AmbientColor = WmR_dark_grey
-    extractBlock2Display.DiffuseColor = WmR_dark_grey
+    else:
+        return renderView1, extract_blocks_displays
 
-    # set active source
-    SetActiveSource(bOUNDARY_GROUPScase)
 
-    # create a new 'Extract Block' for GROUND
-    extractBlock1 = ExtractBlock(registrationName='ExtractBlock1', Input=bOUNDARY_GROUPScase)
+def display_mesh(cut=1000000, showaxis=True):
+    """
+    Create 3D visualization of the domain to export as image or to be imported in other visualizations
+    @param cut: float
+        radius for cylinder cut of the domain
+    @param showaxis: bool
+        toggle axis display on render view (set to False when standalone is used)
+    @return renderView1: Paraview view
+    """
 
-    # Properties modified on extractBlock1
-    extractBlock1.BlockIndices = [groups_to_index["GROUND"]]
+    # Create a new 'EnSight Reader'
+    bOUNDARY_GROUPScase, renderView1 = import_boundaries()
 
-    # show data in view
-    extractBlock1Display = Show(extractBlock1, renderView1, 'UnstructuredGridRepresentation')
+    # Resize 3D domain to given 'cut' radius
+    clip1, zooming_factor = make_clip(bOUNDARY_GROUPScase, cut)
 
-    # hide data in view
-    Hide(bOUNDARY_GROUPScase, renderView1)
+    blocks = ['GROUND', 'no_group']
+    colors = [WmR_light_grey, WmR_dark_grey]
 
-    # update the view to ensure updated data information
-    renderView1.Update()
+    extract_blocks = []
+    extract_blocks_displays = []
 
-    # change solid color
-    extractBlock1Display.AmbientColor = WmR_light_grey
-    extractBlock1Display.DiffuseColor = WmR_light_grey
+    for i in range(len(blocks)):
+        # # set active source
+        # SetActiveSource(clip1)
+
+        # create a new 'Extract Block' for WALLS and ROOF
+        extract_blocks.append(ExtractBlock(registrationName='ExtractBlock'+str(i+1), Input=clip1))
+
+        # Properties modified on extractBlock2
+        extract_blocks[i].BlockIndices = [groups_to_index[blocks[i]]]
+
+        # show data in view
+        extract_blocks_displays.append(Show(extract_blocks[i], renderView1, 'UnstructuredGridRepresentation'))
+
+        # change solid color
+        extract_blocks_displays[i].AmbientColor = colors[i]
+        extract_blocks_displays[i].DiffuseColor = colors[i]
+
+        # change representation type
+        extract_blocks_displays[i].SetRepresentationType('Surface With Edges')
+
+        # update the view to ensure updated data information
+        renderView1.Update()
 
     # get layout
     layout1 = GetLayout()
@@ -118,533 +169,509 @@ def display_3D_district():
     # layout/tab size in pixels
     layout1.SetSize(image_size, image_size)
 
-    # top view
-    camera = GetActiveCamera()
-    camera.SetFocalPoint(0, 0, 0)
-    camera.SetPosition = [0, -1000, 1000]
-    # camera.Dolly(5)
-    for camera_angle in [0, 90, 180, 270]:
-        camera.Roll(camera_angle)
-        screenshot_path = Path(district_3D_path, "top_view_{}.png".format(str(camera_angle)))
-        SaveScreenshot(str(screenshot_path))
-
-    # layout/tab size in pixels
-    paparazzi(district_3D_path, renderView1)
-
-    # add stream
-    add_stream(renderView1)
-    paparazzi(stream_path, renderView1)
-
-    Delete(renderView1)
-    ResetSession()
-
-
-def display_mesh():
-    # trace generated using paraview version 5.9.1
-    #### disable automatic camera reset on 'Show'
-
-    # create a new 'EnSight Reader'
-    bOUNDARY_GROUPScase = EnSightReader(registrationName='BOUNDARY_GROUPS.case',
-                                        CaseFileName=str(boundary_groups_path))
-
-    # get active view
-    renderView_mesh = GetActiveViewOrCreate('RenderView')
-
-    # show data in view
-    bOUNDARY_GROUPScaseDisplay = Show(bOUNDARY_GROUPScase, renderView_mesh, 'UnstructuredGridRepresentation')
-
-    # trace defaults for the display properties.
-    bOUNDARY_GROUPScaseDisplay.Representation = 'Surface'
-    bOUNDARY_GROUPScaseDisplay.ColorArrayName = [None, '']
-    bOUNDARY_GROUPScaseDisplay.SelectTCoordArray = 'None'
-    bOUNDARY_GROUPScaseDisplay.SelectNormalArray = 'None'
-    bOUNDARY_GROUPScaseDisplay.SelectTangentArray = 'None'
-    bOUNDARY_GROUPScaseDisplay.OSPRayScaleFunction = 'PiecewiseFunction'
-    bOUNDARY_GROUPScaseDisplay.SelectOrientationVectors = 'None'
-    bOUNDARY_GROUPScaseDisplay.ScaleFactor = 231.37034912109377
-    bOUNDARY_GROUPScaseDisplay.SelectScaleArray = 'None'
-    bOUNDARY_GROUPScaseDisplay.GlyphType = 'Arrow'
-    bOUNDARY_GROUPScaseDisplay.GlyphTableIndexArray = 'None'
-    bOUNDARY_GROUPScaseDisplay.GaussianRadius = 11.568517456054687
-    bOUNDARY_GROUPScaseDisplay.SetScaleArray = [None, '']
-    bOUNDARY_GROUPScaseDisplay.ScaleTransferFunction = 'PiecewiseFunction'
-    bOUNDARY_GROUPScaseDisplay.OpacityArray = [None, '']
-    bOUNDARY_GROUPScaseDisplay.OpacityTransferFunction = 'PiecewiseFunction'
-    bOUNDARY_GROUPScaseDisplay.DataAxesGrid = 'GridAxesRepresentation'
-    bOUNDARY_GROUPScaseDisplay.PolarAxes = 'PolarAxesRepresentation'
-    bOUNDARY_GROUPScaseDisplay.ScalarOpacityUnitDistance = 67.74338177931894
-    bOUNDARY_GROUPScaseDisplay.OpacityArrayName = [None, '']
-    bOUNDARY_GROUPScaseDisplay.ExtractedBlockIndex = 1
-
-    # reset view to fit data
-    renderView_mesh.ResetCamera()
-
-    # update the view to ensure updated data information
-    renderView_mesh.Update()
-
-    # set scalar coloring
-    ColorBy(bOUNDARY_GROUPScaseDisplay, ('FIELD', 'vtkBlockColors'))
-
-    # show color bar/color legend
-    bOUNDARY_GROUPScaseDisplay.SetScalarBarVisibility(renderView_mesh, True)
-
-    # get color transfer function/color map for 'vtkBlockColors'
-    vtkBlockColorsLUT = GetColorTransferFunction('vtkBlockColors')
-    vtkBlockColorsLUT.InterpretValuesAsCategories = 1
-    vtkBlockColorsLUT.AnnotationsInitialized = 1
-    vtkBlockColorsLUT.Annotations = ['0', '0', '1', '1', '2', '2', '3', '3', '4', '4', '5', '5', '6', '6', '7', '7',
-                                     '8', '8', '9', '9', '10', '10', '11', '11']
-    vtkBlockColorsLUT.ActiveAnnotatedValues = ['0', '1', '2', '3', '4', '5', '6', '7', '8']
-    vtkBlockColorsLUT.IndexedColors = [1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0,
-                                       0.0, 1.0, 0.0, 1.0, 1.0, 0.63, 0.63, 1.0, 0.67, 0.5, 0.33, 1.0, 0.5, 0.75, 0.53,
-                                       0.35, 0.7, 1.0, 0.75, 0.5]
-
-    # get opacity transfer function/opacity map for 'vtkBlockColors'
-    vtkBlockColorsPWF = GetOpacityTransferFunction('vtkBlockColors')
-
-    # create a new 'Extract Block'
-    extractBlock1 = ExtractBlock(registrationName='ExtractBlock1', Input=bOUNDARY_GROUPScase)
-
-    # Properties modified on extractBlock1
-    extractBlock1.BlockIndices = [groups_to_index["GROUND"], groups_to_index["no_group"]]
-
-    # show data in view
-    extractBlock1Display = Show(extractBlock1, renderView_mesh, 'UnstructuredGridRepresentation')
-
-    # trace defaults for the display properties.
-    extractBlock1Display.Representation = 'Surface'
-    extractBlock1Display.ColorArrayName = [None, '']
-    extractBlock1Display.SelectTCoordArray = 'None'
-    extractBlock1Display.SelectNormalArray = 'None'
-    extractBlock1Display.SelectTangentArray = 'None'
-    extractBlock1Display.OSPRayScaleFunction = 'PiecewiseFunction'
-    extractBlock1Display.SelectOrientationVectors = 'None'
-    extractBlock1Display.ScaleFactor = 231.3447021484375
-    extractBlock1Display.SelectScaleArray = 'None'
-    extractBlock1Display.GlyphType = 'Arrow'
-    extractBlock1Display.GlyphTableIndexArray = 'None'
-    extractBlock1Display.GaussianRadius = 11.567235107421876
-    extractBlock1Display.SetScaleArray = [None, '']
-    extractBlock1Display.ScaleTransferFunction = 'PiecewiseFunction'
-    extractBlock1Display.OpacityArray = [None, '']
-    extractBlock1Display.OpacityTransferFunction = 'PiecewiseFunction'
-    extractBlock1Display.DataAxesGrid = 'GridAxesRepresentation'
-    extractBlock1Display.PolarAxes = 'PolarAxesRepresentation'
-    extractBlock1Display.ScalarOpacityUnitDistance = 71.50152980693429
-    extractBlock1Display.OpacityArrayName = [None, '']
-    extractBlock1Display.ExtractedBlockIndex = 1
-
-    # hide data in view
-    Hide(bOUNDARY_GROUPScase, renderView_mesh)
-
-    # update the view to ensure updated data information
-    renderView_mesh.Update()
-
-    # set background color
+    # Set background color
     set_background_color()
 
-    # set scalar coloring
-    ColorBy(extractBlock1Display, ('FIELD', 'vtkBlockColors'))
+    # Show axis grid around domain for dimensions scale
+    if showaxis:
+        show_axis(proxy=clip1, renderView=renderView1, tf=True, grid=True)
 
-    # show color bar/color legend
-    extractBlock1Display.SetScalarBarVisibility(renderView_mesh, True)
+    # Hide coordinate system
+    renderView1.OrientationAxesVisibility = 0
 
-    # turn off scalar coloring
-    ColorBy(extractBlock1Display, None)
+    # update the view to ensure updated data information
+    renderView1.Update()
 
-    # Hide the scalar bar for this color map if no visible data is colored by it.
-    HideScalarBarIfNotNeeded(vtkBlockColorsLUT, renderView_mesh)
+    # Place camera over domain (height does not matter, will be reset to fit source)
+    renderView1.CameraPosition = [0, 0, 10000]
+    renderView1.CameraFocalPoint = [0, 0, 0]
+    renderView1.CameraParallelScale = 1000
+    renderView1.ResetCamera()
 
-    # change representation type
-    extractBlock1Display.SetRepresentationType('Surface With Edges')
-
-    # change solid color
-    extractBlock1Display.AmbientColor = WmR_light_grey
-    extractBlock1Display.DiffuseColor = WmR_light_grey
-
-    # Properties modified on extractBlock1Display
-    extractBlock1Display.EdgeColor = WmR_dark_blue
-
-    # get layout
-    layout1 = GetLayout()
-
-    # layout/tab size in pixels
-    layout1.SetSize(image_size, image_size)
-
-    # current camera placement for renderView_mesh
-    renderView_mesh.CameraPosition = [0.45257568359375, 0.2838134765625, 5307.563179926196]
-    renderView_mesh.CameraFocalPoint = [0, 0, 0]
-    renderView_mesh.CameraParallelScale = 1637.5519156383086
-
-    # save screenshot
+    # top view
+    SaveScreenshot(str(Path(mesh_path, "full_mesh.png")), renderView1,
+                   ImageResolution=[image_size * precision, image_size * precision])
+    show_axis(proxy=clip1, renderView=renderView1, tf=False, grid=False)
     camera = GetActiveCamera()
-    for zooming_factor in np.arange(1.5, 5, 0.5):
-        camera.Dolly(zooming_factor)
-        SaveScreenshot(str(Path(mesh_path, "mesh_zoom_{}.png".format(str(zooming_factor)))), renderView_mesh,
-                       ImageResolution=[image_size, image_size])
+    for zooming_factor in range(5):
+        camera.Dolly(2)
+        SaveScreenshot(str(Path(mesh_path, "full_mesh_zoom_{}x.png".format(str(2*(zooming_factor+1))))),
+                       renderView1, ImageResolution=[image_size * precision, image_size * precision])
 
-    paparazzi(mesh_path, renderView_mesh)
+    renderView1.ResetCamera()
 
-    # add stream
-    add_stream(renderView_mesh)
-    paparazzi(mesh_stream_path, renderView_mesh)
+    # Image exports with multiple camera angles
+    # Here we turn +/- 30° around wind incidence to show all exposed faces
+    for angle in range(0, 360, 20):
+        set_camera(angle=angle)
+        SaveScreenshot(str(Path(mesh_path, "mesh_{}deg.png".format(angle))), renderView1,
+                       ImageResolution=[image_size * precision, image_size * precision])
 
-    Delete(renderView_mesh)
+    # paparazzi(district_3D_path, renderView1)
+
+    Delete(layout1)
+    del layout1
+    for i in range(len(blocks)-1, -1, -1):
+        Delete(extract_blocks_displays[i])
+        del extract_blocks_displays[i]
+        Delete(extract_blocks[i])
+        del extract_blocks[i]
+    Delete(clip1)
+    del clip1
+    Delete(bOUNDARY_GROUPScase)
+    del bOUNDARY_GROUPScase
+    Delete(renderView1)
+    del renderView1
     ResetSession()
 
 
-def display_velocity_slice_x():
-    # trace generated using paraview version 5.9.1
-    #### disable automatic camera reset on 'Show'
-    paraview.simple._DisableFirstRenderCameraReset()
+def display_velocity_slice_x(cut=1000000):
+    """
+    Create velocity maps of the domain along vertical slice in the flow direction
+    @param cut: float
+        radius for cylinder cut of the domain
+    """
 
+    # Initialize buildings representation and create render view
+    renderView1, extract_blocks_displays = display_3D_district(cut, standalone=False, showaxis=False)
+
+    # Iterate over all simulation results
     simulations_path = [f.path for f in os.scandir(str(RESU_path)) if f.is_dir()]
+
     for simulation_path in simulations_path:
+
+        # Get incidence of wind for current simulation
         theta_suffix = simulation_path[-9:]
+        print(theta_suffix)
+        theta = float(simulation_path[-3:])
 
-        # create a new 'EnSight Reader'
-        rESULTS_FLUID_DOMAINcase = EnSightReader(registrationName='RESULTS_FLUID_DOMAIN.case',
-                                                 CaseFileName=simulation_path + '/postprocessing/RESULTS_FLUID_DOMAIN.case')
+        # Import fluid dynamics results
+        results_pth = simulation_path + '/postprocessing/RESULTS_FLUID_DOMAIN.case'
+        rESULTS_FLUID_DOMAINcase = import_results(results_path=results_pth, renderView=renderView1)
 
-        rESULTS_FLUID_DOMAINcase.CellArrays = ['mpi_rank_id', 'volume_zone_id', 'Velocity', 'Pressure', 'k', 'epsilon',
-                                               'Density', 'TurbVisc', 'CourantNb', 'FourierNb', 'total_pressure',
-                                               'Z_ground', 'Meteo_pressure', 'Meteo_density', 'Meteo_Temperature',
-                                               'Meteo_pot_Temperature', 'Meteo_velocity', 'Meteo_TKE', 'Meteo_epsilon']
+        # Resize fluid domain to given 'cut' radius
+        clip2, zoom_factor = make_clip(rESULTS_FLUID_DOMAINcase, cut)
 
-        # get animation scene
-        animationScene1 = GetAnimationScene()
-
-        # update animation scene based on data timesteps
-        animationScene1.UpdateAnimationUsingDataTimeSteps()
-
-        # get active view
-        renderView_slice_x = GetActiveViewOrCreate('RenderView')
-
-        # show data in view
-        rESULTS_FLUID_DOMAINcaseDisplay = Show(rESULTS_FLUID_DOMAINcase, renderView_slice_x,
-                                               'UnstructuredGridRepresentation')
-
-        # get color transfer function/color map for 'mpi_rank_id'
-        mpi_rank_idLUT = GetColorTransferFunction('mpi_rank_id')
-        mpi_rank_idLUT.RGBPoints = [0.0, 0.231373, 0.298039, 0.752941, 15.0, 0.865003, 0.865003, 0.865003, 30.0,
-                                    0.705882,
-                                    0.0156863, 0.14902]
-        mpi_rank_idLUT.ScalarRangeInitialized = 1.0
-
-        # get opacity transfer function/opacity map for 'mpi_rank_id'
-        mpi_rank_idPWF = GetOpacityTransferFunction('mpi_rank_id')
-        mpi_rank_idPWF.Points = [0.0, 0.0, 0.5, 0.0, 30.0, 1.0, 0.5, 0.0]
-        mpi_rank_idPWF.ScalarRangeInitialized = 1
-
-        # trace defaults for the display properties.
-        rESULTS_FLUID_DOMAINcaseDisplay.Representation = 'Surface'
-        rESULTS_FLUID_DOMAINcaseDisplay.ColorArrayName = ['CELLS', 'mpi_rank_id']
-        rESULTS_FLUID_DOMAINcaseDisplay.LookupTable = mpi_rank_idLUT
-        rESULTS_FLUID_DOMAINcaseDisplay.SelectTCoordArray = 'None'
-        rESULTS_FLUID_DOMAINcaseDisplay.SelectNormalArray = 'None'
-        rESULTS_FLUID_DOMAINcaseDisplay.SelectTangentArray = 'None'
-        rESULTS_FLUID_DOMAINcaseDisplay.OSPRayScaleFunction = 'PiecewiseFunction'
-        rESULTS_FLUID_DOMAINcaseDisplay.SelectOrientationVectors = 'Velocity'
-        rESULTS_FLUID_DOMAINcaseDisplay.ScaleFactor = 231.37034912109377
-        rESULTS_FLUID_DOMAINcaseDisplay.SelectScaleArray = 'mpi_rank_id'
-        rESULTS_FLUID_DOMAINcaseDisplay.GlyphType = 'Arrow'
-        rESULTS_FLUID_DOMAINcaseDisplay.GlyphTableIndexArray = 'mpi_rank_id'
-        rESULTS_FLUID_DOMAINcaseDisplay.GaussianRadius = 11.568517456054687
-        rESULTS_FLUID_DOMAINcaseDisplay.SetScaleArray = [None, '']
-        rESULTS_FLUID_DOMAINcaseDisplay.ScaleTransferFunction = 'PiecewiseFunction'
-        rESULTS_FLUID_DOMAINcaseDisplay.OpacityArray = [None, '']
-        rESULTS_FLUID_DOMAINcaseDisplay.OpacityTransferFunction = 'PiecewiseFunction'
-        rESULTS_FLUID_DOMAINcaseDisplay.DataAxesGrid = 'GridAxesRepresentation'
-        rESULTS_FLUID_DOMAINcaseDisplay.PolarAxes = 'PolarAxesRepresentation'
-        rESULTS_FLUID_DOMAINcaseDisplay.ScalarOpacityFunction = mpi_rank_idPWF
-        rESULTS_FLUID_DOMAINcaseDisplay.ScalarOpacityUnitDistance = 44.42783184700852
-        rESULTS_FLUID_DOMAINcaseDisplay.OpacityArrayName = ['CELLS', 'mpi_rank_id']
-        rESULTS_FLUID_DOMAINcaseDisplay.ExtractedBlockIndex = 1
-
-        # reset view to fit data
-        renderView_slice_x.ResetCamera()
-
-        # show color bar/color legend
-        rESULTS_FLUID_DOMAINcaseDisplay.SetScalarBarVisibility(renderView_slice_x, True)
-
-        # update the view to ensure updated data information
-        renderView_slice_x.Update()
-
-        # create a new 'Slice'
-        slice1 = Slice(registrationName='Slice1', Input=rESULTS_FLUID_DOMAINcase)
+        # Create a new vertical 'Slice'
+        slice1 = Slice(registrationName='Slice1', Input=clip2)
         slice1.SliceType = 'Plane'
-        slice1.HyperTreeGridSlicer = 'Plane'
-        slice1.SliceOffsetValues = [0.0]
+        slice1.SliceType.Origin = [0.0, 0.0, 45.0]
+        x, y = get_normal(theta)
+        slice1.SliceType.Normal = [x, y, 0.0]
 
-        # init the 'Plane' selected for 'SliceType'
-        slice1.SliceType.Origin = [0.45257568359375, 0.2838134765625, 78.62537098675966]
+        # Create a new 'Cell Data to Point Data' for smooth plotting
+        cellDatatoPointData1 = CellDatatoPointData(registrationName='CellDatatoPointData1',
+                                                   Input=slice1)
+        cellDatatoPointData1.CellDataArraytoprocess = rESULTS_FLUID_DOMAINcase.CellArrays
 
-        # init the 'Plane' selected for 'HyperTreeGridSlicer'
-        slice1.HyperTreeGridSlicer.Origin = [0.45257568359375, 0.2838134765625, 78.62537098675966]
+        # Create display for plane and modify properties
+        cellDatatoPointData1Display = Show(cellDatatoPointData1, renderView1, 'GeometryRepresentation')
+        HideAll(renderView1)
+        cellDatatoPointData1Display = Show(cellDatatoPointData1, renderView1, 'GeometryRepresentation')
 
-        # show data in view
-        slice1Display = Show(slice1, renderView_slice_x, 'GeometryRepresentation')
+        # Set scalar coloring
+        ColorBy(cellDatatoPointData1Display, ('POINTS', 'Velocity', 'Magnitude'))
 
-        # trace defaults for the display properties.
-        slice1Display.Representation = 'Surface'
-        slice1Display.ColorArrayName = ['CELLS', 'mpi_rank_id']
-        slice1Display.LookupTable = mpi_rank_idLUT
-        slice1Display.SelectTCoordArray = 'None'
-        slice1Display.SelectNormalArray = 'None'
-        slice1Display.SelectTangentArray = 'None'
-        slice1Display.OSPRayScaleFunction = 'PiecewiseFunction'
-        slice1Display.SelectOrientationVectors = 'Velocity'
-        slice1Display.ScaleFactor = 231.19599609375
-        slice1Display.SelectScaleArray = 'mpi_rank_id'
-        slice1Display.GlyphType = 'Arrow'
-        slice1Display.GlyphTableIndexArray = 'mpi_rank_id'
-        slice1Display.GaussianRadius = 11.5597998046875
-        slice1Display.SetScaleArray = [None, '']
-        slice1Display.ScaleTransferFunction = 'PiecewiseFunction'
-        slice1Display.OpacityArray = [None, '']
-        slice1Display.OpacityTransferFunction = 'PiecewiseFunction'
-        slice1Display.DataAxesGrid = 'GridAxesRepresentation'
-        slice1Display.PolarAxes = 'PolarAxesRepresentation'
-
-        # hide data in view
-        Hide(rESULTS_FLUID_DOMAINcase, renderView_slice_x)
-
-        # set background color
+        # Set background color
         set_background_color()
 
-        # show color bar/color legend
-        slice1Display.SetScalarBarVisibility(renderView_slice_x, True)
+        # Show color bar
+        cellDatatoPointData1Display.SetScalarBarVisibility(renderView1, True)
+
+        # Get color transfer function for 'Velocity'
+        velocityLUT = GetColorTransferFunction('Velocity')
+
+        # Initialize color bar properly for velocity
+        velocityLUTColorBar = set_color_bar_speed(velocityLUT, renderView1)
+        velocityLUT.RescaleTransferFunction(0.0, 8.0)
+
+        # Format color bar for vertical slice
+        velocityLUTColorBar.TitleColor = [0.0, 0.0, 0.0]
+        velocityLUTColorBar.LabelColor = [0.0, 0.0, 0.0]
+        velocityLUTColorBar.TitleBold = 1
+        velocityLUTColorBar.LabelBold = 1
+        velocityLUTColorBar.TitleFontSize = 12
+        velocityLUTColorBar.LabelFontSize = 10
+
+        # Get opacity transfer function for 'Velocity'
+        velocityPWF = GetOpacityTransferFunction('Velocity')
+        velocityPWF.RescaleTransferFunction(0.0, 8.0)
+
+        # Hide coordinate system
+        renderView1.OrientationAxesVisibility = 0
 
         # update the view to ensure updated data information
-        renderView_slice_x.Update()
+        renderView1.Update()
 
-        # toggle 3D widget visibility (only when running from the GUI)
-        Hide3DWidgets(proxy=slice1.SliceType)
-
-        # set scalar coloring
-        ColorBy(slice1Display, ('CELLS', 'Velocity', 'Magnitude'))
-
-        # Hide the scalar bar for this color map if no visible data is colored by it.
-        HideScalarBarIfNotNeeded(mpi_rank_idLUT, renderView_slice_x)
-
-        # rescale color and/or opacity maps used to include current data range
-        slice1Display.RescaleTransferFunctionToDataRange(True, False)
-
-        # show color bar/color legend
-        slice1Display.SetScalarBarVisibility(renderView_slice_x, True)
-
-        # get color transfer function/color map for 'Velocity'
-        velocityLUT = GetColorTransferFunction('Velocity')
-        velocityLUT.RGBPoints = [0.00014068245945973327, 0.231373, 0.298039, 0.752941, 4.8721180662875465, 0.865003,
-                                 0.865003, 0.865003, 9.744095450115633, 0.705882, 0.0156863, 0.14902]
-        velocityLUT.ScalarRangeInitialized = 1.0
-        set_color_bar(velocityLUT, renderView_slice_x)
-
-        # get opacity transfer function/opacity map for 'Velocity'
-        velocityPWF = GetOpacityTransferFunction('Velocity')
-        velocityPWF.Points = [0.00014068245945973327, 0.0, 0.5, 0.0, 9.744095450115633, 1.0, 0.5, 0.0]
-        velocityPWF.ScalarRangeInitialized = 1
-
-        # reset view to fit data
-        renderView_slice_x.ResetCamera()
-
-        # get layout
+        # Get layout
         layout1 = GetLayout()
 
-        # layout/tab size in pixels
-        layout1.SetSize(image_size, image_size)
+        # Layout size in pixels
+        layout1.SetSize(image_size, image_size//3)
 
-        # current camera placement for renderView_slice_x
-        renderView_slice_x.CameraPosition = [2000, 0, 0]
-        renderView_slice_x.CameraFocalPoint = [0, 0, 0]
-        renderView_slice_x.CameraViewUp = [0.0, 0.0, 1.0]
-        renderView_slice_x.CameraParallelScale = 1158.65246643873
-
-        # save screenshot
-        SaveScreenshot(str(Path(velocity_x_path, "velocity_slice_x_{}.png".format(theta_suffix))), renderView_slice_x,
-                       ImageResolution=[image_size, image_size])
-
-        # set active source
-        SetActiveSource(rESULTS_FLUID_DOMAINcase)
-
-        Delete(renderView_slice_x)
-        ResetSession()
-
-
-def display_velocity_slice_z(z_slice):
-    simulations_path = [f.path for f in os.scandir(str(RESU_path)) if f.is_dir()]
-    for simulation_path in simulations_path:
-        theta_suffix = simulation_path[-9:]
-        paraview.simple._DisableFirstRenderCameraReset()
-
-        # create a new 'EnSight Reader'
-        rESULTS_FLUID_DOMAINcase = EnSightReader(registrationName='RESULTS_FLUID_DOMAIN.case',
-                                                 CaseFileName=simulation_path + '/postprocessing/RESULTS_FLUID_DOMAIN.case')
-
-        rESULTS_FLUID_DOMAINcase.CellArrays = ['mpi_rank_id', 'volume_zone_id', 'Velocity', 'Pressure', 'k', 'epsilon',
-                                               'Density', 'TurbVisc', 'CourantNb', 'FourierNb', 'total_pressure',
-                                               'Z_ground', 'Meteo_pressure', 'Meteo_density', 'Meteo_Temperature',
-                                               'Meteo_pot_Temperature', 'Meteo_velocity', 'Meteo_TKE', 'Meteo_epsilon']
-
-        # get animation scene
-        animationScene1 = GetAnimationScene()
-
-        # update animation scene based on data timesteps
-        animationScene1.UpdateAnimationUsingDataTimeSteps()
-
-        # get active view
-        renderView1 = GetActiveViewOrCreate('RenderView')
-
-        # show data in view
-        rESULTS_FLUID_DOMAINcaseDisplay = Show(rESULTS_FLUID_DOMAINcase, renderView1, 'UnstructuredGridRepresentation')
-
-        # get color transfer function/color map for 'mpi_rank_id'
-        mpi_rank_idLUT = GetColorTransferFunction('mpi_rank_id')
-        mpi_rank_idLUT.RGBPoints = [0.0, 0.231373, 0.298039, 0.752941, 15.0, 0.865003, 0.865003, 0.865003, 30.0,
-                                    0.705882,
-                                    0.0156863, 0.14902]
-        mpi_rank_idLUT.ScalarRangeInitialized = 1.0
-
-        # get opacity transfer function/opacity map for 'mpi_rank_id'
-        mpi_rank_idPWF = GetOpacityTransferFunction('mpi_rank_id')
-        mpi_rank_idPWF.Points = [0.0, 0.0, 0.5, 0.0, 30.0, 1.0, 0.5, 0.0]
-        mpi_rank_idPWF.ScalarRangeInitialized = 1
-
-        # trace defaults for the display properties.
-        rESULTS_FLUID_DOMAINcaseDisplay.Representation = 'Surface'
-        rESULTS_FLUID_DOMAINcaseDisplay.ColorArrayName = ['CELLS', 'mpi_rank_id']
-        rESULTS_FLUID_DOMAINcaseDisplay.LookupTable = mpi_rank_idLUT
-        rESULTS_FLUID_DOMAINcaseDisplay.SelectTCoordArray = 'None'
-        rESULTS_FLUID_DOMAINcaseDisplay.SelectNormalArray = 'None'
-        rESULTS_FLUID_DOMAINcaseDisplay.SelectTangentArray = 'None'
-        rESULTS_FLUID_DOMAINcaseDisplay.OSPRayScaleFunction = 'PiecewiseFunction'
-        rESULTS_FLUID_DOMAINcaseDisplay.SelectOrientationVectors = 'Velocity'
-        rESULTS_FLUID_DOMAINcaseDisplay.ScaleFactor = 231.37037353515626
-        rESULTS_FLUID_DOMAINcaseDisplay.SelectScaleArray = 'mpi_rank_id'
-        rESULTS_FLUID_DOMAINcaseDisplay.GlyphType = 'Arrow'
-        rESULTS_FLUID_DOMAINcaseDisplay.GlyphTableIndexArray = 'mpi_rank_id'
-        rESULTS_FLUID_DOMAINcaseDisplay.GaussianRadius = 11.568518676757813
-        rESULTS_FLUID_DOMAINcaseDisplay.SetScaleArray = [None, '']
-        rESULTS_FLUID_DOMAINcaseDisplay.ScaleTransferFunction = 'PiecewiseFunction'
-        rESULTS_FLUID_DOMAINcaseDisplay.OpacityArray = [None, '']
-        rESULTS_FLUID_DOMAINcaseDisplay.OpacityTransferFunction = 'PiecewiseFunction'
-        rESULTS_FLUID_DOMAINcaseDisplay.DataAxesGrid = 'GridAxesRepresentation'
-        rESULTS_FLUID_DOMAINcaseDisplay.PolarAxes = 'PolarAxesRepresentation'
-        rESULTS_FLUID_DOMAINcaseDisplay.ScalarOpacityFunction = mpi_rank_idPWF
-        rESULTS_FLUID_DOMAINcaseDisplay.ScalarOpacityUnitDistance = 44.427275005735765
-        rESULTS_FLUID_DOMAINcaseDisplay.OpacityArrayName = ['CELLS', 'mpi_rank_id']
-        rESULTS_FLUID_DOMAINcaseDisplay.ExtractedBlockIndex = 1
-
-        # reset view to fit data
+        # Place camera over domain (height does not matter, will be reset to fit source)
+        renderView1.CameraPosition = [x, y, 45]
+        renderView1.CameraFocalPoint = [0, 0, 45]
+        renderView1.CameraParallelScale = 1000
+        renderView1.CameraViewUp = [0.0, 0.0, 1.0]
         renderView1.ResetCamera()
 
-        # show color bar/color legend
-        rESULTS_FLUID_DOMAINcaseDisplay.SetScalarBarVisibility(renderView1, True)
+        # Adapt zoom level
+        camera = GetActiveCamera()
+        zoom = 3.0
+        camera.Dolly(zoom)
 
-        # update the view to ensure updated data information
-        renderView1.Update()
+        # Format color bar for velocity map at given height
+        velocityLUTColorBar.ComponentTitle = '\n\n' + lang_dict['incidence'] + ' = {:.0f}°'.format(theta)
 
-        # create a new 'Slice'
-        slice1 = Slice(registrationName='Slice1', Input=rESULTS_FLUID_DOMAINcase)
+        # Image export for full domain
+        SaveScreenshot(str(Path(velocity_x_path, "slice_x_{}.png".format(theta_suffix))), renderView1,
+                       ImageResolution=[image_size * precision, image_size * precision // 3])
+
+        # Clear temporary sources and displays
+        Delete(cellDatatoPointData1Display)
+        del cellDatatoPointData1Display
+        Delete(cellDatatoPointData1)
+        del cellDatatoPointData1
+        Delete(slice1)
+        del slice1
+        Delete(clip2)
+        del clip2
+        Delete(rESULTS_FLUID_DOMAINcase)
+        del rESULTS_FLUID_DOMAINcase
+
+    # Clear memory
+    for x in GetSources().values():
+        Delete(x[0])
+    ResetSessions()
+
+
+def display_velocity_slice_z(cut=1000000):
+    """
+    Create velocity maps of th domain along Z axis on different heights
+    @param cut: float
+        radius for cylinder cut of the domain
+    """
+
+    # Initialize buildings representation and create render view
+    renderView1, extract_blocks_displays = display_3D_district(cut, standalone=False, showaxis=False)
+
+    # Iterate over all simulation results
+    simulations_path = [f.path for f in os.scandir(str(RESU_path)) if f.is_dir()]
+
+    for simulation_path in simulations_path:
+
+        # Get incidence of wind for current simulation
+        theta_suffix = simulation_path[-9:]
+        print(theta_suffix)
+        theta = float(simulation_path[-3:])
+
+        # Import fluid dynamics results
+        results_pth = simulation_path + '/postprocessing/RESULTS_FLUID_DOMAIN.case'
+        rESULTS_FLUID_DOMAINcase = import_results(results_path=results_pth, renderView=renderView1)
+
+        # Resize fluid domain to given 'cut' radius
+        clip2, zoom_factor = make_clip(rESULTS_FLUID_DOMAINcase, cut)
+
+        # Create a new 'Slice' along Z axis
+        slice1 = Slice(registrationName='Slice1', Input=clip2)
         slice1.SliceType = 'Plane'
-        slice1.HyperTreeGridSlicer = 'Plane'
-        slice1.SliceOffsetValues = [0.0]
-
-        # init the 'Plane' selected for 'SliceType'
-        slice1.SliceType.Origin = [0.45245361328125, 0.2835693359375, 78.62537107802927]
-
-        # init the 'Plane' selected for 'HyperTreeGridSlicer'
-        slice1.HyperTreeGridSlicer.Origin = [0.45245361328125, 0.2835693359375, 78.62537107802927]
-
-        # Properties modified on slice1.SliceType
-        slice1.SliceType.Origin = [0.0, 0.0, z_slice]
+        slice1.SliceType.Origin = [0.0, 0.0, 10.0]
         slice1.SliceType.Normal = [0.0, 0.0, 1.0]
 
-        # show data in view
-        slice1Display = Show(slice1, renderView1, 'GeometryRepresentation')
+        # Create a new 'Cell Data to Point Data' for smooth plotting
+        cellDatatoPointData1 = CellDatatoPointData(registrationName='CellDatatoPointData1',
+                                                   Input=slice1)
+        cellDatatoPointData1.CellDataArraytoprocess = rESULTS_FLUID_DOMAINcase.CellArrays
 
-        # trace defaults for the display properties.
-        slice1Display.Representation = 'Surface'
-        slice1Display.ColorArrayName = ['CELLS', 'mpi_rank_id']
-        slice1Display.LookupTable = mpi_rank_idLUT
-        slice1Display.SelectTCoordArray = 'None'
-        slice1Display.SelectNormalArray = 'None'
-        slice1Display.SelectTangentArray = 'None'
-        slice1Display.OSPRayScaleFunction = 'PiecewiseFunction'
-        slice1Display.SelectOrientationVectors = 'Velocity'
-        slice1Display.ScaleFactor = 231.34477539062502
-        slice1Display.SelectScaleArray = 'mpi_rank_id'
-        slice1Display.GlyphType = 'Arrow'
-        slice1Display.GlyphTableIndexArray = 'mpi_rank_id'
-        slice1Display.GaussianRadius = 11.56723876953125
-        slice1Display.SetScaleArray = [None, '']
-        slice1Display.ScaleTransferFunction = 'PiecewiseFunction'
-        slice1Display.OpacityArray = [None, '']
-        slice1Display.OpacityTransferFunction = 'PiecewiseFunction'
-        slice1Display.DataAxesGrid = 'GridAxesRepresentation'
-        slice1Display.PolarAxes = 'PolarAxesRepresentation'
+        # Create display for plane and modify properties
+        cellDatatoPointData1Display = Show(cellDatatoPointData1, renderView1, 'GeometryRepresentation')
 
-        # hide data in view
-        Hide(rESULTS_FLUID_DOMAINcase, renderView1)
+        # Set scalar coloring
+        ColorBy(cellDatatoPointData1Display, ('POINTS', 'Velocity', 'Magnitude'))
 
-        # set background color
+        # Set background color
         set_background_color()
 
-        # show color bar/color legend
-        slice1Display.SetScalarBarVisibility(renderView1, True)
+        # Show color bar
+        cellDatatoPointData1Display.SetScalarBarVisibility(renderView1, True)
+
+        # Get color transfer function for 'Velocity'
+        velocityLUT = GetColorTransferFunction('Velocity')
+
+        # Initialize color bar properly for velocity
+        velocityLUTColorBar = set_color_bar_speed(velocityLUT, renderView1)
+        velocityLUT.RescaleTransferFunction(0.0, 8.0)
+
+        # Format color bar for horizontal slice
+        velocityLUTColorBar.TitleBold = 1
+        velocityLUTColorBar.LabelBold = 1
+        velocityLUTColorBar.TitleFontSize = 18
+        velocityLUTColorBar.LabelFontSize = 16
+
+        # Get opacity transfer function for 'Velocity'
+        velocityPWF = GetOpacityTransferFunction('Velocity')
+        velocityPWF.RescaleTransferFunction(0.0, 8.0)
+
+        # Hide coordinate system
+        renderView1.OrientationAxesVisibility = 0
 
         # update the view to ensure updated data information
         renderView1.Update()
 
-        # toggle 3D widget visibility (only when running from the GUI)
-        Hide3DWidgets(proxy=slice1.SliceType)
-
-        # set scalar coloring
-        ColorBy(slice1Display, ('CELLS', 'Velocity', 'Magnitude'))
-
-        # Hide the scalar bar for this color map if no visible data is colored by it.
-        HideScalarBarIfNotNeeded(mpi_rank_idLUT, renderView1)
-
-        # rescale color and/or opacity maps used to include current data range
-        slice1Display.RescaleTransferFunctionToDataRange(True, False)
-
-        # show color bar/color legend
-        slice1Display.SetScalarBarVisibility(renderView1, True)
-
-        # get color transfer function/color map for 'Velocity'
-        velocityLUT = GetColorTransferFunction('Velocity')
-        velocityLUT.RGBPoints = [0.00022660721151630472, 0.231373, 0.298039, 0.752941, 4.872022804296156, 0.865003,
-                                 0.865003, 0.865003, 9.743819001380796, 0.705882, 0.0156863, 0.14902]
-        velocityLUT.ScalarRangeInitialized = 1.0
-        set_color_bar(velocityLUT, renderView1)
-
-        # get opacity transfer function/opacity map for 'Velocity'
-        velocityPWF = GetOpacityTransferFunction('Velocity')
-        velocityPWF.Points = [0.00022660721151630472, 0.0, 0.5, 0.0, 9.743819001380796, 1.0, 0.5, 0.0]
-        velocityPWF.ScalarRangeInitialized = 1
-
-        # get layout
+        # Get layout
         layout1 = GetLayout()
 
-        # layout/tab size in pixels
+        # Layout size in pixels
         layout1.SetSize(image_size, image_size)
 
-        # current camera placement for renderView1
+        # Place camera over domain (height does not matter, will be reset to fit source)
         renderView1.CameraPosition = [0, 0, 10000]
         renderView1.CameraFocalPoint = [0, 0, 0]
-        renderView1.CameraParallelScale = 1637.5518294761098
+        renderView1.CameraParallelScale = 1000
+        renderView1.ResetCamera()
 
-        # save screenshot
-        SaveScreenshot(str(Path(velocity_z_path, "slice_z_{}_z{}.png".format(theta_suffix, z_slice))), renderView1,
-                       ImageResolution=[image_size, image_size])
+        # Iterate over different heights (to be completed to fit building's height)
+        for z in [5, 10, 15, 20]:
 
-        camera = GetActiveCamera()
-        for zooming_factor in np.arange(1.5, 3, 0.5):
-            camera.Dolly(zooming_factor)
-            SaveScreenshot(str(Path(velocity_z_path,
-                                    "slice_z_{}_z{}_zoom_{}.png".format(theta_suffix, z_slice, str(zooming_factor)))),
-                           renderView1,
-                           ImageResolution=[image_size, image_size])
+            # Adjust slice height
+            slice1.SliceType.Origin = [0.0, 0.0, z]
 
-        Delete(renderView1)
-        ResetSession()
+            # Format color bar for velocity map at given height
+            velocityLUTColorBar.ComponentTitle = '\n\n' + lang_dict['incidence'] + ' = {:.0f}°'.format(theta) +\
+                                                 '\n' + lang_dict['elevation'] + ' = {:.0f}m'.format(z)
+
+            # update the view to ensure updated data information
+            renderView1.Update()
+            renderView1.ResetCamera()
+
+            # Make sure zoom is set to 1x
+            camera = GetActiveCamera()
+            camera.Dolly(1)
+
+            # Put title and labels in black for better readability when unzoomed
+            velocityLUTColorBar.TitleColor = [0.0, 0.0, 0.0]
+            velocityLUTColorBar.LabelColor = [0.0, 0.0, 0.0]
+
+            # Image export for full domain
+            SaveScreenshot(str(Path(velocity_z_path, "slice_z_{}_z{}.png".format(theta_suffix, z))), renderView1,
+                           ImageResolution=[image_size * precision, image_size * precision])
+
+            # Put title and labels in white for better readability when zoomed
+            velocityLUTColorBar.TitleColor = [1.0, 1.0, 1.0]
+            velocityLUTColorBar.LabelColor = [1.0, 1.0, 1.0]
+
+            # Image export for different zoom levels
+            for zooming_factor in np.arange(1.5, 3, 0.5):
+                camera.Dolly(zooming_factor)
+                SaveScreenshot(str(Path(velocity_z_path,
+                                        "slice_z_{}_z{}_zoom_{}.png".format(theta_suffix, z, str(zooming_factor)))),
+                               renderView1,
+                               ImageResolution=[image_size * precision, image_size * precision])
+
+        # Clear temporary sources and displays
+        Delete(cellDatatoPointData1Display)
+        del cellDatatoPointData1Display
+        Delete(cellDatatoPointData1)
+        del cellDatatoPointData1
+        Delete(slice1)
+        del slice1
+        Delete(clip2)
+        del clip2
+        Delete(rESULTS_FLUID_DOMAINcase)
+        del rESULTS_FLUID_DOMAINcase
+
+    # Clear memory
+    for x in GetSources().values():
+        Delete(x[0])
+    ResetSessions()
+
+
+def display_rugosity(cut=1000000):
+    """
+    Create a ground rugosity map
+    @param cut: float
+        radius for cylinder cut of the domain
+    """
+
+    # Initialize buildings representation and create render view
+    renderView1, extract_blocks_displays = display_3D_district(cut, standalone=False, showaxis=False)
+
+    # Get first result folder since rugosity is the same for every simulation
+    simulation_path = [f.path for f in os.scandir(str(RESU_path)) if f.is_dir()][0]
+
+    # Import simulation result on boundaries
+    rESULTS_BOUNDARYcase = EnSightReader(registrationName='RESULTS_BOUNDARY.case',
+                                         CaseFileName=simulation_path + '/postprocessing/RESULTS_BOUNDARY.case')
+    # rESULTS_BOUNDARYcase.CellArrays = ['boundary_zone_id', 'CLC_roughness']
+    rESULTS_BOUNDARYcase.CellArrays = ['mpi_rank_id', 'boundary_zone_id', 'gdalroughness', 'roughness_zone',
+                                       'gdalroughness_ext', 'roughness_zone_ext', 'CLC_roughness', 'Yplus', 'Stress']
+
+    # Resize fluid domain to given 'cut' radius
+    clip2, zoom_factor = make_clip(rESULTS_BOUNDARYcase, cut)
+
+    # Create a new 'Threshold' for filtering only 'GROUND' (id=4) boundary
+    threshold1 = Threshold(registrationName='Threshold1', Input=clip2)
+    threshold1.Scalars = ['CELLS', 'boundary_zone_id']
+    threshold1.ThresholdRange = [4.0, 4.0]
+
+    # Create view for threshold
+    threshold1Display = Show(threshold1, renderView1, 'UnstructuredGridRepresentation')
+
+    # Hide(rESULTS_BOUNDARYcaseDisplay, renderView1)
+
+    # Set scalar coloring
+    ColorBy(threshold1Display, ('CELLS', 'CLC_roughness'))
+
+    # Show color bar
+    threshold1Display.SetScalarBarVisibility(renderView1, True)
+
+    # Get color transfer function for 'CLC_roughness'
+    cLC_roughnessLUT = GetColorTransferFunction('CLC_roughness')
+
+    # Initialize color bar properly for rugosity
+    set_color_bar_rugosity(LUT=cLC_roughnessLUT, renderView=renderView1)
+    cLC_roughnessLUT.RescaleTransferFunction(0.0, 1.2)
+
+    # Get opacity transfer function for 'CLC_roughness'
+    cLC_roughnessPWF = GetOpacityTransferFunction('CLC_roughness')
+    cLC_roughnessPWF.Points = [0, 1.0, 0.5, 0.0, 1.2, 1.0, 0.5, 0.0]
+
+    # Set background color
+    set_background_color()
+
+    # Show axis grid around domain for dimensions scale
+    show_axis(proxy=threshold1, renderView=renderView1, tf=True, grid=True)
+
+    # Hide coordinate system
+    renderView1.OrientationAxesVisibility = 0
+
+    # Get layout
+    layout1 = GetLayout()
+
+    # Layout size in pixels
+    layout1.SetSize(image_size, image_size)
+
+    # Place camera over domain (height does not matter, will be reset to fit source)
+    renderView1.CameraPosition = [0, 0, 10000]
+    renderView1.CameraFocalPoint = [0, 0, 0]
+    renderView1.CameraParallelScale = 1000
+    renderView1.ResetCamera()
+
+    # Update the view to ensure updated data information
+    renderView1.Update()
+
+    # Image export
+    SaveScreenshot(str(Path(POST_path, "rugosity_map.png")), renderView1,
+                   ImageResolution=[image_size * precision, image_size * precision])
+
+    # Clear memory
+    for x in GetSources().values():
+        Delete(x[0])
+    ResetSessions()
+
+
+def display_streams(cut=1000000):
+    """
+    Create velocity streamlines representations around the star building
+    @param cut: float
+        radius for cylinder cut of the domain
+    """
+
+    # Initialize buildings representation and create render view
+    renderView1, extract_blocks_displays = display_3D_district(cut, standalone=False, showmesh=True)
+
+    # Iterate over all simulation results
+    simulations_path = [f.path for f in os.scandir(str(RESU_path)) if f.is_dir()]
+
+    for simulation_path in simulations_path:
+
+        # Get incidence of wind for current simulation
+        theta_suffix = simulation_path[-9:]
+        print(theta_suffix)
+        theta = float(simulation_path[-3:])
+
+        # Import fluid dynamics results
+        results_pth = simulation_path + '/postprocessing/RESULTS_FLUID_DOMAIN.case'
+        rESULTS_FLUID_DOMAINcase = import_results(results_path=results_pth, renderView=renderView1)
+
+        # Resize fluid domain to given 'cut' radius
+        clip2, zoom_factor = make_clip(rESULTS_FLUID_DOMAINcase, cut)
+
+        # Create a new 'Stream Tracer'
+        streamTracer1 = StreamTracer(registrationName='StreamTracer1', Input=clip2, SeedType='Point Cloud')
+        streamTracer1.Vectors = ['CELLS', 'Velocity']
+        streamTracer1.SeedType.Center = [0, -20, -170]
+        streamTracer1.SeedType.Radius = 200
+        streamTracer1.SeedType.NumberOfPoints = 15000
+        streamTracer1.MaximumStreamlineLength = 3000
+
+        # Create display for streamlines and modify properties
+        streamTracer1Display = Show(streamTracer1, renderView1, 'GeometryRepresentation')
+        streamTracer1Display.Opacity = 1.0
+        streamTracer1Display.LineWidth = 3.0
+
+        # Set scalar coloring
+        ColorBy(streamTracer1Display, ('POINTS', 'Velocity', 'Magnitude'))
+
+        # Show color bar
+        streamTracer1Display.SetScalarBarVisibility(renderView1, True)
+
+        # Get color transfer function for 'Velocity'
+        velocityLUT = GetColorTransferFunction('Velocity')
+
+        # Initialize color bar properly for velocity
+        velocityLUTColorBar = set_color_bar_speed(velocityLUT, renderView1)
+        velocityLUT.RescaleTransferFunction(0.0, 8.0)
+
+        # Format color bar for streamlines
+        velocityLUTColorBar.ComponentTitle = '\n\n' + lang_dict['incidence'] + ' = {:.0f}°'.format(theta)
+        velocityLUTColorBar.TitleColor = [1.0, 1.0, 1.0]
+        velocityLUTColorBar.LabelColor = [1.0, 1.0, 1.0]
+        velocityLUTColorBar.TitleBold = 1
+        velocityLUTColorBar.LabelBold = 1
+        velocityLUTColorBar.TitleFontSize = 18
+        velocityLUTColorBar.LabelFontSize = 16
+
+        # Get opacity transfer function for 'Velocity'
+        velocityPWF = GetOpacityTransferFunction('Velocity')
+        velocityPWF.RescaleTransferFunction(0.0, 8.0)
+
+        # Update the view to ensure updated data information
+        renderView1.Update()
+
+        # Get layout
+        layout1 = GetLayout()
+
+        # Layout size in pixels
+        layout1.SetSize(image_size, image_size)
+
+        # Image exports with multiple camera angles
+        # Here we turn +/- 30° around wind incidence to show all exposed faces
+        list_angles = [theta-30, theta, theta+30]
+        for i in range(len(list_angles)):
+            set_camera(angle=list_angles[i])
+            for block in extract_blocks_displays:
+                block.SetRepresentationType('Surface')
+            SaveScreenshot(str(Path(stream_path, "stream_{}_{}.png".format(theta_suffix, i))), renderView1,
+                           ImageResolution=[image_size * precision, image_size * precision])
+
+            for block in extract_blocks_displays:
+                block.SetRepresentationType('Surface With Edges')
+            SaveScreenshot(str(Path(mesh_stream_path, "mesh_stream_{}_{}.png".format(theta_suffix, i))), renderView1,
+                           ImageResolution=[image_size * precision, image_size * precision])
+
+        # Clear temporary sources and displays
+        Delete(streamTracer1Display)
+        del streamTracer1Display
+        Delete(streamTracer1)
+        del streamTracer1
+        Delete(clip2)
+        del clip2
+        Delete(rESULTS_FLUID_DOMAINcase)
+        del rESULTS_FLUID_DOMAINcase
+
+    # Clear memory
+    for x in GetSources().values():
+        Delete(x[0])
+    ResetSessions()

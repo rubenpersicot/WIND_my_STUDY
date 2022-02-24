@@ -374,26 +374,26 @@ def main(args):
         t = AtmosphericFlowsModel(case)
         t.setWindDir(args['teta'])
 
-    # Ecriture du fichier meteo 
-    # Save current working directory
-    curr_path = os.getcwd()
-    # Go to DATA directory of the case
-    fp = os.path.join(args['case'], "DATA")
-    os.chdir(fp)
-    # Create meteo file and plot profiles in a file
-    if abs(args['lmo']) < 1e-16:
-        args['lmo'] = 1e+10
-    else:
-        args['lmo'] = 1. / options.lmo
-    subprocess.call(str.split(
-        METEO_PATH + "/" + "Pre_Proc/prosat/meteo_saturne.py --Lmo " + str(args['lmo']) + " --z0 " + str(
-            args['z0']) + " --uref " + str(args['uref']) + " --zref " + str(args['zref']) + " --T0 " + str(
-            args['T0']) + " --teta " + str(args['teta']) + " --corr False --typeprofil MO2 --write meteo"),
-        env={"PYTHONPATH": METEO_PATH + "/"})
-
-    subprocess.call(str.split(METEO_PATH + "/" + "trace_meteo.py meteo"))
-    # Back to original working directory
-    os.chdir(curr_path)
+    # # Ecriture du fichier meteo
+    # # Save current working directory
+    # curr_path = os.getcwd()
+    # # Go to DATA directory of the case
+    # fp = os.path.join(args['case'], "DATA")
+    # os.chdir(fp)
+    # # Create meteo file and plot profiles in a file
+    # if abs(args['lmo']) < 1e-16:
+    #     args['lmo'] = 1e+10
+    # else:
+    #     args['lmo'] = 1. / options.lmo
+    # subprocess.call(str.split(
+    #     METEO_PATH + "/" + "Pre_Proc/prosat/meteo_saturne.py --Lmo " + str(args['lmo']) + " --z0 " + str(
+    #         args['z0']) + " --uref " + str(args['uref']) + " --zref " + str(args['zref']) + " --T0 " + str(
+    #         args['T0']) + " --teta " + str(args['teta']) + " --corr False --typeprofil MO2 --write meteo"),
+    #     env={"PYTHONPATH": METEO_PATH + "/"})
+    #
+    # subprocess.call(str.split(METEO_PATH + "/" + "trace_meteo.py meteo"))
+    # # Back to original working directory
+    # os.chdir(curr_path)
 
     case.xmlSaveDocument()
 

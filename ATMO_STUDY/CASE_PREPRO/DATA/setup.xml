@@ -31,7 +31,7 @@
   </analysis_control>
   <boundary_conditions/>
   <calculation_management>
-    <run_type>mesh preprocess</run_type>
+    <run_type>mesh quality</run_type>
   </calculation_management>
   <lagrangian model="off"/>
   <numerical_parameters>
@@ -70,7 +70,7 @@
     </mesh_cartesian>
     <mesh_smoothing status="off"/>
     <meshes_list>
-      <mesh name="ENPC.med"/>
+      <mesh name="Allianz.med"/>
       <meshdir name="../MESH/mesh_hexa"/>
     </meshes_list>
     <periodicity/>

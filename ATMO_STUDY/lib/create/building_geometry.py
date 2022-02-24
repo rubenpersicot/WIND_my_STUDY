@@ -91,7 +91,27 @@ class Geometry:
         file = open("../../CASE_PREPRO/DATA/cylinder.txt", "w")
         max_height = max([building.height for building in self.buildings])
         file.write("max_height = " + str(max_height) + "\n")
-        cylinder_height = 6 * max_height
+
+        star_height = max([building.height for building in self.buildings if building.star_bool == 1])
+        file.write("star_height = " + str(star_height) + "\n")
+
+        coeff_height = 6
+
+        if coeff_height * star_height < 2 * max_height:
+            coeff_height = 2
+            cylinder_height = coeff_height * max_height
+        else:
+            cylinder_height = coeff_height * star_height
+
+        file.write("cylinder_height = " + str(cylinder_height) + "\n")
+
+        # if max_height >= 25 and max_height < 75:
+        #     coeff_height = -0.08 * max_height + 8
+        # elif max_height > 75:
+        #     coeff_height = 2
+        #
+        # cylinder_height = coeff_height * max_height
+
         # Radius computed according to the BPG. The minimum distance between the modeled district and the boarder of
         # the fluid domain should be fifteen times bigger than the height of the tallest building modeled. Yet,
         # later in the process, a mesh extrusion is performed in order to get clean elements on the lateral side of
@@ -104,7 +124,22 @@ class Geometry:
             all_x = np.concatenate((all_x, building.exterior_x))
             all_y = np.concatenate((all_y, building.exterior_y))
         district_radius = max([sqrt(xi ** 2 + yi ** 2) for xi, yi in zip(all_x, all_y)])
-        cylinder_radius = 10 * max_height + district_radius
+
+        coeff_radius = 10
+        coeff_radius_big = 3
+
+        if coeff_radius * star_height < coeff_radius_big * max_height:
+            coeff_radius = coeff_radius_big
+            cylinder_radius = coeff_radius * max_height + district_radius
+        else:
+            cylinder_radius = coeff_radius * star_height + district_radius
+
+        # if max_height >= 25 and max_height < 75:
+        #     coeff_radius = -0.08 * max_height + 8
+        # elif max_height > 75:
+        #     coeff_radius = 2
+        #
+        # cylinder_radius = coeff_radius * max_height + district_radius
         file.write("district_radius = " + str(district_radius) + "\n")
         file.write("salome_radius = " + str(cylinder_radius))
         file.close()
@@ -247,6 +282,7 @@ class Geometry:
         algo3d = tetra.Tetrahedron(smeshBuilder.FULL_NETGEN)
         params = algo3d.Parameters()
         params.SetMinSize(tetra_min_size)
+        #params.SetMaxSize(tetra_max_size)
         algo3d.SetFineness(tetra_fineness)
         # Mesh the groups
         # for group in self.groups:

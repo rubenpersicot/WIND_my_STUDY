@@ -43,6 +43,7 @@
  *----------------------------------------------------------------------------*/
 
 #include "cs_headers.h"
+#include "bft_printf.h"
 
 /*----------------------------------------------------------------------------*/
 
@@ -119,19 +120,23 @@ cs_user_mesh_modify(cs_mesh_t  *mesh)
  *----------------------------------------------------------------------------*/
 {
     /* Collect study domain data */
-    double Data[3];    // I'm interested in this information
+    double Data[5];    // I'm interested in this information
     FILE *file = fopen("cylinder.txt", "r"); // open file
-    for(int i = 0; i < 3; i++) // each loop will read new line of file; i<3 for 3 lines in file
+    for(int i = 0; i < 5; i++) // each loop will read new line of file; i<3 for 3 lines in file
     {
         fscanf(file, "%*s %*s %lf", &Data[i]); //store info in Data array
     }
     fclose(file);
     float max_height; // store data in respective variables
+    float star_height;
+    float cylinder_height;
     float district_radius;
     float salome_radius;
     max_height = Data[0];
-    district_radius = Data[1];
-    salome_radius = Data[2];
+    star_height = Data[1];
+    cylinder_height = Data[2];
+    district_radius = Data[3];
+    salome_radius = Data[4];
 
     cs_lnum_t   n_selected_faces = 0;
     cs_lnum_t  *selected_faces = NULL;
@@ -198,19 +203,23 @@ cs_user_mesh_modify(cs_mesh_t  *mesh)
  *----------------------------------------------------------------------------*/
   {
     /* Collect study domain data */
-    double Data[3];    // I'm interested in this information
+    double Data[5];    // I'm interested in this information
     FILE *file = fopen("cylinder.txt", "r"); // open file
-    for(int i = 0; i < 3; i++) // each loop will read new line of file; i<3 for 3 lines in file
+    for(int i = 0; i < 5; i++) // each loop will read new line of file; i<3 for 3 lines in file
     {
         fscanf(file, "%*s %*s %lf", &Data[i]); //store info in Data array
     }
     fclose(file);
     float max_height; // store data in respective variables
+    float star_height;
+    float cylinder_height;
     float district_radius;
     float salome_radius;
     max_height = Data[0];
-    district_radius = Data[1];
-    salome_radius = Data[2];
+    star_height = Data[1];
+    cylinder_height = Data[2];
+    district_radius = Data[3];
+    salome_radius = Data[4];
 
     cs_lnum_t   n_selected_faces = 0;
     cs_lnum_t  *selected_faces = NULL;
@@ -278,19 +287,23 @@ cs_user_mesh_modify(cs_mesh_t  *mesh)
  *----------------------------------------------------------------------------*/
 {
     /* Collect study domain data */
-    double Data[3];    // I'm interested in this information
+    double Data[5];    // I'm interested in this information
     FILE *file = fopen("cylinder.txt", "r"); // open file
-    for(int i = 0; i < 3; i++) // each loop will read new line of file; i<3 for 3 lines in file
+    for(int i = 0; i < 5; i++) // each loop will read new line of file; i<3 for 3 lines in file
     {
         fscanf(file, "%*s %*s %lf", &Data[i]); //store info in Data array
     }
     fclose(file);
     float max_height; // store data in respective variables
+    float star_height;
+    float cylinder_height;
     float district_radius;
     float salome_radius;
     max_height = Data[0];
-    district_radius = Data[1];
-    salome_radius = Data[2];
+    star_height = Data[1];
+    cylinder_height = Data[2];
+    district_radius = Data[3];
+    salome_radius = Data[4];
 
     int n_zones = 1;
     const char *sel_criteria[] = {"IO"};
@@ -302,7 +315,20 @@ cs_user_mesh_modify(cs_mesh_t  *mesh)
     cs_lnum_t *vtx_ids;
     cs_real_t x_centre=0.0;
     cs_real_t y_centre=0.0;
-    cs_real_t final_r =(15*max_height+district_radius)/salome_radius;
+
+    cs_real_t final_r = (10*star_height+district_radius)/salome_radius;
+
+    if ((10*star_height+district_radius)/salome_radius < (5*max_height + district_radius)/salome_radius) {
+        final_r = (5*max_height+district_radius)/salome_radius;
+    }
+
+    bft_printf("final_r = %f\n",final_r);
+
+//    else {
+//        cs_real_t final_r = (15*star_height+district_radius)/salome_radius;
+//    }
+
+//    cs_real_t final_r =(15*max_height+district_radius)/salome_radius;
 
     const int zone_layers[] = {10};
     const double zone_thickness[] = {1};
@@ -421,19 +447,23 @@ cs_user_mesh_modify(cs_mesh_t  *mesh)
  *----------------------------------------------------------------------------*/
 {
     /* Collect study domain data */
-    double Data[3];    // I'm interested in this information
+    double Data[5];    // I'm interested in this information
     FILE *file = fopen("cylinder.txt", "r"); // open file
-    for(int i = 0; i < 3; i++) // each loop will read new line of file; i<3 for 3 lines in file
+    for(int i = 0; i < 5; i++) // each loop will read new line of file; i<3 for 3 lines in file
     {
         fscanf(file, "%*s %*s %lf", &Data[i]); //store info in Data array
     }
     fclose(file);
     float max_height; // store data in respective variables
+    float star_height;
+    float cylinder_height;
     float district_radius;
     float salome_radius;
     max_height = Data[0];
-    district_radius = Data[1];
-    salome_radius = Data[2];
+    star_height = Data[1];
+    cylinder_height = Data[2];
+    district_radius = Data[3];
+    salome_radius = Data[4];
 
     cs_lnum_t   n_selected_faces = 0;
     cs_lnum_t  *selected_faces = NULL;

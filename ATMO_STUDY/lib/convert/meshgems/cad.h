@@ -357,33 +357,33 @@ MESHGEMS_METHOD meshgems_status_t meshgems_cad_face_set_surface_parametric_range
 
 /**
  * \ingroup cad_face
- * Set the surface property of a face.
+ * Set the property of a face.
  * @param face (in) : the working face
  * @param property (in) : the property to set.
  * @return a status code
  */
-MESHGEMS_METHOD meshgems_status_t meshgems_cad_face_set_surface_property(
+MESHGEMS_METHOD meshgems_status_t meshgems_cad_face_set_property(
   meshgems_cad_face_t *face, meshgems_integer property);
 
 /**
  * \ingroup cad_face
- * Unset a property of an face.
+ * Unset a property of a face.
  * @param face (in) : the working face
  * @param property (in) : the property to unset
  * @return a status code
  */
-MESHGEMS_METHOD meshgems_status_t meshgems_cad_face_unset_surface_property(
+MESHGEMS_METHOD meshgems_status_t meshgems_cad_face_unset_property(
   meshgems_cad_face_t *face, meshgems_integer property);
 
 /**
  * \ingroup cad_face
- * Queries a property of an face.
+ * Queries a property of a face.
  * @param face (in) : the working face
  * @param property (in) : the property to query
  * @param has_property (out) : 1 if the face has the property, 0 otherwise
  * @return a status code
  */
-MESHGEMS_METHOD meshgems_status_t meshgems_cad_face_query_surface_property(
+MESHGEMS_METHOD meshgems_status_t meshgems_cad_face_query_property(
   meshgems_cad_face_t *face, meshgems_integer property,
   meshgems_integer *has_property);
 
@@ -718,7 +718,8 @@ MESHGEMS_METHOD meshgems_status_t meshgems_cad_get_thread_safety(
 
  /** \ingroup cad_face
   * Face property for a planar geometry */
-#define MESHGEMS_SURFACE_PROPERTY_PLAN (1 << 0)
+#define MESHGEMS_FACE_PROPERTY_PLANAR_SURFACE (1 << 0)
+#define MESHGEMS_FACE_PROPERTY_SLIVER (1 << 1)
 /**@}*/
 
 /**
@@ -1155,6 +1156,8 @@ MESHGEMS_METHOD meshgems_status_t meshgems_cad_face_get_original_id_count(meshge
 MESHGEMS_METHOD meshgems_status_t meshgems_cad_face_get_original_id(meshgems_cad_face_t *f, meshgems_integer i, meshgems_integer *id);
 MESHGEMS_METHOD meshgems_status_t meshgems_cad_face_add_original_id(meshgems_cad_face_t *f, meshgems_integer id);
 MESHGEMS_METHOD meshgems_status_t meshgems_cad_face_set_original_geometry_translator(meshgems_cad_face_t *f, meshgems_cad_face_geometry_translator_fun_t fun);
+MESHGEMS_METHOD meshgems_status_t meshgems_cad_face_get_sd_info(meshgems_cad_face_t *face, meshgems_integer *tin, meshgems_integer *tou);
+MESHGEMS_METHOD meshgems_status_t meshgems_cad_face_set_sd_info(meshgems_cad_face_t *face, meshgems_integer tin, meshgems_integer tou);
 MESHGEMS_METHOD meshgems_status_t meshgems_cad_edge_reset_original_id(meshgems_cad_edge_t *e);
 MESHGEMS_METHOD meshgems_status_t meshgems_cad_edge_get_original_id_count(meshgems_cad_edge_t *e, meshgems_integer *nid);
 MESHGEMS_METHOD meshgems_status_t meshgems_cad_edge_get_original_id(meshgems_cad_edge_t *e, meshgems_integer i, meshgems_integer *id);

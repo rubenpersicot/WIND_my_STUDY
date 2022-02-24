@@ -13,13 +13,14 @@ __author__ = "Ruben Persicot"
 __credits__ = ["Antoine Brichot, Benoît Cuilhé, Ruben Persicot"]
 __license__ = "Not defined"
 __version__ = "1.0"
-__maintainer__ = "Ruben Persicot"
+__maintainer__ = "Antoine Brichot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 
 if __name__ == "__main__":
-    display_3D_district()
-    display_mesh()
-    display_velocity_slice_x()
-    for z in [1, 5, 10, 15, 20]:
-        display_velocity_slice_z(z)
+    display_3D_district(cut=850)
+    display_mesh(cut=8500)
+    display_velocity_slice_x(cut=850)
+    display_rugosity(cut=8500)
+    display_velocity_slice_z(cut=850)
+    display_streams(cut=8500)

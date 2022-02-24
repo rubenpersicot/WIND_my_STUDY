@@ -29,10 +29,11 @@ def tetra_to_hexa_standard():
             subprocess.call(str.split(
                 "./mg-hexa.exe" +
                 " --verbose 3" +
-                " --max_size " + package_parameters["max_size"] + "r" +
+                " --min_size " + package_parameters["min_size"] +
+                " --max_size " + package_parameters["max_size"] + #"r" +
                 " --in " + str(Path(mesh_tetra_path, mesh_name)) +
                 " --out " + str(Path(mesh_hexa_path, mesh_name)) +
-                " --local_level_tags " + tags['star_tags'] + ":" + package_parameters["hexa_local_levels"] +
+                #" --local_level_tags " + tags['star_tags'] + ":" + package_parameters["hexa_local_levels"] +
                 " --max_number_of_threads 28" +
                 " --key " + key),
                 cwd=current_path)

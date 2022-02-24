@@ -220,6 +220,32 @@ are also accepted).
   computed by the program is not reached. </td>
 </tr>
 
+ <tr>
+  <td> sliver_angle
+  <td> real </td>
+  <td> 5. </td>
+  <td> Set the angle in degrees under which the smooth off slivers parameter
+  is applied in the meshgems_tetra_optimise_volume_sliver function. </td>
+</tr>
+
+<tr>
+  <td> split_overconstrained_elements
+  <td> bool </td>
+  <td> no </td>
+  <td> Splits element having all their vertices on the input surface.
+       A value of no means that no correction is applied
+       A value of yes means that correction is applied. </td>
+</tr>
+
+<tr>
+  <td> split_overconstrained_tetrahedra
+  <td> bool </td>
+  <td> no </td>
+  <td> split the tetrahedra which have at least two faces on the surface.
+       A value of no means that no correction is applied
+       A value of yes mans that correction is applied. </td>
+</tr>
+
 <tr>
   <td> element_order </td>
   <td> char </td>
@@ -265,8 +291,12 @@ are also accepted).
   - ``standard`` :  the standard boundary regeneration algorithm is
   used (this is the default).
   - ``safe`` : various methods are tried as long as the regeneration
-  phase fails. This strategy can be time consuming and can still fail in
-   very difficult cases. </td>
+  phase fails (including the alternate boundary recovery mode).
+  This strategy can be time consuming and can still fail in
+  very difficult cases.
+  - ``safe_multithread`` : same strategie as safe mode but run using 4
+  threads to reduce time consumption
+  -``recovery`` : alternate boundary recovery version is activated.</td>
 </tr>
 
 <tr>
@@ -363,8 +393,6 @@ MESHGEMS_METHOD meshgems_status_t meshgems_tetra_set_interrupt_callback(meshgems
 MESHGEMS_METHOD meshgems_status_t  meshgems_tetra_get_current_session(meshgems_integer numthread, 
 								      meshgems_tetra_session_t **tms) ;
 
-/*@}*/
-
 /**
  * Sets required surface mesh and entities.
  *
@@ -410,7 +438,6 @@ MESHGEMS_METHOD meshgems_status_t meshgems_tetra_set_volume_mesh(meshgems_tetra_
  */
 MESHGEMS_METHOD meshgems_status_t meshgems_tetra_set_sizemap(meshgems_tetra_session_t *tms, meshgems_sizemap_t *s);
 
-
 /**
  * Sets a parameter.
  *
@@ -421,8 +448,8 @@ MESHGEMS_METHOD meshgems_status_t meshgems_tetra_set_sizemap(meshgems_tetra_sess
  * @li ...
  *
  * @param[in]	tms	: the tetra session.
- * @param[in]	option_name	: the option name whose value will be changed
- * @param[in]	option_value	: new option value
+ * @param[in]	param_name	: the option name whose value will be changed
+ * @param[in]	param_value	: new option value
  *
  * @retval STATUS_OK or another STATUS_* in case of error 
  *
@@ -665,7 +692,6 @@ typedef enum meshgems_tetra_optim_level_t_ meshgems_tetra_optim_level_t;
 #define MESHGEMS_STATUS_TETRA_BAD_TRIANGLE MESHGEMS_TETRA_ERRCODE(5620) /* 9102 */
 #define MESHGEMS_STATUS_TETRA_BAD_TRIANGLE2 MESHGEMS_TETRA_ERRCODE(5621) /* 9112 */
 
-/* Private and undocumented methods */
 
 MESHGEMS_METHOD meshgems_integer meshgems_tetra_get_version_major(void);
 MESHGEMS_METHOD meshgems_integer meshgems_tetra_get_version_minor(void);
@@ -674,26 +700,196 @@ MESHGEMS_METHOD const char* meshgems_tetra_get_version_string(void);
 MESHGEMS_METHOD const char *meshgems_tetra_get_version_ident_string(void);
 MESHGEMS_METHOD  char* meshgems_tetra_newcoderr_str(int num_thread, int coderr);
 
+/* Private and undocumented methods */
+
+/**
+  * Set the maximum number of thread
+  *
+  * WARNING : Must be set before the first tetra_session_new function call
+  *
+  * This function set the maximum number of threads which can be used with
+  * This number is associated with the maximum number of tetra session.
+  *
+  * @param[in] nbthreads     : the maximum number of thread which can be used
+  * @param[out]         : none - internal initialisations
+  *
+  * @retval STATUS_OK or another STATUS_* in case of error
+  *
+  */
 MESHGEMS_METHOD meshgems_status_t meshgems_tetra_init_num_threads(meshgems_integer *nbthreads);
+
+/** PRIVATE
+  * Initialize all the fortran threads
+  * This function is private
+  *
+  * @param[in] nbthreads     : the maximum number of thread which can be used
+  * @param[out]         : none - the needed values have been initialized
+  *
+  * @retval STATUS_OK or another STATUS_* in case of error
+  *
+  */
 MESHGEMS_METHOD meshgems_status_t meshgems_tetra_init_threads(meshgems_integer *nbthreads);
 
+/**
+ * Returns the mesh with the bounding box generated within current session.
+ * In general when the boundary regeneration has failed. The mesh is normalized.
+ *
+ * @param[in]	tms	: the tetra session
+ * @param[out]	msh	: the \ref mesh_t
+ *
+ * @retval STATUS_OK or another STATUS_* in case of error
+ *
+ */
 MESHGEMS_METHOD  meshgems_status_t  meshgems_tetra_get_mesh_boite(meshgems_tetra_session_t *tms, meshgems_mesh_t **msh);
+
+/**
+ * Returns the mesh  with the outer box generated within current session.
+ * The boundary has been regenerated and the output mesh is denormalized
+ * (the initial coordinates are preserved)
+ *
+ * @param[in]	tms	: the tetra session
+ * @param[out]	msh	: the \ref mesh_t
+ *
+ * @retval STATUS_OK or another STATUS_* in case of error
+ *
+ */
 MESHGEMS_METHOD  meshgems_status_t  meshgems_tetra_get_mesh_with_outer_box(meshgems_tetra_session_t *tms, meshgems_mesh_t **msh);
+
+/**
+ * Returns the tetrahdron which includes the point with a given coordinate within the current session.
+ *
+ *
+ * @param[in]	tms	: the tetra session
+ * @param[in]   xyz : the coordinates of the point to be located
+ *
+ * @retval NTET or 0 if any tetrahedron found
+ *
+ */
 MESHGEMS_METHOD  meshgems_status_t  meshgems_tetra_get_tetra_from_coordinates(meshgems_tetra_session_t *tms, meshgems_real *xyz);
+
+/**
+ * Print the quality and histogram of a skin mesh.
+ * The output depends on the verbosity session.
+ *
+ * @param[in]	tms	: the tetra session
+ * @param[out]		: compute the quality target tms->aspect_ratio
+ *
+ * @retval STATUS_OK or another STATUS_* in case of error
+ *
+ */
 MESHGEMS_METHOD  meshgems_status_t  meshgems_tetra_compute_qualfa(meshgems_tetra_session_t *tms);
-MESHGEMS_METHOD  meshgems_status_t  meshgems_tetra_check_volume_mesh(meshgems_tetra_session_t *tms);
+
+/**
+ * Print the quality and histogram of a volume mesh.
+ * The output depends on the verbosity session.
+ *
+ * @param[in]	tms	: the tetra session
+ *
+ * @retval STATUS_OK or another STATUS_* in case of error
+ *
+ */
 MESHGEMS_METHOD  meshgems_status_t  meshgems_tetra_compute_outqua(meshgems_tetra_session_t *tms);
+
+/**
+ * Compute the minimum volume from a skin mesh (control volume).
+ *
+ * @param[in]	tms	: the tetra session
+ * @param[out]		: the minimum volume
+ *
+ * @retval STATUS_OK or another STATUS_* in case of error
+ *
+ */
 MESHGEMS_METHOD  meshgems_status_t  meshgems_tetra_compute_volcon(meshgems_tetra_session_t *tms);
+
+/**
+ * Print the volume and histogram of a volume mesh.
+ * The output depends on the verbosity session.
+ *
+ * Q = (VTr-Vt)/VTr
+ * VTr : volume of the regular tetrahedra which have the same ray as t
+ * Vt : volume of the tetrahedra t
+ *
+ * @param[in]	tms	: the tetra session
+ *
+ * @retval STATUS_OK or another STATUS_* in case of error
+ *
+ */
 MESHGEMS_METHOD  meshgems_status_t  meshgems_tetra_compute_outvol(meshgems_tetra_session_t *tms);
+
+/**
+ * Print the high and histogram of a volume mesh.
+ * The output depends on the verbosity session.
+ *
+ * @param[in]	tms	: the tetra session
+ *
+ * @retval STATUS_OK or another STATUS_* in case of error
+ *
+ */
 MESHGEMS_METHOD  meshgems_status_t  meshgems_tetra_compute_hautel(meshgems_tetra_session_t *tms);
+
+/**
+ * Compute and check the volume of each tetrahedra.
+ *
+ * @param[in]	tms	: the tetra session
+ *
+ * @retval STATUS_OK
+ * @retval STATUS_WARNING if a null volume is detected
+ * @retval STATUS_ERROR if a negative volume is detected
+ *
+ */
+MESHGEMS_METHOD  meshgems_status_t  meshgems_tetra_check_volume_mesh(meshgems_tetra_session_t *tms);
+
+/**
+  * Print the dihedral angle and histogram of a volume mesh.
+  * The output depends on the verbosity session.
+  *
+  * @param[in]	tms	: the tetra session
+  *
+  * @retval STATUS_OK or another STATUS_* in case of error
+  *
+  */
 MESHGEMS_METHOD  meshgems_status_t  meshgems_tetra_compute_outdie(meshgems_tetra_session_t *tms);
+
+/**
+ * Compute the edges length of a tetrahedra mesh and gives statistics.
+ * Generate a sizemap which includes the maximum edges length at each vertex.
+ * Gives also the number of edges which are outside the given maximum size
+ *
+ * @param[in]	tms	: the tetra session
+ * @param[out]  sizemap : the output sizemap at each vertex
+ * @retval STATUS_OK or another STATUS_* in case of error
+ *
+ */
 MESHGEMS_METHOD meshgems_status_t meshgems_tetra_get_edges_length_sizemap(meshgems_tetra_session_t *tms, meshgems_sizemap_t **sizemap);
+
+/**
+ * Backward compatibility interface. Should not be used anymore.
+ *
+ * @param[in]	tms	: the tetra session
+ * @param[in]	level	: the optimisation level
+ *
+ * @retval STATUS_OK or another STATUS_* in case of error
+ *
+ */
 MESHGEMS_METHOD meshgems_status_t meshgems_tetra_optimise_volume(meshgems_tetra_session_t *tms, meshgems_tetra_optim_level_t level);
+
+/**
+ *  * Backward compatibility interface. Should not be used anymore.
+ *
+ * @param[in]	tms	: the tetra session
+ * @param[in]	level	: the optimisation level
+ *
+ * @retval STATUS_OK or another STATUS_* in case of error
+ *
+ */
 MESHGEMS_METHOD meshgems_status_t meshgems_tetra_mesh(meshgems_tetra_session_t *tms, meshgems_tetra_optim_level_t level);
 
 MESHGEMS_METHOD void meshgems_tetra_default_actions(meshgems_tetra_session_t *tms);
 MESHGEMS_METHOD void meshgems_tetra_reset_actions(meshgems_tetra_session_t *tms);
 MESHGEMS_METHOD void meshgems_tetra_set_actions(meshgems_tetra_session_t *tms, char* action);
 MESHGEMS_METHOD void meshgems_tetra_unset_actions(meshgems_tetra_session_t *tms, char* action);
+
+
+/*@}*/
 
 #endif

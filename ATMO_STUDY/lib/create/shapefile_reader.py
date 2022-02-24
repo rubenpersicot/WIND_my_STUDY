@@ -7,6 +7,7 @@ This module is designed to read a shapefile and extract some relevant data.
 
 import shapefile
 from shapely.geometry import shape
+from shapely.ops import unary_union
 from create_parameters import *
 
 # Authorship information
@@ -84,9 +85,33 @@ def get_star_ids(file="star_buildings.shp"):
     """
     shapes = shapefile.Reader(str(Path(shapefile_path, file)))
     features = shapes.shapeRecords()
+    print(features)
     number_of_star_buildings = len(features)
+    print(number_of_star_buildings)
     star_ids = []
     for j in range(number_of_star_buildings):
         star_ids.append(features[j].record[0])
+    print(star_ids)
+    return star_ids
+
+
+def get_star_ids_hamburg(file="star_buildings.shp"):
+    """
+    Open a shapefile and return a list containing the ids of each building represented in the file.
+    In practice, this function is used to collect the ids of all star-buildings i.e. buildings of interest.
+    @param file: str
+        Name of the shapefile located in WIND_MY_STUDY/ATMO_STUDY/MESH/shapefile/
+    @return: List of strings. Each string is the id of a building
+    Ex : 'BATIMENT0000000247331496'
+    """
+    shapes = shapefile.Reader(str(Path(shapefile_path, file)))
+    features = shapes.shapeRecords()
+    print(features)
+    number_of_star_buildings = len(features)
+    print(number_of_star_buildings)
+    star_ids = []
+    for j in range(number_of_star_buildings):
+        star_ids.append(round(features[j].record[0], 6))
+    print(star_ids)
     return star_ids
 

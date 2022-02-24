@@ -7,8 +7,8 @@ Module defining the Building class
 
 import numpy as np
 
-import salome
-from salome.geom import geomBuilder
+# import salome
+# from salome.geom import geomBuilder
 
 import shapefile_reader
 from create_parameters import *
@@ -23,9 +23,9 @@ __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 
 # Salome initialization
-salome.salome_init()
-geompy = geomBuilder.New()
-gg = salome.ImportComponentGUI("GEOM")
+# salome.salome_init()
+# geompy = geomBuilder.New()
+# gg = salome.ImportComponentGUI("GEOM")
 
 
 class Building:

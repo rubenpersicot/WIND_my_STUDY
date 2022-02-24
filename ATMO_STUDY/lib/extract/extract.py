@@ -10,9 +10,11 @@ __author__ = "Ruben Persicot"
 __credits__ = ["Antoine Brichot, Benoît Cuilhé, Ruben Persicot"]
 __license__ = "Not defined"
 __version__ = "1.0"
-__maintainer__ = "Ruben Persicot"
+__maintainer__ = "Antoine Brichot"
 __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
+
+import os.path
 
 from extract_tools import *
 
@@ -50,13 +52,20 @@ def extract():
                          "star_buildings")
 
     # Recover local rugosity
+    # extract_intersection(layer_dict,
+    #                      os.path.join(path_rugosity, "CLC18_FR.shp"),
+    #                      "rugosity_buffer",
+    #                      "rugosity")
+
     extract_intersection(layer_dict,
-                         os.path.join(path_rugosity, "CLC18_FR.shp"),
+                         os.path.join(path_rugosity, "EUROPE", "a0000000b.gdbtable"),
                          "rugosity_buffer",
                          "rugosity")
 
     # Conversion from shapefile to tiff
     rasterize()
+
+    assign_rugosity(os.path.join(path_qgis_output, 'rugosity.shp'))
 
 
 if __name__ == "__main__":

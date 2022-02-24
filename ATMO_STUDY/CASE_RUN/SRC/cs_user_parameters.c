@@ -104,6 +104,9 @@ cs_user_model(void)
   cs_parameters_add_property("roughness_zone_ext",
                              1,
                              CS_MESH_LOCATION_BOUNDARY_FACES);
+  cs_parameters_add_property("CLC_roughness",
+                             1,
+                             CS_MESH_LOCATION_BOUNDARY_FACES);
 }
 
 /*----------------------------------------------------------------------------*/

@@ -29,6 +29,7 @@ WIND_STUDY_path = Path(current_path).parents[2]
 MESH_path = Path(ATMO_STUDY_path, "MESH")
 POST_path = Path(ATMO_STUDY_path, "POST")
 POST_boxes_path = Path(POST_path, "boxes")
+POST_star_coords_path = Path(POST_path, "star_coordinates")
 mesh_tetra_path = Path(MESH_path, "mesh_tetra")
 mesh_hexa_path = Path(MESH_path, "mesh_hexa")
 shapefile_path = Path(MESH_path, "shapefile")
