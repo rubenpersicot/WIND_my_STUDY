@@ -346,11 +346,16 @@ def display_velocity_slice_x(cut=1000000):
     ResetSessions()
 
 
-def display_velocity_slice_z(cut=1000000):
+def display_velocity_slice_z(cut=1000000.0):
     """
     Create velocity maps of th domain along Z axis on different heights
-    @param cut: float
-        radius for cylinder cut of the domain
+
+    Args:
+        cut (float): radius for cylinder cut of the domain
+
+    Returns:
+        None
+
     """
 
     # Initialize buildings representation and create render view
@@ -431,8 +436,10 @@ def display_velocity_slice_z(cut=1000000):
         renderView1.CameraParallelScale = 1000
         renderView1.ResetCamera()
 
+        zs = [5, 10, 15, 20, 25, 30, 35]
+
         # Iterate over different heights (to be completed to fit building's height)
-        for z in [5, 10, 15, 20]:
+        for z in zs:
 
             # Adjust slice height
             slice1.SliceType.Origin = [0.0, 0.0, z]
@@ -487,11 +494,16 @@ def display_velocity_slice_z(cut=1000000):
     ResetSessions()
 
 
-def display_rugosity(cut=1000000):
+def display_rugosity(cut=1000000.0):
     """
     Create a ground rugosity map
-    @param cut: float
-        radius for cylinder cut of the domain
+
+    Args:
+        cut (float): radius for cylinder cut of the domain
+
+    Returns:
+        None
+
     """
 
     # Initialize buildings representation and create render view
@@ -571,11 +583,16 @@ def display_rugosity(cut=1000000):
     ResetSessions()
 
 
-def display_streams(cut=1000000):
+def display_streams(cut=1000000.0):
     """
     Create velocity streamlines representations around the star building
-    @param cut: float
-        radius for cylinder cut of the domain
+
+    Args:
+        cut (float): radius for cylinder cut of the domain
+
+    Returns:
+        None
+
     """
 
     # Initialize buildings representation and create render view

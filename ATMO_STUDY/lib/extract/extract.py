@@ -20,13 +20,13 @@ from extract_tools import *
 
 
 def extract():
-    # Extract database
+    # # Extract database
     extract_data_base()
 
     # Gather topographic data and create a dictionary of layers
     layer_dict = topographic_dict()
 
-    # Create buildings coordinates
+    # # Create buildings coordinates
     shapefile_from_coordinates(buildings_coordinates, "star_coordinates")
 
     # Compute and create study centroid
@@ -37,13 +37,20 @@ def extract():
     # Create buffer
     radius = compute_qgis_radius()
     create_buffer("buildings_buffer", radius)
-    create_buffer("rugosity_buffer", 5 * radius)
+    create_buffer("rugosity_buffer", 15 * radius)
+    create_buffer("rugosity_buffer_tif", 5 * radius)
 
     # Recover study buildings
     extract_intersection(layer_dict,
                          os.path.join(path_data_topo, "BATI/BATIMENT.shp"),
                          "buildings_buffer",
                          "study_buildings")
+
+    # Recover study buildings
+    extract_intersection(layer_dict,
+                         os.path.join(path_data_topo, "BATI/RESERVOIR.shp"),
+                         "buildings_buffer",
+                         "study_reservoirs")
 
     # Recover star buildings
     extract_intersection(layer_dict,
@@ -52,20 +59,21 @@ def extract():
                          "star_buildings")
 
     # Recover local rugosity
-    # extract_intersection(layer_dict,
-    #                      os.path.join(path_rugosity, "CLC18_FR.shp"),
-    #                      "rugosity_buffer",
-    #                      "rugosity")
-
     extract_intersection(layer_dict,
-                         os.path.join(path_rugosity, "EUROPE", "a0000000b.gdbtable"),
+                         os.path.join(path_rugosity, "CLC18_FR.shp"),
                          "rugosity_buffer",
                          "rugosity")
+
+
+    # extract_intersection(layer_dict,
+    #                      os.path.join(path_rugosity, "EUROPE", "a0000000b.gdbtable"),
+    #                      "rugosity_buffer",
+    #                      "rugosity")
 
     # Conversion from shapefile to tiff
     rasterize()
 
-    assign_rugosity(os.path.join(path_qgis_output, 'rugosity.shp'))
+    # assign_rugosity(os.path.join(path_qgis_output, 'rugosity.shp'))
 
 
 if __name__ == "__main__":

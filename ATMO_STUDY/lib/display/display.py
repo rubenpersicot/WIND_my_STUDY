@@ -18,9 +18,12 @@ __email__ = "antoine.brichot@windmyroof.com"
 __status__ = "Production"
 
 if __name__ == "__main__":
-    display_3D_district(cut=850)
-    display_mesh(cut=8500)
-    display_velocity_slice_x(cut=850)
-    display_rugosity(cut=8500)
-    display_velocity_slice_z(cut=850)
-    display_streams(cut=8500)
+
+    cut_radius = 750
+
+    display_3D_district(cut=cut_radius)
+    display_mesh(cut=cut_radius*100)
+    display_velocity_slice_x(cut=cut_radius)
+    display_rugosity(cut=cut_radius*100)
+    display_velocity_slice_z(cut=cut_radius)
+    display_streams(cut=cut_radius*100)

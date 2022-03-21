@@ -52,6 +52,7 @@ def get_origin(file="centroid_coordinates.shp"):
             building = feature.shape.__geo_interface__
             shp_geom = shape(building)
             if shp_geom.type == 'Point':
+                print(shp_geom.x, shp_geom.y)
                 return [shp_geom.x, shp_geom.y]
             else:
                 return "Error: the shapefile describing the centroid of the domain is invalid"
@@ -178,7 +179,7 @@ def probes_to_setup(star_building_number, cs_boxes, starting_id):
         probe_y = ET.SubElement(probe, "probe_y")
         probe_y.text = str(cs_boxes[id][1])
         probe_z = ET.SubElement(probe, "probe_z")
-        probe_z.text = str(cs_boxes[id][2] + 1)
+        probe_z.text = str(cs_boxes[id][2] + 2)
         #
         # probe2 = ET.SubElement(output, 'probe',
         #                        {"id": str(starting_id + id + 10 + len(cs_boxes)),
@@ -334,7 +335,8 @@ def prepare_setup():
 
         cs_boxes[:, 0] = x_coordinates - origin[0]
         cs_boxes[:, 1] = y_coordinates - origin[1]
-        cs_boxes[:, 2] = feature.record[-1] - 1  # boundary layers are added by extruding the GROUND towards the bottom
+        # cs_boxes[:, 2] = feature.record[-1] - 1  # boundary layers are added by extruding the GROUND towards the bottom
+        cs_boxes[:, 2] = feature.record[18]
         cs_boxes[:, 3] = u_x
         cs_boxes[:, 4] = u_y
         cs_boxes[:, 6] = v_x

@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
 
-<WIND_my_SETUP  name="Safran" computation_mode="standard">
+<WIND_my_SETUP  name="Clesence" computation_mode="standard">
     <extract>
         <parameters
-                    departement = "44"
-                    coordinates = "53.47940698915691, 9.90810863727475"
-                    qgis_radius = "750" />
+                    departement = "60"
+                    coordinates = "49.43702548382974, 2.101133672347356"
+                    qgis_radius = "500" />
     </extract>
     <create>
         <parameters min_height="4"/>
     </create>
     <convert>
-        <parameters max_size="5"
+        <parameters max_size="4"
                     min_size="4"
                     hexa_local_levels="10"/>
     </convert>

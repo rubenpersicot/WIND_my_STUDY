@@ -134,6 +134,8 @@ class Geometry:
         else:
             cylinder_radius = coeff_radius * star_height + district_radius
 
+        # file.write("cylinder_radius = " + str(cylinder_radius) + "\n")
+
         # if max_height >= 25 and max_height < 75:
         #     coeff_radius = -0.08 * max_height + 8
         # elif max_height > 75:
@@ -189,13 +191,13 @@ class Geometry:
         compound = self.make_compound()
         cylinder = self.make_cylinder()
         # Cut
-        cut = geompy.MakeCut(cylinder, compound)
-        cut = geompy.MakeCompound(cut)
-        # Display
-        geompy.addToStudy(compound, "buildings")
-        geompy.addToStudy(cylinder, "cylinder")
-        geompy.addToStudy(cut, "cut")
-        self.cut = cut
+        # cut = geompy.MakeCut(cylinder, compound)
+        # cut = geompy.MakeCompound(cut)
+        # # Display
+        # geompy.addToStudy(compound, "buildings")
+        # geompy.addToStudy(cylinder, "cylinder")
+        # geompy.addToStudy(cut, "cut")
+        # self.cut = cut
 
     # Deprecated: Boundary groups are now identified by Code_Saturne during the preprocessing step.
     # def create_group(self, group_name, group_face):
@@ -277,18 +279,45 @@ class Geometry:
         The file is saved in WIND_MY_STUDY/ATMO_STUDY/MESH/mesh_tetra/
         """
         self.make_cut()
-        tetra = smesh.Mesh(self.cut, "cut:tetra")
+        # tetra = smesh.Mesh(self.cut, "cut:tetra")
+        # # Define 3D algorithm and hypothesis
+        # algo3d = tetra.Tetrahedron(smeshBuilder.FULL_NETGEN)
+        # params = algo3d.Parameters()
+        # params.SetMinSize(tetra_min_size)
+        # #params.SetMaxSize(tetra_max_size)
+        # algo3d.SetFineness(tetra_fineness)
+        # # Mesh the groups
+        # # for group in self.groups:
+        # #     tetra.Group(group)
+        # # Compute the mesh
+        # tetra.Compute()
+        # # Export the mesh as GMF file in the WIND_ATMO_STUDY/ATMO_STUDY/MESH/mesh_tetra/ folder
+        # gmf_file_path = Path(mesh_tetra_path, self.name + ".mesh")
+        # tetra.ExportGMF(str(gmf_file_path))
+
+    def meshing_hexa(self):
+        """
+        Mesh the input geometry and export the mesh in the GMF format.
+        The file is saved in WIND_MY_STUDY/ATMO_STUDY/MESH/mesh_tetra/
+        """
+        self.make_cut()
+        hexa = smesh.Mesh(self.cut, "cut:hexa")
         # Define 3D algorithm and hypothesis
-        algo3d = tetra.Tetrahedron(smeshBuilder.FULL_NETGEN)
-        params = algo3d.Parameters()
-        params.SetMinSize(tetra_min_size)
-        #params.SetMaxSize(tetra_max_size)
-        algo3d.SetFineness(tetra_fineness)
-        # Mesh the groups
-        # for group in self.groups:
-        #     tetra.Group(group)
-        # Compute the mesh
-        tetra.Compute()
+        algo3d = hexa.Tetrahedron(smeshBuilder.GMSH)
+        Gmsh_Parameters = algo3d.Parameters()
+        Gmsh_Parameters.Set2DAlgo(5)
+        Gmsh_Parameters.SetIs2d(0)
+        Gmsh_Parameters.Set3DAlgo(0)
+        Gmsh_Parameters.SetRecomb2DAlgo(0)
+        Gmsh_Parameters.SetRecombineAll(1)
+        Gmsh_Parameters.SetSubdivAlgo(2)
+        Gmsh_Parameters.SetRemeshAlgo(0)
+        Gmsh_Parameters.SetSmouthSteps(1)
+        Gmsh_Parameters.SetSizeFactor(1.3)
+        Gmsh_Parameters.SetMinSize(0.5)
+        Gmsh_Parameters.SetMaxSize(75)
+
+        hexa.Compute()
         # Export the mesh as GMF file in the WIND_ATMO_STUDY/ATMO_STUDY/MESH/mesh_tetra/ folder
-        gmf_file_path = Path(mesh_tetra_path, self.name + ".mesh")
-        tetra.ExportGMF(str(gmf_file_path))
+        gmf_file_path = Path(mesh_tetra_path, self.name + "_hexa.mesh")
+        hexa.ExportGMF(str(gmf_file_path))

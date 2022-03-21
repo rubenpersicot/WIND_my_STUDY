@@ -34,7 +34,7 @@ gg = salome.ImportComponentGUI("GEOM")
 
 def create():
     buildings = []
-    features, shapefile_coords, centroids = read_shapefile("study_buildings_clean.shp")
+    features, shapefile_coords, centroids = read_shapefile("study_buildings_full.shp")
     number_of_buildings = len(features)
     for j in range(number_of_buildings):
         # Get the points at the base of the building
@@ -43,6 +43,7 @@ def create():
         attribute = shape_record.record
         star_bool = attribute[0] in get_star_ids()
         # Create the building if its height i.e. attribute[18] is not None
+        print(attribute)
         if attribute[1] is not None and attribute[1] > 6:
             building = Building(shapefile_coords[j], centroids[j], attribute[1] - 1, star_bool)
             buildings.append(building)
@@ -53,6 +54,7 @@ def create():
     geometry = Geometry(buildings, name)
     # geometry.create_groups()      # deprecated
     # geometry.exportXAO()          # deprecated
+    # geometry.meshing_hexa()
     geometry.meshing()
     salome.sg.updateObjBrowser()
     exit()
@@ -85,4 +87,5 @@ def create_hamburg():
 
 
 if __name__ == "__main__":
-    create_hamburg()
+    # create_hamburg()
+    create()

@@ -72,994 +72,249 @@
     <time_dependency choice="fixed_mesh" />
   </writer>
   <probe id="10" name="probe_star_building_1_1_top" status="on">
-    <probe_x>32.3522676108405</probe_x>
-    <probe_y>-77.54933228623122</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>14.479369884938933</probe_x>
+    <probe_y>12.464891230687499</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="11" name="probe_star_building_1_2_top" status="on">
-    <probe_x>32.074910334311426</probe_x>
-    <probe_y>-79.53000715654343</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>13.79086058656685</probe_x>
+    <probe_y>10.587138598784804</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="12" name="probe_star_building_1_3_top" status="on">
-    <probe_x>31.797553058713675</probe_x>
-    <probe_y>-81.51068202638999</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>13.102351288311183</probe_x>
+    <probe_y>8.70938596688211</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="13" name="probe_star_building_1_4_top" status="on">
-    <probe_x>31.471857422031462</probe_x>
-    <probe_y>-83.42740670638159</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>12.413841989939101</probe_x>
+    <probe_y>6.831633334979415</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="14" name="probe_star_building_1_5_top" status="on">
-    <probe_x>29.49064301326871</probe_x>
-    <probe_y>-83.15393007453531</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>11.725332691683434</probe_x>
+    <probe_y>4.953880704008043</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="15" name="probe_star_building_1_6_top" status="on">
-    <probe_x>27.509428604505956</probe_x>
-    <probe_y>-82.88045344268903</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>11.036823393311352</probe_x>
+    <probe_y>3.076128072105348</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="16" name="probe_star_building_1_7_top" status="on">
-    <probe_x>25.528214196674526</probe_x>
-    <probe_y>-82.60697681084275</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>10.348314095055684</probe_x>
+    <probe_y>1.1983754402026534</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="17" name="probe_star_building_1_8_top" status="on">
-    <probe_x>23.546999787911773</probe_x>
-    <probe_y>-82.33350017853081</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>9.659804796683602</probe_x>
+    <probe_y>-0.6793771917000413</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="18" name="probe_star_building_1_9_top" status="on">
-    <probe_x>21.565785380080342</probe_x>
-    <probe_y>-82.06002354668453</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>8.971295498427935</probe_x>
+    <probe_y>-2.557129823602736</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="19" name="probe_star_building_1_10_top" status="on">
-    <probe_x>19.584972022101283</probe_x>
-    <probe_y>-81.78367958310992</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>8.282786200055853</probe_x>
+    <probe_y>-4.434882455505431</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="20" name="probe_star_building_1_11_top" status="on">
-    <probe_x>17.969816582277417</probe_x>
-    <probe_y>-81.22792175458744</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>7.594276901800185</probe_x>
+    <probe_y>-6.312635087408125</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="21" name="probe_star_building_1_12_top" status="on">
-    <probe_x>18.24549371097237</probe_x>
-    <probe_y>-79.24701233720407</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>6.905767603428103</probe_x>
+    <probe_y>-8.190387718379498</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="22" name="probe_star_building_1_13_top" status="on">
-    <probe_x>18.521170840598643</probe_x>
-    <probe_y>-77.26610291935503</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>6.217258305172436</probe_x>
+    <probe_y>-10.068140350282192</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="23" name="probe_star_building_1_14_top" status="on">
-    <probe_x>18.35416213236749</probe_x>
-    <probe_y>-75.61990137724206</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>5.5287490068003535</probe_x>
+    <probe_y>-11.945892982184887</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="24" name="probe_star_building_1_15_top" status="on">
-    <probe_x>16.373107188381255</probe_x>
-    <probe_y>-75.34527197433636</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>4.840239708544686</probe_x>
+    <probe_y>-13.823645614087582</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="25" name="probe_star_building_1_16_top" status="on">
-    <probe_x>14.392052244395018</probe_x>
-    <probe_y>-75.07064257143065</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>4.151730410172604</probe_x>
+    <probe_y>-15.701398245990276</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="26" name="probe_star_building_1_17_top" status="on">
-    <probe_x>12.41099730040878</probe_x>
-    <probe_y>-74.79601316852495</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>3.435362882213667</probe_x>
+    <probe_y>-17.518864573910832</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="27" name="probe_star_building_1_18_top" status="on">
-    <probe_x>10.429942356422544</probe_x>
-    <probe_y>-74.52138376561925</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>1.5591069931397215</probe_x>
+    <probe_y>-16.826286896131933</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="28" name="probe_star_building_1_19_top" status="on">
-    <probe_x>8.448887412436306</probe_x>
-    <probe_y>-74.24675436224788</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-0.3171488958178088</probe_x>
+    <probe_y>-16.133709219284356</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="29" name="probe_star_building_1_20_top" status="on">
-    <probe_x>6.467832468450069</probe_x>
-    <probe_y>-73.97212495934218</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-2.1934047848917544</probe_x>
+    <probe_y>-15.441131542436779</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="30" name="probe_star_building_1_21_top" status="on">
-    <probe_x>4.486777524463832</probe_x>
-    <probe_y>-73.69749555643648</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-4.069660673849285</probe_x>
+    <probe_y>-14.748553864657879</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="31" name="probe_star_building_1_22_top" status="on">
-    <probe_x>2.5057225804775953</probe_x>
-    <probe_y>-73.42286615353078</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-5.94591656292323</probe_x>
+    <probe_y>-14.055976187810302</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="32" name="probe_star_building_1_23_top" status="on">
-    <probe_x>0.5246676364913583</probe_x>
-    <probe_y>-73.14823675062507</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-7.822172451997176</probe_x>
+    <probe_y>-13.363398510962725</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="33" name="probe_star_building_1_24_top" status="on">
-    <probe_x>-1.4563873074948788</probe_x>
-    <probe_y>-72.87360734771937</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-9.698428340954706</probe_x>
+    <probe_y>-12.670820833183825</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="34" name="probe_star_building_1_25_top" status="on">
-    <probe_x>-3.437442251481116</probe_x>
-    <probe_y>-72.59897794481367</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-11.363026957842521</probe_x>
+    <probe_y>-11.88132891152054</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="35" name="probe_star_building_1_26_top" status="on">
-    <probe_x>-5.418497195467353</probe_x>
-    <probe_y>-72.32434854190797</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-10.661466580117121</probe_x>
+    <probe_y>-10.008413260802627</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="36" name="probe_star_building_1_27_top" status="on">
-    <probe_x>-7.39955213945359</probe_x>
-    <probe_y>-72.04971913900226</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-9.959906202391721</probe_x>
+    <probe_y>-8.13549760915339</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="37" name="probe_star_building_1_28_top" status="on">
-    <probe_x>-9.380607083439827</probe_x>
-    <probe_y>-71.77508973609656</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-9.258345824666321</probe_x>
+    <probe_y>-6.262581958435476</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="38" name="probe_star_building_1_29_top" status="on">
-    <probe_x>-11.361662027426064</probe_x>
-    <probe_y>-71.5004603327252</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-8.556785446940921</probe_x>
+    <probe_y>-4.389666307717562</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="39" name="probe_star_building_1_30_top" status="on">
-    <probe_x>-13.342716971412301</probe_x>
-    <probe_y>-71.2258309298195</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-7.855225069215521</probe_x>
+    <probe_y>-2.516750656068325</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="40" name="probe_star_building_1_31_top" status="on">
-    <probe_x>-15.323771915398538</probe_x>
-    <probe_y>-70.95120152691379</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-7.153664691490121</probe_x>
+    <probe_y>-0.6438350053504109</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="41" name="probe_star_building_1_32_top" status="on">
-    <probe_x>-17.304826859384775</probe_x>
-    <probe_y>-70.67657212400809</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-6.452104313764721</probe_x>
+    <probe_y>1.2290806462988257</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="42" name="probe_star_building_1_33_top" status="on">
-    <probe_x>-19.285881803371012</probe_x>
-    <probe_y>-70.40194272110239</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-5.750543936039321</probe_x>
+    <probe_y>3.10199629701674</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="43" name="probe_star_building_1_34_top" status="on">
-    <probe_x>-21.26693674735725</probe_x>
-    <probe_y>-70.12731331819668</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-5.048983558430336</probe_x>
+    <probe_y>4.9749119486659765</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="44" name="probe_star_building_1_35_top" status="on">
-    <probe_x>-23.247991691343486</probe_x>
-    <probe_y>-69.85268391529098</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-4.347423180704936</probe_x>
+    <probe_y>6.847827599383891</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="45" name="probe_star_building_1_36_top" status="on">
-    <probe_x>-25.229046635329723</probe_x>
-    <probe_y>-69.57805451238528</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-3.6458628029795364</probe_x>
+    <probe_y>8.720743251033127</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="46" name="probe_star_building_1_37_top" status="on">
-    <probe_x>-27.21010157931596</probe_x>
-    <probe_y>-69.30342510947958</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-2.9443024252541363</probe_x>
+    <probe_y>10.593658901751041</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="47" name="probe_star_building_1_38_top" status="on">
-    <probe_x>-29.191156523302197</probe_x>
-    <probe_y>-69.02879570657387</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-2.2427420475287363</probe_x>
+    <probe_y>12.466574553400278</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="48" name="probe_star_building_1_39_top" status="on">
-    <probe_x>-31.172211467288435</probe_x>
-    <probe_y>-68.75416630366817</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-1.5411816698033363</probe_x>
+    <probe_y>14.339490204118192</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="49" name="probe_star_building_1_40_top" status="on">
-    <probe_x>-33.15326641127467</probe_x>
-    <probe_y>-68.47953690029681</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-0.8396212920779362</probe_x>
+    <probe_y>16.21240585576743</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="50" name="probe_star_building_1_41_top" status="on">
-    <probe_x>-35.13432135526091</probe_x>
-    <probe_y>-68.2049074973911</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>-0.22063011501450092</probe_x>
+    <probe_y>17.864891230128706</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="51" name="probe_star_building_1_42_top" status="on">
-    <probe_x>-37.115376299247146</probe_x>
-    <probe_y>-67.9302780944854</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>1.3379932515090331</probe_x>
+    <probe_y>17.292335707694292</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="52" name="probe_star_building_1_43_top" status="on">
-    <probe_x>-39.09643124323338</probe_x>
-    <probe_y>-67.6556486915797</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>3.215332770603709</probe_x>
+    <probe_y>16.60270078293979</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="53" name="probe_star_building_1_44_top" status="on">
-    <probe_x>-40.11747920420021</probe_x>
-    <probe_y>-66.65640461165458</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>5.092672289698385</probe_x>
+    <probe_y>15.913065857253969</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="54" name="probe_star_building_1_45_top" status="on">
-    <probe_x>-39.840910617262125</probe_x>
-    <probe_y>-64.67562283016741</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>6.970011808676645</probe_x>
+    <probe_y>15.223430931568146</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="55" name="probe_star_building_1_46_top" status="on">
-    <probe_x>-40.426522395573556</probe_x>
-    <probe_y>-63.34393559396267</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>8.847351327771321</probe_x>
+    <probe_y>14.533796006813645</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="56" name="probe_star_building_1_47_top" status="on">
-    <probe_x>-42.407827492803335</probe_x>
-    <probe_y>-63.07111676549539</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>10.724690846865997</probe_x>
+    <probe_y>13.844161081127822</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="57" name="probe_star_building_1_48_top" status="on">
-    <probe_x>-44.38913258910179</probe_x>
-    <probe_y>-62.79829793702811</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>12.602030365844257</probe_x>
+    <probe_y>13.154526156373322</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
   <probe id="58" name="probe_star_building_1_49_top" status="on">
-    <probe_x>-46.37043768633157</probe_x>
-    <probe_y>-62.52547910856083</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="59" name="probe_star_building_1_50_top" status="on">
-    <probe_x>-47.19997554924339</probe_x>
-    <probe_y>-61.38108742563054</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="60" name="probe_star_building_1_51_top" status="on">
-    <probe_x>-46.92410622257739</probe_x>
-    <probe_y>-59.400204764679074</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="61" name="probe_star_building_1_52_top" status="on">
-    <probe_x>-46.648236895911396</probe_x>
-    <probe_y>-57.41932210419327</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="62" name="probe_star_building_1_53_top" status="on">
-    <probe_x>-46.37236757017672</probe_x>
-    <probe_y>-55.438439443707466</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="63" name="probe_star_building_1_54_top" status="on">
-    <probe_x>-46.09649824351072</probe_x>
-    <probe_y>-53.45755678322166</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="64" name="probe_star_building_1_55_top" status="on">
-    <probe_x>-45.820628916844726</probe_x>
-    <probe_y>-51.47667412273586</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="65" name="probe_star_building_1_56_top" status="on">
-    <probe_x>-45.54475959111005</probe_x>
-    <probe_y>-49.495791462250054</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="66" name="probe_star_building_1_57_top" status="on">
-    <probe_x>-45.26889026444405</probe_x>
-    <probe_y>-47.51490880176425</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="67" name="probe_star_building_1_58_top" status="on">
-    <probe_x>-44.993020937778056</probe_x>
-    <probe_y>-45.534026141278446</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="68" name="probe_star_building_1_59_top" status="on">
-    <probe_x>-44.71715161204338</probe_x>
-    <probe_y>-43.55314348079264</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="69" name="probe_star_building_1_60_top" status="on">
-    <probe_x>-44.44128228537738</probe_x>
-    <probe_y>-41.57226082030684</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="70" name="probe_star_building_1_61_top" status="on">
-    <probe_x>-44.165412958711386</probe_x>
-    <probe_y>-39.59137815982103</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="71" name="probe_star_building_1_62_top" status="on">
-    <probe_x>-43.88954363297671</probe_x>
-    <probe_y>-37.61049549886957</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="72" name="probe_star_building_1_63_top" status="on">
-    <probe_x>-43.61367430631071</probe_x>
-    <probe_y>-35.629612838383764</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="73" name="probe_star_building_1_64_top" status="on">
-    <probe_x>-43.33780498057604</probe_x>
-    <probe_y>-33.64873017789796</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="74" name="probe_star_building_1_65_top" status="on">
-    <probe_x>-43.06193565391004</probe_x>
-    <probe_y>-31.667847517412156</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="75" name="probe_star_building_1_66_top" status="on">
-    <probe_x>-42.78606632724404</probe_x>
-    <probe_y>-29.686964856926352</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="76" name="probe_star_building_1_67_top" status="on">
-    <probe_x>-42.51019700150937</probe_x>
-    <probe_y>-27.706082196440548</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="77" name="probe_star_building_1_68_top" status="on">
-    <probe_x>-42.23432767484337</probe_x>
-    <probe_y>-25.725199535954744</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="78" name="probe_star_building_1_69_top" status="on">
-    <probe_x>-41.95845834817737</probe_x>
-    <probe_y>-23.74431687546894</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="79" name="probe_star_building_1_70_top" status="on">
-    <probe_x>-41.6825890224427</probe_x>
-    <probe_y>-21.763434214983135</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="80" name="probe_star_building_1_71_top" status="on">
-    <probe_x>-41.4067196957767</probe_x>
-    <probe_y>-19.78255155449733</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="81" name="probe_star_building_1_72_top" status="on">
-    <probe_x>-41.1308503691107</probe_x>
-    <probe_y>-17.801668893545866</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="82" name="probe_star_building_1_73_top" status="on">
-    <probe_x>-40.85498104337603</probe_x>
-    <probe_y>-15.820786233060062</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="83" name="probe_star_building_1_74_top" status="on">
-    <probe_x>-40.57911171671003</probe_x>
-    <probe_y>-13.839903572574258</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="84" name="probe_star_building_1_75_top" status="on">
-    <probe_x>-40.30324239004403</probe_x>
-    <probe_y>-11.859020912088454</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="85" name="probe_star_building_1_76_top" status="on">
-    <probe_x>-40.02737306430936</probe_x>
-    <probe_y>-9.87813825160265</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="86" name="probe_star_building_1_77_top" status="on">
-    <probe_x>-39.75150373764336</probe_x>
-    <probe_y>-7.897255591116846</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="87" name="probe_star_building_1_78_top" status="on">
-    <probe_x>-39.475634411908686</probe_x>
-    <probe_y>-5.9163729306310415</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="88" name="probe_star_building_1_79_top" status="on">
-    <probe_x>-39.19976508524269</probe_x>
-    <probe_y>-3.9354902701452374</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="89" name="probe_star_building_1_80_top" status="on">
-    <probe_x>-38.92389575857669</probe_x>
-    <probe_y>-1.9546076096594334</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="90" name="probe_star_building_1_81_top" status="on">
-    <probe_x>-38.648026432842016</probe_x>
-    <probe_y>0.026275050826370716</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="91" name="probe_star_building_1_82_top" status="on">
-    <probe_x>-38.37215710617602</probe_x>
-    <probe_y>2.007157711312175</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="92" name="probe_star_building_1_83_top" status="on">
-    <probe_x>-38.09628777951002</probe_x>
-    <probe_y>3.98804037226364</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="93" name="probe_star_building_1_84_top" status="on">
-    <probe_x>-37.820418453775346</probe_x>
-    <probe_y>5.968923032749444</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="94" name="probe_star_building_1_85_top" status="on">
-    <probe_x>-37.54454912710935</probe_x>
-    <probe_y>7.949805693235248</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="95" name="probe_star_building_1_86_top" status="on">
-    <probe_x>-37.26867980044335</probe_x>
-    <probe_y>9.930688353721052</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="96" name="probe_star_building_1_87_top" status="on">
-    <probe_x>-36.992810474708676</probe_x>
-    <probe_y>11.911571014206856</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="97" name="probe_star_building_1_88_top" status="on">
-    <probe_x>-36.71694114804268</probe_x>
-    <probe_y>13.89245367469266</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="98" name="probe_star_building_1_89_top" status="on">
-    <probe_x>-36.441071822308004</probe_x>
-    <probe_y>15.873336335178465</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="99" name="probe_star_building_1_90_top" status="on">
-    <probe_x>-36.16520310007036</probe_x>
-    <probe_y>17.85421907994896</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="100" name="probe_star_building_1_91_top" status="on">
-    <probe_x>-35.88934082631022</probe_x>
-    <probe_y>19.83510272251442</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="101" name="probe_star_building_1_92_top" status="on">
-    <probe_x>-35.613478551618755</probe_x>
-    <probe_y>21.81598636507988</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="102" name="probe_star_building_1_93_top" status="on">
-    <probe_x>-35.337616277858615</probe_x>
-    <probe_y>23.796870008111</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="103" name="probe_star_building_1_94_top" status="on">
-    <probe_x>-34.84703487250954</probe_x>
-    <probe_y>25.494007394183427</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="104" name="probe_star_building_1_95_top" status="on">
-    <probe_x>-32.865729765966535</probe_x>
-    <probe_y>25.221188639756292</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="105" name="probe_star_building_1_96_top" status="on">
-    <probe_x>-30.884424658492208</probe_x>
-    <probe_y>24.948369885329157</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="106" name="probe_star_building_1_97_top" status="on">
-    <probe_x>-28.903119551949203</probe_x>
-    <probe_y>24.67555113043636</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="107" name="probe_star_building_1_98_top" status="on">
-    <probe_x>-27.356785393320024</probe_x>
-    <probe_y>24.97929154522717</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="108" name="probe_star_building_1_99_top" status="on">
-    <probe_x>-27.078540853224695</probe_x>
-    <probe_y>26.959839416202158</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="109" name="probe_star_building_1_100_top" status="on">
-    <probe_x>-26.538843077607453</probe_x>
-    <probe_y>28.591265150345862</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="110" name="probe_star_building_1_101_top" status="on">
-    <probe_x>-24.557760940864682</probe_x>
-    <probe_y>28.3168319799006</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="111" name="probe_star_building_1_102_top" status="on">
-    <probe_x>-22.57667880319059</probe_x>
-    <probe_y>28.042398809455335</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="112" name="probe_star_building_1_103_top" status="on">
-    <probe_x>-20.595596665516496</probe_x>
-    <probe_y>27.767965639475733</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="113" name="probe_star_building_1_104_top" status="on">
-    <probe_x>-18.614514528773725</probe_x>
-    <probe_y>27.49353246903047</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="114" name="probe_star_building_1_105_top" status="on">
-    <probe_x>-16.633432391099632</probe_x>
-    <probe_y>27.219099298585206</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="115" name="probe_star_building_1_106_top" status="on">
-    <probe_x>-14.652350253425539</probe_x>
-    <probe_y>26.944666128139943</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="116" name="probe_star_building_1_107_top" status="on">
-    <probe_x>-12.671268116682768</probe_x>
-    <probe_y>26.67023295769468</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="117" name="probe_star_building_1_108_top" status="on">
-    <probe_x>-10.690185979008675</probe_x>
-    <probe_y>26.395799787715077</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="118" name="probe_star_building_1_109_top" status="on">
-    <probe_x>-8.709103841334581</probe_x>
-    <probe_y>26.121366617269814</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="119" name="probe_star_building_1_110_top" status="on">
-    <probe_x>-6.728021704591811</probe_x>
-    <probe_y>25.84693344682455</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="120" name="probe_star_building_1_111_top" status="on">
-    <probe_x>-4.7469395669177175</probe_x>
-    <probe_y>25.572500276379287</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="121" name="probe_star_building_1_112_top" status="on">
-    <probe_x>-2.765857429243624</probe_x>
-    <probe_y>25.298067105934024</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="122" name="probe_star_building_1_113_top" status="on">
-    <probe_x>-0.7847752925008535</probe_x>
-    <probe_y>25.02363393595442</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="123" name="probe_star_building_1_114_top" status="on">
-    <probe_x>1.1963068451732397</probe_x>
-    <probe_y>24.74920076550916</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="124" name="probe_star_building_1_115_top" status="on">
-    <probe_x>3.177388982847333</probe_x>
-    <probe_y>24.474767595063895</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="125" name="probe_star_building_1_116_top" status="on">
-    <probe_x>5.158471120521426</probe_x>
-    <probe_y>24.20033442461863</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="126" name="probe_star_building_1_117_top" status="on">
-    <probe_x>7.139553257264197</probe_x>
-    <probe_y>23.925901254173368</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="127" name="probe_star_building_1_118_top" status="on">
-    <probe_x>9.12063539493829</probe_x>
-    <probe_y>23.651468084193766</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="128" name="probe_star_building_1_119_top" status="on">
-    <probe_x>11.101717532612383</probe_x>
-    <probe_y>23.377034913748503</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="129" name="probe_star_building_1_120_top" status="on">
-    <probe_x>13.082799669355154</probe_x>
-    <probe_y>23.10260174330324</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="130" name="probe_star_building_1_121_top" status="on">
-    <probe_x>15.063881807029247</probe_x>
-    <probe_y>22.828168572857976</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="131" name="probe_star_building_1_122_top" status="on">
-    <probe_x>17.04496394470334</probe_x>
-    <probe_y>22.553735402412713</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="132" name="probe_star_building_1_123_top" status="on">
-    <probe_x>19.02604608144611</probe_x>
-    <probe_y>22.27930223243311</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="133" name="probe_star_building_1_124_top" status="on">
-    <probe_x>21.007128219120204</probe_x>
-    <probe_y>22.004869061987847</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="134" name="probe_star_building_1_125_top" status="on">
-    <probe_x>22.988210356794298</probe_x>
-    <probe_y>21.730435891542584</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="135" name="probe_star_building_1_126_top" status="on">
-    <probe_x>24.96929249353707</probe_x>
-    <probe_y>21.45600272109732</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="136" name="probe_star_building_1_127_top" status="on">
-    <probe_x>26.95037463121116</probe_x>
-    <probe_y>21.181569550652057</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="137" name="probe_star_building_1_128_top" status="on">
-    <probe_x>28.931456768885255</probe_x>
-    <probe_y>20.907136380672455</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="138" name="probe_star_building_1_129_top" status="on">
-    <probe_x>30.912538905628026</probe_x>
-    <probe_y>20.63270321022719</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="139" name="probe_star_building_1_130_top" status="on">
-    <probe_x>32.89362104330212</probe_x>
-    <probe_y>20.358270039781928</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="140" name="probe_star_building_1_131_top" status="on">
-    <probe_x>34.87470318097621</probe_x>
-    <probe_y>20.083836869336665</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="141" name="probe_star_building_1_132_top" status="on">
-    <probe_x>36.85578531771898</probe_x>
-    <probe_y>19.8094036988914</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="142" name="probe_star_building_1_133_top" status="on">
-    <probe_x>38.836867455393076</probe_x>
-    <probe_y>19.5349705289118</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="143" name="probe_star_building_1_134_top" status="on">
-    <probe_x>40.81794959306717</probe_x>
-    <probe_y>19.260537358466536</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="144" name="probe_star_building_1_135_top" status="on">
-    <probe_x>42.79903172980994</probe_x>
-    <probe_y>18.986104188021272</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="145" name="probe_star_building_1_136_top" status="on">
-    <probe_x>43.71922437660396</probe_x>
-    <probe_y>17.90955684101209</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="146" name="probe_star_building_1_137_top" status="on">
-    <probe_x>43.44333234708756</probe_x>
-    <probe_y>15.928677342832088</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="147" name="probe_star_building_1_138_top" status="on">
-    <probe_x>43.16744031757116</probe_x>
-    <probe_y>13.947797844186425</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="148" name="probe_star_building_1_139_top" status="on">
-    <probe_x>42.89154828712344</probe_x>
-    <probe_y>11.966918345540762</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="149" name="probe_star_building_1_140_top" status="on">
-    <probe_x>42.61565625760704</probe_x>
-    <probe_y>9.986038846895099</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="150" name="probe_star_building_1_141_top" status="on">
-    <probe_x>42.33976422715932</probe_x>
-    <probe_y>8.005159348249435</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="151" name="probe_star_building_1_142_top" status="on">
-    <probe_x>42.06387219764292</probe_x>
-    <probe_y>6.0242798500694335</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="152" name="probe_star_building_1_143_top" status="on">
-    <probe_x>41.7879801671952</probe_x>
-    <probe_y>4.04340035142377</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="153" name="probe_star_building_1_144_top" status="on">
-    <probe_x>41.5120881376788</probe_x>
-    <probe_y>2.062520852778107</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="154" name="probe_star_building_1_145_top" status="on">
-    <probe_x>41.23619610723108</probe_x>
-    <probe_y>0.08164135413244367</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="155" name="probe_star_building_1_146_top" status="on">
-    <probe_x>40.96030407771468</probe_x>
-    <probe_y>-1.8992381445132196</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="156" name="probe_star_building_1_147_top" status="on">
-    <probe_x>40.68441204726696</probe_x>
-    <probe_y>-3.880117643158883</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="157" name="probe_star_building_1_148_top" status="on">
-    <probe_x>40.65068088937551</probe_x>
-    <probe_y>-5.678098130039871</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="158" name="probe_star_building_1_149_top" status="on">
-    <probe_x>42.63148318789899</probe_x>
-    <probe_y>-5.954543882515281</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="159" name="probe_star_building_1_150_top" status="on">
-    <probe_x>44.61228548642248</probe_x>
-    <probe_y>-6.230989634525031</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="160" name="probe_star_building_1_151_top" status="on">
-    <probe_x>46.45590001903474</probe_x>
-    <probe_y>-6.611046480946243</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="161" name="probe_star_building_1_152_top" status="on">
-    <probe_x>46.179935559630394</probe_x>
-    <probe_y>-8.591915890108794</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="162" name="probe_star_building_1_153_top" status="on">
-    <probe_x>45.903971100226045</probe_x>
-    <probe_y>-10.572785299737006</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="163" name="probe_star_building_1_154_top" status="on">
-    <probe_x>45.628006640821695</probe_x>
-    <probe_y>-12.553654708899558</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="164" name="probe_star_building_1_155_top" status="on">
-    <probe_x>45.35204218234867</probe_x>
-    <probe_y>-14.53452411852777</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="165" name="probe_star_building_1_156_top" status="on">
-    <probe_x>45.07607772294432</probe_x>
-    <probe_y>-16.515393528155982</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="166" name="probe_star_building_1_157_top" status="on">
-    <probe_x>44.80011326353997</probe_x>
-    <probe_y>-18.496262937318534</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="167" name="probe_star_building_1_158_top" status="on">
-    <probe_x>44.52414880413562</probe_x>
-    <probe_y>-20.477132346946746</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="168" name="probe_star_building_1_159_top" status="on">
-    <probe_x>44.24818434473127</probe_x>
-    <probe_y>-22.458001756109297</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="169" name="probe_star_building_1_160_top" status="on">
-    <probe_x>43.97221988532692</probe_x>
-    <probe_y>-24.43887116573751</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="170" name="probe_star_building_1_161_top" status="on">
-    <probe_x>42.56473815534264</probe_x>
-    <probe_y>-24.921538789290935</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="171" name="probe_star_building_1_162_top" status="on">
-    <probe_x>40.583935857750475</probe_x>
-    <probe_y>-24.645093033090234</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="172" name="probe_star_building_1_163_top" status="on">
-    <probe_x>38.60313356015831</probe_x>
-    <probe_y>-24.368647276889533</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="173" name="probe_star_building_1_164_top" status="on">
-    <probe_x>37.67454546503723</probe_x>
-    <probe_y>-25.48537372564897</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="174" name="probe_star_building_1_165_top" status="on">
-    <probe_x>37.398618216626346</probe_x>
-    <probe_y>-27.46624831855297</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="175" name="probe_star_building_1_166_top" status="on">
-    <probe_x>37.12269096914679</probe_x>
-    <probe_y>-29.447122911922634</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="176" name="probe_star_building_1_167_top" status="on">
-    <probe_x>36.84676372073591</probe_x>
-    <probe_y>-31.427997504826635</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="177" name="probe_star_building_1_168_top" status="on">
-    <probe_x>36.57083647232503</probe_x>
-    <probe_y>-33.4088720981963</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="178" name="probe_star_building_1_169_top" status="on">
-    <probe_x>36.29490922484547</probe_x>
-    <probe_y>-35.3897466911003</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="179" name="probe_star_building_1_170_top" status="on">
-    <probe_x>36.01898197643459</probe_x>
-    <probe_y>-37.37062128446996</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="180" name="probe_star_building_1_171_top" status="on">
-    <probe_x>35.74305472895503</probe_x>
-    <probe_y>-39.351495877373964</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="181" name="probe_star_building_1_172_top" status="on">
-    <probe_x>35.46712748054415</probe_x>
-    <probe_y>-41.332370470743626</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="182" name="probe_star_building_1_173_top" status="on">
-    <probe_x>35.19120023306459</probe_x>
-    <probe_y>-43.31324506364763</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="183" name="probe_star_building_1_174_top" status="on">
-    <probe_x>34.91527298465371</probe_x>
-    <probe_y>-45.29411965701729</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="184" name="probe_star_building_1_175_top" status="on">
-    <probe_x>34.63934573624283</probe_x>
-    <probe_y>-47.27499424992129</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="185" name="probe_star_building_1_176_top" status="on">
-    <probe_x>34.36341848876327</probe_x>
-    <probe_y>-49.255868843290955</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="186" name="probe_star_building_1_177_top" status="on">
-    <probe_x>34.08749124035239</probe_x>
-    <probe_y>-51.23674343666062</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="187" name="probe_star_building_1_178_top" status="on">
-    <probe_x>34.62754248455167</probe_x>
-    <probe_y>-52.60051253484562</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="188" name="probe_star_building_1_179_top" status="on">
-    <probe_x>36.608699140138924</probe_x>
-    <probe_y>-52.874407235533</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="189" name="probe_star_building_1_180_top" status="on">
-    <probe_x>38.58985579479486</probe_x>
-    <probe_y>-53.148301935754716</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="190" name="probe_star_building_1_181_top" status="on">
-    <probe_x>39.64699777029455</probe_x>
-    <probe_y>-54.12091277400032</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="191" name="probe_star_building_1_182_top" status="on">
-    <probe_x>39.37081247288734</probe_x>
-    <probe_y>-56.10175140481442</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="192" name="probe_star_building_1_183_top" status="on">
-    <probe_x>39.09462717548013</probe_x>
-    <probe_y>-58.08259003562853</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="193" name="probe_star_building_1_184_top" status="on">
-    <probe_x>38.81844187807292</probe_x>
-    <probe_y>-60.063428666908294</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="194" name="probe_star_building_1_185_top" status="on">
-    <probe_x>38.54225658066571</probe_x>
-    <probe_y>-62.0442672977224</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="195" name="probe_star_building_1_186_top" status="on">
-    <probe_x>38.2660712832585</probe_x>
-    <probe_y>-64.0251059285365</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="196" name="probe_star_building_1_187_top" status="on">
-    <probe_x>37.98988598585129</probe_x>
-    <probe_y>-66.00594455935061</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="197" name="probe_star_building_1_188_top" status="on">
-    <probe_x>37.71370068844408</probe_x>
-    <probe_y>-67.98678319016472</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="198" name="probe_star_building_1_189_top" status="on">
-    <probe_x>37.08208811562508</probe_x>
-    <probe_y>-69.49659935152158</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="199" name="probe_star_building_1_190_top" status="on">
-    <probe_x>35.10148923192173</probe_x>
-    <probe_y>-69.21869997680187</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="200" name="probe_star_building_1_191_top" status="on">
-    <probe_x>33.12089034821838</probe_x>
-    <probe_y>-68.94080060208216</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="201" name="probe_star_building_1_192_top" status="on">
-    <probe_x>31.581523954868317</probe_x>
-    <probe_y>-69.24762308690697</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="202" name="probe_star_building_1_193_top" status="on">
-    <probe_x>31.305378247983754</probe_x>
-    <probe_y>-71.22846723720431</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="203" name="probe_star_building_1_194_top" status="on">
-    <probe_x>31.029232540167868</probe_x>
-    <probe_y>-73.20931138750166</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="204" name="probe_star_building_1_195_top" status="on">
-    <probe_x>30.753086832351983</probe_x>
-    <probe_y>-75.190155537799</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="205" name="probe_star_building_1_196_top" status="on">
-    <probe_x>30.476941124536097</probe_x>
-    <probe_y>-77.170999688562</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="206" name="probe_star_building_1_197_top" status="on">
-    <probe_x>30.460211859084666</probe_x>
-    <probe_y>-77.29100179905072</probe_y>
-    <probe_z>16.429473684210528</probe_z>
-  </probe>
-  <probe id="207" name="probe_star_building_1_198_top" status="on">
-    <probe_x>32.3522676108405</probe_x>
-    <probe_y>-77.54933228623122</probe_y>
-    <probe_z>16.429473684210528</probe_z>
+    <probe_x>14.479369884938933</probe_x>
+    <probe_y>12.464891230687499</probe_y>
+    <probe_z>33.3</probe_z>
   </probe>
 </output>
 <profiles />

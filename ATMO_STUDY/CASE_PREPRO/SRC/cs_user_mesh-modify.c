@@ -254,8 +254,8 @@ cs_user_mesh_modify(cs_mesh_t  *mesh)
       cs_lnum_t selected_face = selected_faces[face_id];
       cs_real_3_t normale;
       cs_math_3_normalize(b_face_normal[selected_face],normale);
-      if(fabs(normale[2])<0.5 && sqrt(cs_math_pow2(b_face_cog[selected_face][0])+cs_math_pow2(b_face_cog[selected_face][1]))<salome_radius+10
-      && sqrt(cs_math_pow2(b_face_cog[selected_face][0])+cs_math_pow2(b_face_cog[selected_face][1]))>salome_radius-10){
+      if(fabs(normale[2])<0.5 && sqrt(cs_math_pow2(b_face_cog[selected_face][0])+cs_math_pow2(b_face_cog[selected_face][1]))<salome_radius+100
+      && sqrt(cs_math_pow2(b_face_cog[selected_face][0])+cs_math_pow2(b_face_cog[selected_face][1]))>salome_radius-100){
         selected_futuresol_temp[selected_face] = 1;
         n_selected_futuresol++;
       }
@@ -316,9 +316,9 @@ cs_user_mesh_modify(cs_mesh_t  *mesh)
     cs_real_t x_centre=0.0;
     cs_real_t y_centre=0.0;
 
-    cs_real_t final_r = (10*star_height+district_radius)/salome_radius;
+    cs_real_t final_r = (8*star_height+district_radius)/salome_radius;
 
-    if ((10*star_height+district_radius)/salome_radius < (5*max_height + district_radius)/salome_radius) {
+    if ((8*star_height+district_radius)/salome_radius < (5*max_height + district_radius)/salome_radius) {
         final_r = (5*max_height+district_radius)/salome_radius;
     }
 
@@ -383,65 +383,65 @@ cs_user_mesh_modify(cs_mesh_t  *mesh)
 /*----------------------------------------------------------------------------
  * Add boundary layers on GROUND 
  *----------------------------------------------------------------------------*/
-  {
-    /* Define extrusion parameters for each face */
-
-    int n_zones = 2;
-    const char *sel_criteria[] = {"GROUND"};
-    const int zone_layers[] = {5};
-    const double zone_thickness[] = {1};
-    const float zone_expansion[] = {1};
-
-    cs_mesh_extrude_face_info_t *efi = cs_mesh_extrude_face_info_create(mesh);
-
-    cs_lnum_t n_faces;
-    cs_lnum_t *face_list;
-
-    BFT_MALLOC(face_list, mesh->n_b_faces, cs_lnum_t);
-
-    for (int z_id = 0; z_id < n_zones; z_id++) {
-
-      cs_selector_get_b_face_list(sel_criteria[z_id], &n_faces, face_list);
-
-      cs_mesh_extrude_set_info_by_zone(efi,
-                                       zone_layers[z_id],
-                                       zone_thickness[z_id],
-                                       zone_expansion[z_id],
-                                       n_faces,
-                                       face_list);
-
-    }
-
-    BFT_FREE(face_list);
-
-    /* Determine vertex values for extrusion */
-
-    cs_mesh_extrude_vectors_t *e = cs_mesh_extrude_vectors_create(efi);
-
-    /* Overwrite the total coord_shift */
-    cs_real_3_t *vtx_coords = (cs_real_3_t *)mesh->vtx_coord;
-
-    for (cs_lnum_t id = 0; id < e->n_vertices; id++) {
-
-      cs_lnum_t v_id = e->vertex_ids[id];
-
-      e->coord_shift[id][0] = 0.;
-      e->coord_shift[id][1] = 0.;
-      /* Percentage of the original z coordinate */
-      e->coord_shift[id][2] = vtx_coords[v_id][2]-1;
-    }
-
-    /* Extrude mesh with this */
-
-    cs_mesh_extrude_face_info_destroy(&efi);
-
-    cs_mesh_extrude(mesh,
-                    e,
-                    true); /* Maintain group classes of interior
-                              faces previously on boundary */
-
-    cs_mesh_extrude_vectors_destroy(&e);
-  }
+//  {
+//    /* Define extrusion parameters for each face */
+//
+//    int n_zones = 2;
+//    const char *sel_criteria[] = {"GROUND"};
+//    const int zone_layers[] = {5};
+//    const double zone_thickness[] = {1};
+//    const float zone_expansion[] = {1};
+//
+//    cs_mesh_extrude_face_info_t *efi = cs_mesh_extrude_face_info_create(mesh);
+//
+//    cs_lnum_t n_faces;
+//    cs_lnum_t *face_list;
+//
+//    BFT_MALLOC(face_list, mesh->n_b_faces, cs_lnum_t);
+//
+//    for (int z_id = 0; z_id < n_zones; z_id++) {
+//
+//      cs_selector_get_b_face_list(sel_criteria[z_id], &n_faces, face_list);
+//
+//      cs_mesh_extrude_set_info_by_zone(efi,
+//                                       zone_layers[z_id],
+//                                       zone_thickness[z_id],
+//                                       zone_expansion[z_id],
+//                                       n_faces,
+//                                       face_list);
+//
+//    }
+//
+//    BFT_FREE(face_list);
+//
+//    /* Determine vertex values for extrusion */
+//
+//    cs_mesh_extrude_vectors_t *e = cs_mesh_extrude_vectors_create(efi);
+//
+//    /* Overwrite the total coord_shift */
+//    cs_real_3_t *vtx_coords = (cs_real_3_t *)mesh->vtx_coord;
+//
+//    for (cs_lnum_t id = 0; id < e->n_vertices; id++) {
+//
+//      cs_lnum_t v_id = e->vertex_ids[id];
+//
+//      e->coord_shift[id][0] = 0.;
+//      e->coord_shift[id][1] = 0.;
+//      /* Percentage of the original z coordinate */
+//      e->coord_shift[id][2] = vtx_coords[v_id][2]-1;
+//    }
+//
+//    /* Extrude mesh with this */
+//
+//    cs_mesh_extrude_face_info_destroy(&efi);
+//
+//    cs_mesh_extrude(mesh,
+//                    e,
+//                    true); /* Maintain group classes of interior
+//                              faces previously on boundary */
+//
+//    cs_mesh_extrude_vectors_destroy(&e);
+//  }
 /*----------------------------------------------------------------------------
  GROUND DISTRICT
  *----------------------------------------------------------------------------*/

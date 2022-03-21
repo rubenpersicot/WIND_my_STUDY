@@ -285,7 +285,7 @@ def rasterize():
     """
     # In order to perform this conversion, qgis needs a bounding box of the object to rasterize. This bounding box,
     # which is a square, is represented by four values (x_min, x_max, y_min, y_max).
-    layer = QgsVectorLayer(os.path.join(path_qgis_output, "rugosity_buffer.shp"), "", "ogr")
+    layer = QgsVectorLayer(os.path.join(path_qgis_output, "rugosity_buffer_tif.shp"), "", "ogr")
     iter = layer.getFeatures()
     for feature in iter:
         extent_string = feature.geometry().boundingBox().toString()
@@ -296,17 +296,17 @@ def rasterize():
     # rugosity (i.e a new rugosity.shp), you need to manualy create a new feature "CODE_CLC" by converting the
     # rugosity, which is a string, to an integer
     Processing.initialize()
-    # processing.run("gdal:rasterize",
-    #                {'INPUT': os.path.join(path_qgis_output, "rugosity.shp"),
-    #                 'FIELD': 'CODE_CLC', 'BURN': 0, 'UNITS': 0, 'WIDTH': 1000, 'HEIGHT': 1000,
-    #                 'EXTENT': "{},{},{},{} [EPSG:2154]".format(x_min, x_max, y_min, y_max),
-    #                 'NODATA': 0, 'OPTIONS': '', 'DATA_TYPE': 5, 'INIT': None, 'INVERT': False, 'EXTRA': '',
-    #                 'OUTPUT': os.path.join(path_data_run, "rugosity.tif")})
-
     processing.run("gdal:rasterize",
                    {'INPUT': os.path.join(path_qgis_output, "rugosity.shp"),
-                    'FIELD': 'CODE_18', 'BURN': 0, 'UNITS': 0, 'WIDTH': 1000, 'HEIGHT': 1000,
+                    'FIELD': 'CODE_CLC', 'BURN': 0, 'UNITS': 0, 'WIDTH': 1000, 'HEIGHT': 1000,
                     'EXTENT': "{},{},{},{} [EPSG:2154]".format(x_min, x_max, y_min, y_max),
                     'NODATA': 0, 'OPTIONS': '', 'DATA_TYPE': 5, 'INIT': None, 'INVERT': False, 'EXTRA': '',
                     'OUTPUT': os.path.join(path_data_run, "rugosity.tif")})
+
+    # processing.run("gdal:rasterize",
+    #                {'INPUT': os.path.join(path_qgis_output, "rugosity.shp"),
+    #                 'FIELD': 'CODE_18', 'BURN': 0, 'UNITS': 0, 'WIDTH': 1000, 'HEIGHT': 1000,
+    #                 'EXTENT': "{},{},{},{} [EPSG:2154]".format(x_min, x_max, y_min, y_max),
+    #                 'NODATA': 0, 'OPTIONS': '', 'DATA_TYPE': 5, 'INIT': None, 'INVERT': False, 'EXTRA': '',
+    #                 'OUTPUT': os.path.join(path_data_run, "rugosity.tif")})
 
